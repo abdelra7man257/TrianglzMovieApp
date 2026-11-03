@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.kover)
 }
 
 val ktlintVersion = libs.versions.ktlint.get()
@@ -13,6 +14,7 @@ val ktlintVersion = libs.versions.ktlint.get()
 subprojects {
     apply(plugin = "dev.detekt")
     apply(plugin = "com.diffplug.spotless")
+    apply(plugin = "org.jetbrains.kotlinx.kover")
 
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
@@ -27,6 +29,29 @@ subprojects {
         kotlinGradle {
             target("*.gradle.kts")
             ktlint(ktlintVersion)
+        }
+    }
+}
+
+dependencies {
+    kover(project(":app"))
+    kover(project(":data"))
+    kover(project(":domain"))
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                classes(
+                    "*.BuildConfig",
+                    "*.di.*",
+                    "*ComposableSingletons*",
+                    "*_Factory",
+                    "*.designsystem.*",
+                )
+                annotatedBy("androidx.compose.ui.tooling.preview.Preview")
+            }
         }
     }
 }
