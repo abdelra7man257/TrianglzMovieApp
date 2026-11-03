@@ -4,13 +4,20 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.detekt) apply false
     alias(libs.plugins.spotless) apply false
 }
 
 val ktlintVersion = libs.versions.ktlint.get()
 
 subprojects {
+    apply(plugin = "dev.detekt")
     apply(plugin = "com.diffplug.spotless")
+
+    extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+        buildUponDefaultConfig.set(true)
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    }
 
     extensions.configure<com.diffplug.gradle.spotless.SpotlessExtension> {
         kotlin {
