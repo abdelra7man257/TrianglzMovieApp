@@ -16,6 +16,8 @@ kotlin {
 dependencies {
     api(libs.androidx.paging.common)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
