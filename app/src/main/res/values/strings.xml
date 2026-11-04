@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">TrianglZMovieApp</string>
+    <string name="app_name" translatable="false">TrianglZMovieApp</string>
+    <string name="error_no_connection">No internet connection</string>
+    <string name="error_timeout">The request timed out. Try again.</string>
+    <string name="error_unauthorized">Access to the movie service was denied</string>
+    <string name="error_server">The server is unavailable right now. Try again later.</string>
+    <string name="error_unknown">Something went wrong</string>
 </resources>
