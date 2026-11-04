@@ -3,7 +3,6 @@ package com.trianglz.movieapp.data.remote
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
-import com.trianglz.movieapp.domain.language.LanguageProvider
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -12,13 +11,11 @@ import io.ktor.client.request.parameter
 
 class TmdbApi(
     private val client: HttpClient,
-    private val languageProvider: LanguageProvider,
 ) {
     suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> =
         safeCall {
             client
                 .get("discover/movie") {
-                    applyLanguage()
                     excludeAdultContent()
                     limitCertification()
                     parameter("sort_by", "popularity.desc")
@@ -33,7 +30,6 @@ class TmdbApi(
         safeCall {
             client
                 .get("search/movie") {
-                    applyLanguage()
                     excludeAdultContent()
                     parameter("query", query)
                     parameter("page", page)
@@ -43,14 +39,9 @@ class TmdbApi(
     suspend fun getMovieDetail(id: Int): Result<MovieDetailDto> =
         safeCall {
             client
-                .get("movie/$id") {
-                    applyLanguage()
-                }.body()
+                .get("movie/$id")
+                .body()
         }
-
-    private fun HttpRequestBuilder.applyLanguage() {
-        parameter("language", languageProvider.currentLanguageTag())
-    }
 
     private fun HttpRequestBuilder.excludeAdultContent() {
         parameter("include_adult", false)

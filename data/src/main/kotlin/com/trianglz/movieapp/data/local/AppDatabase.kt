@@ -11,7 +11,7 @@ import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
 
 @Database(
     entities = [MovieEntity::class, RemoteKeysEntity::class, MovieDetailEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {

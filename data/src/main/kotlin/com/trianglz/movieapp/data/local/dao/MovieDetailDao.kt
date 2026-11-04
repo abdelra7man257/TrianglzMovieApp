@@ -8,11 +8,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MovieDetailDao {
-    @Query("SELECT * FROM movie_details WHERE id = :id AND language = :language")
-    fun observe(
-        id: Int,
-        language: String,
-    ): Flow<MovieDetailEntity?>
+    @Query("SELECT * FROM movie_details WHERE id = :id")
+    fun observe(id: Int): Flow<MovieDetailEntity?>
 
     @Upsert
     suspend fun upsert(detail: MovieDetailEntity)
