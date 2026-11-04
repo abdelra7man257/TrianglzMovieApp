@@ -12,7 +12,7 @@ private const val DATABASE_NAME = "movies.db"
 val dataModule =
     module {
         single { createHttpClient(get()) }
-        single { TmdbApi(get()) }
+        single { TmdbApi(get(), get()) }
         single {
             Room
                 .databaseBuilder(androidContext(), AppDatabase::class.java, DATABASE_NAME)
