@@ -19,8 +19,11 @@ private const val LOG_TAG = "TmdbHttp"
 private const val CONNECT_TIMEOUT_MS = 15_000L
 private const val REQUEST_TIMEOUT_MS = 30_000L
 
-fun createHttpClient(config: TmdbConfig): HttpClient =
-    HttpClient(OkHttp) {
+fun createHttpClient(config: TmdbConfig): HttpClient {
+    if (config.isDebug && config.accessToken.isBlank()) {
+        Log.w(LOG_TAG, "TMDB_ACCESS_TOKEN is empty. Add it to local.properties; TMDb calls will return 401.")
+    }
+    return HttpClient(OkHttp) {
         expectSuccess = true
 
         install(ContentNegotiation) {
@@ -56,3 +59,4 @@ fun createHttpClient(config: TmdbConfig): HttpClient =
             bearerAuth(config.accessToken)
         }
     }
+}
