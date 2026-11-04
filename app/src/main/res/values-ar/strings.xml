@@ -1,0 +1,7 @@
+<resources>
+    <string name="error_no_connection">لا يوجد اتصال بالإنترنت</string>
+    <string name="error_timeout">انتهت مهلة الطلب. حاول مرة أخرى.</string>
+    <string name="error_unauthorized">تم رفض الوصول إلى خدمة الأفلام</string>
+    <string name="error_server">الخادم غير متاح حاليًا. حاول لاحقًا.</string>
+    <string name="error_unknown">حدث خطأ ما</string>
+</resources>
