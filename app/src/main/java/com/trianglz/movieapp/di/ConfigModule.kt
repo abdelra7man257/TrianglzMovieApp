@@ -9,7 +9,7 @@ val configModule =
         single {
             TmdbConfig(
                 baseUrl = BuildConfig.TMDB_BASE_URL,
-                accessToken = BuildConfig.TMDB_API_KEY,
+                accessToken = BuildConfig.TMDB_ACCESS_TOKEN,
                 isDebug = BuildConfig.DEBUG,
             )
         }
