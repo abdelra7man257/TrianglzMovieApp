@@ -4,6 +4,8 @@ import androidx.room.Room
 import com.trianglz.movieapp.data.local.AppDatabase
 import com.trianglz.movieapp.data.remote.TmdbApi
 import com.trianglz.movieapp.data.remote.createHttpClient
+import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
+import com.trianglz.movieapp.domain.movie.MovieRepository
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -22,4 +24,5 @@ val dataModule =
         single { get<AppDatabase>().movieDao() }
         single { get<AppDatabase>().remoteKeysDao() }
         single { get<AppDatabase>().movieDetailDao() }
+        single<MovieRepository> { MovieRepositoryImpl(get(), get(), get(), get()) }
     }

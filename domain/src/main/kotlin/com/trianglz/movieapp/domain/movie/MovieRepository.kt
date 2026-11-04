@@ -12,7 +12,10 @@ interface MovieRepository {
     /** True while the latest search is answered from the local cache because the network was unavailable. */
     val isOfflineSearchResults: StateFlow<Boolean>
 
-    /** Emits the cached detail, or null when the movie has not been cached yet. */
+    /**
+     * Emits the cached detail. Until the detail is fetched it emits a partial detail built from the cached
+     * list row (no genres, runtime or tagline), and null when the movie is not cached at all.
+     */
     fun observeMovieDetail(id: Int): Flow<MovieDetail?>
 
     suspend fun refreshMovieDetail(id: Int): Result<Unit>
