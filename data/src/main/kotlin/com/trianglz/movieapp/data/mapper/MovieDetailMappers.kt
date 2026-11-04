@@ -11,10 +11,9 @@ import kotlinx.serialization.json.Json
 private val genresSerializer = ListSerializer(GenreDto.serializer())
 private val lenientJson = Json { ignoreUnknownKeys = true }
 
-internal fun MovieDetailDto.toEntity(language: String): MovieDetailEntity =
+internal fun MovieDetailDto.toEntity(): MovieDetailEntity =
     MovieDetailEntity(
         id = id,
-        language = language,
         title = title,
         tagline = tagline?.takeIf { it.isNotBlank() },
         overview = overview,

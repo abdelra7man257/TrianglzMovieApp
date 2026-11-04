@@ -5,13 +5,9 @@ import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.domain.movie.Movie
 import com.trianglz.movieapp.domain.movie.MovieDetail
 
-internal fun MovieDto.toEntity(
-    language: String,
-    position: Int,
-): MovieEntity =
+internal fun MovieDto.toEntity(position: Int): MovieEntity =
     MovieEntity(
         id = id,
-        language = language,
         position = position,
         title = title,
         overview = overview,

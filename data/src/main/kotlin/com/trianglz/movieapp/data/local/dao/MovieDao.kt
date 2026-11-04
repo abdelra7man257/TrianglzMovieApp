@@ -10,21 +10,16 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MovieDao {
-    @Query("SELECT * FROM movies WHERE language = :language ORDER BY position ASC")
-    fun pagingSource(language: String): PagingSource<Int, MovieEntity>
+    @Query("SELECT * FROM movies ORDER BY position ASC")
+    fun pagingSource(): PagingSource<Int, MovieEntity>
 
-    @Query("SELECT * FROM movies WHERE id = :id AND language = :language")
-    fun observeById(
-        id: Int,
-        language: String,
-    ): Flow<MovieEntity?>
+    @Query("SELECT * FROM movies WHERE id = :id")
+    fun observeById(id: Int): Flow<MovieEntity?>
 
     @Query(
-        "SELECT * FROM movies WHERE language = :language AND title LIKE :pattern ESCAPE '\\' " +
-            "ORDER BY position ASC LIMIT :limit",
+        "SELECT * FROM movies WHERE title LIKE :pattern ESCAPE '\\' ORDER BY position ASC LIMIT :limit",
     )
     suspend fun searchByTitle(
-        language: String,
         pattern: String,
         limit: Int,
     ): List<MovieEntity>
