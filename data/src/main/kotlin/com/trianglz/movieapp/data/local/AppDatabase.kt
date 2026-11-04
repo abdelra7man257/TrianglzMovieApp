@@ -1,0 +1,23 @@
+package com.trianglz.movieapp.data.local
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import com.trianglz.movieapp.data.local.dao.MovieDao
+import com.trianglz.movieapp.data.local.dao.MovieDetailDao
+import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
+import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
+import com.trianglz.movieapp.data.local.entity.MovieEntity
+import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
+
+@Database(
+    entities = [MovieEntity::class, RemoteKeysEntity::class, MovieDetailEntity::class],
+    version = 1,
+    exportSchema = false,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun movieDao(): MovieDao
+
+    abstract fun remoteKeysDao(): RemoteKeysDao
+
+    abstract fun movieDetailDao(): MovieDetailDao
+}
