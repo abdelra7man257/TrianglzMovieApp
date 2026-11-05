@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.datasource.remote.contracts
+package com.trianglz.movieapp.data.remote.datasource.contracts
 
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto

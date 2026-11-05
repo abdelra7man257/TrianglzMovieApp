@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.local
+package com.trianglz.movieapp.data.local.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

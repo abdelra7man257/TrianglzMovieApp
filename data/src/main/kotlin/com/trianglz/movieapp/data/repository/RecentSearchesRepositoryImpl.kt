@@ -1,6 +1,6 @@
 package com.trianglz.movieapp.data.repository
 
-import com.trianglz.movieapp.data.datasource.local.contracts.RecentSearchLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.RecentSearchLocalDataSource
 import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
 import kotlinx.coroutines.flow.Flow
 

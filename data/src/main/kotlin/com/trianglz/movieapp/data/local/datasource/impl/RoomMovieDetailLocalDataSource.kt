@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.data.datasource.local.impl
+package com.trianglz.movieapp.data.local.datasource.impl
 
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.local.dao.MovieDetailDao
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
 
 internal class RoomMovieDetailLocalDataSource(

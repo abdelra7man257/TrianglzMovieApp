@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.datasource.local.contracts
+package com.trianglz.movieapp.data.local.datasource.contracts
 
 import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.AppSettings

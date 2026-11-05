@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.remote.contracts
+package com.trianglz.movieapp.data.remote.api.contracts
 
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto

@@ -1,11 +1,11 @@
-package com.trianglz.movieapp.data.remote.impl
+package com.trianglz.movieapp.data.remote.api.impl
 
-import com.trianglz.movieapp.data.remote.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.client.safeCall
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
-import com.trianglz.movieapp.data.remote.safeCall
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder

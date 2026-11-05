@@ -2,9 +2,9 @@ package com.trianglz.movieapp.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
-import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
+import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.domain.model.Movie
 

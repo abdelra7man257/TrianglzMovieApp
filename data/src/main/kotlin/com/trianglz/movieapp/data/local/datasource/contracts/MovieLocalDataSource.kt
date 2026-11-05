@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.datasource.local.contracts
+package com.trianglz.movieapp.data.local.datasource.contracts
 
 import androidx.paging.PagingSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity

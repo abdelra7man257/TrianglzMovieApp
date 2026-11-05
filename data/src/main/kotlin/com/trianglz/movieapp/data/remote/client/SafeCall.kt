@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.remote
+package com.trianglz.movieapp.data.remote.client
 
 import com.trianglz.movieapp.data.remote.dto.ApiErrorDto
 import com.trianglz.movieapp.domain.error.ApiError

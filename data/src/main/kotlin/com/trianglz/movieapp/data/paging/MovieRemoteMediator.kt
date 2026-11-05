@@ -4,10 +4,10 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.LoadType
 import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
-import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.mapper.toEntity
+import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
 

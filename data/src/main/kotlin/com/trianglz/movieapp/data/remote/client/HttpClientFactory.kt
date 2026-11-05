@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.remote
+package com.trianglz.movieapp.data.remote.client
 
 import android.util.Log
 import io.ktor.client.HttpClient

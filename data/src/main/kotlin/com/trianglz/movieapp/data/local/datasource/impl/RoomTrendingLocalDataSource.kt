@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.data.datasource.local.impl
+package com.trianglz.movieapp.data.local.datasource.impl
 
-import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.local.dao.TrendingDao
+import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.local.entity.TrendingEntity
 
 internal class RoomTrendingLocalDataSource(

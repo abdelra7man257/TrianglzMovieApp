@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.data.datasource.local.impl
+package com.trianglz.movieapp.data.local.datasource.impl
 
-import com.trianglz.movieapp.data.datasource.local.contracts.RecentSearchLocalDataSource
 import com.trianglz.movieapp.data.local.dao.RecentSearchDao
+import com.trianglz.movieapp.data.local.datasource.contracts.RecentSearchLocalDataSource
 import com.trianglz.movieapp.data.local.entity.RecentSearchEntity
 import kotlinx.coroutines.flow.Flow
 

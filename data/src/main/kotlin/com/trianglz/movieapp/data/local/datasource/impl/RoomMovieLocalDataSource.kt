@@ -1,9 +1,9 @@
-package com.trianglz.movieapp.data.datasource.local.impl
+package com.trianglz.movieapp.data.local.datasource.impl
 
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.local.dao.MovieDao
 import com.trianglz.movieapp.data.local.dao.MoviePageDao
 import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
 

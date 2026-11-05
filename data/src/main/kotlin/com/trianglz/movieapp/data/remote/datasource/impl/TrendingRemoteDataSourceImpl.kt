@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.data.datasource.remote.impl
+package com.trianglz.movieapp.data.remote.datasource.impl
 
-import com.trianglz.movieapp.data.datasource.remote.contracts.TrendingRemoteDataSource
-import com.trianglz.movieapp.data.remote.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
 
 internal class TrendingRemoteDataSourceImpl(
     private val api: TmdbApi,

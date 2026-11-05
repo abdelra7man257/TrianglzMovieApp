@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.data.remote
+package com.trianglz.movieapp.data.remote.client
 
 data class TmdbConfig(
     val baseUrl: String,

@@ -1,6 +1,6 @@
 package com.trianglz.movieapp.data.repository
 
-import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.SettingsLocalDataSource
 import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.AppSettings
 import com.trianglz.movieapp.domain.model.ThemeMode
