@@ -15,6 +15,9 @@ naming:
       - Composable
 
 complexity:
+  LongMethod:
+    ignoreAnnotated:
+      - Composable
   LongParameterList:
     allowedFunctionParameters: 8
     allowedConstructorParameters: 10
