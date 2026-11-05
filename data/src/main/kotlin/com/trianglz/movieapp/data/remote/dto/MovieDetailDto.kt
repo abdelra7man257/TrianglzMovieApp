@@ -18,6 +18,11 @@ data class MovieDetailDto(
 )
 
 @Serializable
+data class GenreListDto(
+    val genres: List<GenreDto> = emptyList(),
+)
+
+@Serializable
 data class GenreDto(
     val id: Int,
     val name: String,

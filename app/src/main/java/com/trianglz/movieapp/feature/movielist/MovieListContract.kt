@@ -1,24 +1,28 @@
 package com.trianglz.movieapp.feature.movielist
 
+import androidx.compose.runtime.Stable
+import com.trianglz.movieapp.domain.movie.TrendingMovie
+
+@Stable
 data class MovieListUiState(
-    val query: String = "",
-    val isOfflineResults: Boolean = false,
+    val trending: List<TrendingMovie> = emptyList(),
+    val isTrendingLoading: Boolean = true,
 )
 
 sealed interface MovieListUiAction {
-    data class QueryChanged(
-        val query: String,
-    ) : MovieListUiAction
-
-    data object ClearQuery : MovieListUiAction
-
     data class MovieClicked(
         val id: Int,
     ) : MovieListUiAction
+
+    data object SearchClicked : MovieListUiAction
+
+    data object Refresh : MovieListUiAction
 }
 
 sealed interface MovieListUiEvent {
     data class NavigateToDetail(
         val id: Int,
     ) : MovieListUiEvent
+
+    data object NavigateToSearch : MovieListUiEvent
 }

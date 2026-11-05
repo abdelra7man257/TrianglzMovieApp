@@ -1,24 +1,41 @@
 <resources>
-    <string name="error_no_connection">لا يوجد اتصال بالإنترنت</string>
-    <string name="error_timeout">انتهت مهلة الطلب. حاول مرة أخرى.</string>
-    <string name="error_unauthorized">تم رفض الوصول إلى خدمة الأفلام</string>
-    <string name="error_server">الخادم غير متاح حاليًا. حاول لاحقًا.</string>
-    <string name="error_unknown">حدث خطأ ما</string>
+    <string name="home_title">اكتشف</string>
+    <string name="home_subtitle">الأكثر شعبية هذا الأسبوع</string>
+    <string name="home_trending_title">الرائج اليوم</string>
+    <string name="home_trending_swipe_hint">اسحب</string>
+    <string name="home_popular_title">الأشهر الآن</string>
+    <string name="home_rating_filter_hint">تصنيف PG-13 أو أقل</string>
 
-    <string name="action_dismiss">إغلاق</string>
+    <string name="search_hint">ابحث عن فيلم بالاسم</string>
+    <string name="cd_search">ابحث عن فيلم</string>
+    <string name="cd_clear_search">مسح البحث</string>
+    <string name="cd_back">رجوع</string>
+
+    <string name="trending_rank">رائج %1$s</string>
+    <string name="cache_showing_saved">نعرض الأفلام المحفوظة</string>
+    <string name="cache_refreshing">· جارٍ التحديث…</string>
+    <string name="cache_updated_now">تم التحديث الآن</string>
+
+    <string name="paging_loading_more">جارٍ تحميل المزيد من الأفلام…</string>
+    <string name="paging_error">تعذّر تحميل المزيد من الأفلام</string>
+
     <string name="action_retry">إعادة المحاولة</string>
     <string name="action_try_again">حاول مرة أخرى</string>
-    <string name="cache_refreshing">· جارٍ التحديث…</string>
-    <string name="cache_showing_saved">نعرض الأفلام المحفوظة</string>
-    <string name="cd_back">رجوع</string>
-    <string name="cd_clear_search">مسح البحث</string>
-    <string name="cd_search">ابحث عن فيلم</string>
-    <string name="detail_out_of_ten">/ 10</string>
+    <string name="action_dismiss">إغلاق</string>
+
     <string name="detail_votes">%1$s تقييم على TMDb</string>
-    <string name="error_no_internet_body">اتصل بالإنترنت لتحميل الأفلام.</string>
+    <string name="detail_out_of_ten">/ 10</string>
+
     <string name="error_no_internet_title">أنت غير متصل بالإنترنت</string>
-    <string name="paging_loading_more">جارٍ تحميل المزيد من الأفلام…</string>
-    <string name="search_hint">ابحث عن فيلم بالاسم</string>
+    <string name="error_no_internet_body">اتصل بالإنترنت لتحميل الأفلام.</string>
+    <string name="error_timeout">الاتصال يستغرق وقتًا طويلًا، حاول مرة أخرى</string>
+    <string name="error_unauthorized">مفتاح الـ API غير صالح</string>
+    <string name="error_not_found">الفيلم غير موجود</string>
+    <string name="error_server">مشكلة في الخادم، حاول مرة أخرى</string>
+    <string name="error_unknown">حدث خطأ ما</string>
+
+    <string name="list_empty_title">لا توجد أفلام بعد</string>
+
     <string name="search_recent_title">عمليات البحث الأخيرة</string>
-    <string name="trending_rank">رائج %1$s</string>
+
 </resources>

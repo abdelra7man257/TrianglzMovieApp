@@ -5,13 +5,20 @@ import androidx.room.RoomDatabase
 import com.trianglz.movieapp.data.local.dao.MovieDao
 import com.trianglz.movieapp.data.local.dao.MovieDetailDao
 import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
+import com.trianglz.movieapp.data.local.dao.TrendingDao
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
+import com.trianglz.movieapp.data.local.entity.TrendingEntity
 
 @Database(
-    entities = [MovieEntity::class, RemoteKeysEntity::class, MovieDetailEntity::class],
-    version = 2,
+    entities = [
+        MovieEntity::class,
+        RemoteKeysEntity::class,
+        MovieDetailEntity::class,
+        TrendingEntity::class,
+    ],
+    version = 3,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -20,4 +27,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun remoteKeysDao(): RemoteKeysDao
 
     abstract fun movieDetailDao(): MovieDetailDao
+
+    abstract fun trendingDao(): TrendingDao
 }
