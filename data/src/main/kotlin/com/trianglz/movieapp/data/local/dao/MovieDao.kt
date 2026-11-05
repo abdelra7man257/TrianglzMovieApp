@@ -2,8 +2,6 @@ package com.trianglz.movieapp.data.local.dao
 
 import androidx.paging.PagingSource
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import kotlinx.coroutines.flow.Flow
@@ -23,10 +21,4 @@ interface MovieDao {
         pattern: String,
         limit: Int,
     ): List<MovieEntity>
-
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertAll(movies: List<MovieEntity>)
-
-    @Query("DELETE FROM movies")
-    suspend fun clearAll()
 }

@@ -11,7 +11,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 
-/** Lets a child draw past the parent's horizontal padding, so it reaches the screen edges. */
 fun Modifier.bleed(horizontal: Dp): Modifier =
     layout { measurable, constraints ->
         val extra = horizontal.roundToPx() * 2

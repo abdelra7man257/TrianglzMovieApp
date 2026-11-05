@@ -2,7 +2,6 @@ package com.trianglz.movieapp.designsystem.model
 
 import androidx.compose.runtime.Stable
 
-/** Display model with preformatted text, so composables contain no formatting logic. */
 @Stable
 data class MovieUi(
     val id: Int,

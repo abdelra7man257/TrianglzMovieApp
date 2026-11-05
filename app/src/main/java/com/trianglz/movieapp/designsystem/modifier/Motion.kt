@@ -24,7 +24,6 @@ private const val PRESSED_SCALE = 0.97f
 private const val SHIMMER_DURATION_MS = 1200
 private const val SHIMMER_TRAVEL = 1000f
 
-/** False when the user turned animations off in the system settings (reduced motion). */
 @Composable
 fun rememberAnimationsEnabled(): Boolean {
     val context = LocalContext.current

@@ -3,32 +3,32 @@ package com.trianglz.movieapp.data.di
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieDetailLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.contracts.RecentSearchLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.impl.DataStoreSettingsLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieDetailLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.impl.RoomRecentSearchLocalDataSource
-import com.trianglz.movieapp.data.datasource.local.impl.RoomTrendingLocalDataSource
-import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
-import com.trianglz.movieapp.data.datasource.remote.contracts.TrendingRemoteDataSource
-import com.trianglz.movieapp.data.datasource.remote.impl.MovieRemoteDataSourceImpl
-import com.trianglz.movieapp.data.datasource.remote.impl.TrendingRemoteDataSourceImpl
-import com.trianglz.movieapp.data.local.AppDatabase
-import com.trianglz.movieapp.data.remote.contracts.TmdbApi
-import com.trianglz.movieapp.data.remote.createHttpClient
-import com.trianglz.movieapp.data.remote.impl.KtorTmdbApi
+import com.trianglz.movieapp.data.local.database.AppDatabase
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieDetailLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.RecentSearchLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.SettingsLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.impl.DataStoreSettingsLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieDetailLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.impl.RoomRecentSearchLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.impl.RoomTrendingLocalDataSource
+import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.impl.KtorTmdbApi
+import com.trianglz.movieapp.data.remote.client.createHttpClient
+import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
+import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
+import com.trianglz.movieapp.data.remote.datasource.impl.MovieRemoteDataSourceImpl
+import com.trianglz.movieapp.data.remote.datasource.impl.TrendingRemoteDataSourceImpl
 import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
 import com.trianglz.movieapp.data.repository.RecentSearchesRepositoryImpl
 import com.trianglz.movieapp.data.repository.SettingsRepositoryImpl
 import com.trianglz.movieapp.data.repository.TrendingRepositoryImpl
-import com.trianglz.movieapp.domain.movie.MovieRepository
-import com.trianglz.movieapp.domain.movie.TrendingRepository
-import com.trianglz.movieapp.domain.search.RecentSearchesRepository
-import com.trianglz.movieapp.domain.settings.SettingsRepository
+import com.trianglz.movieapp.domain.repository.MovieRepository
+import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
+import com.trianglz.movieapp.domain.repository.SettingsRepository
+import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -53,6 +53,13 @@ val dataModule =
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
         }
+
+        single { get<AppDatabase>().movieDao() }
+        single { get<AppDatabase>().moviePageDao() }
+        single { get<AppDatabase>().remoteKeysDao() }
+        single { get<AppDatabase>().movieDetailDao() }
+        single { get<AppDatabase>().trendingDao() }
+        single { get<AppDatabase>().recentSearchDao() }
 
         singleOf(::MovieRemoteDataSourceImpl) bind MovieRemoteDataSource::class
         singleOf(::TrendingRemoteDataSourceImpl) bind TrendingRemoteDataSource::class

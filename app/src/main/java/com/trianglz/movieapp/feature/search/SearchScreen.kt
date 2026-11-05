@@ -31,20 +31,20 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.designsystem.component.EmptyState
-import com.trianglz.movieapp.designsystem.component.FocusedSearchField
-import com.trianglz.movieapp.designsystem.component.FullScreenError
-import com.trianglz.movieapp.designsystem.component.HeaderIconButton
-import com.trianglz.movieapp.designsystem.component.PagingFooter
-import com.trianglz.movieapp.designsystem.component.RecentSearchResults
-import com.trianglz.movieapp.designsystem.component.SearchResultRow
-import com.trianglz.movieapp.designsystem.component.ShimmerResultRows
+import com.trianglz.movieapp.common.error.toErrorMessageRes
+import com.trianglz.movieapp.common.paging.ListContent
+import com.trianglz.movieapp.common.paging.toListContent
+import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
+import com.trianglz.movieapp.designsystem.component.feedback.EmptyState
+import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
+import com.trianglz.movieapp.designsystem.component.feedback.PagingFooter
+import com.trianglz.movieapp.designsystem.component.feedback.ShimmerResultRows
+import com.trianglz.movieapp.designsystem.component.movie.SearchResultRow
+import com.trianglz.movieapp.designsystem.component.search.FocusedSearchField
+import com.trianglz.movieapp.designsystem.component.search.RecentSearchResults
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.error.toErrorMessageRes
-import com.trianglz.movieapp.feature.common.ListContent
-import com.trianglz.movieapp.feature.common.toListContent
+import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.feature.movielist.toUi
 
 @Composable

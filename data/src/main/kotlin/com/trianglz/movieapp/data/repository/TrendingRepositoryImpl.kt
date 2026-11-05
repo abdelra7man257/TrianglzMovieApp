@@ -1,11 +1,11 @@
 package com.trianglz.movieapp.data.repository
 
-import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSource
-import com.trianglz.movieapp.data.datasource.remote.contracts.TrendingRemoteDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.data.mapper.toTrendingEntity
-import com.trianglz.movieapp.domain.movie.TrendingMovie
-import com.trianglz.movieapp.domain.movie.TrendingRepository
+import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
+import com.trianglz.movieapp.domain.model.TrendingMovie
+import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -13,7 +13,6 @@ import java.time.LocalDate
 private const val TRENDING_WINDOW_DAYS = 60L
 private const val TRENDING_COUNT = 10
 
-/** TMDb's own trending endpoint ignores the certification filter, so trending is built from discover. */
 internal class TrendingRepositoryImpl(
     private val remote: TrendingRemoteDataSource,
     private val local: TrendingLocalDataSource,

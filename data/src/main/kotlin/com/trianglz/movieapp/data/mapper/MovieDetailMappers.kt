@@ -3,8 +3,8 @@ package com.trianglz.movieapp.data.mapper
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
 import com.trianglz.movieapp.data.remote.dto.GenreDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
-import com.trianglz.movieapp.domain.movie.Genre
-import com.trianglz.movieapp.domain.movie.MovieDetail
+import com.trianglz.movieapp.domain.model.Genre
+import com.trianglz.movieapp.domain.model.MovieDetail
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 

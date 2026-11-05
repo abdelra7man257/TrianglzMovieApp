@@ -38,7 +38,6 @@ private val IbmPlexSansArabic =
         Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
     )
 
-/** Styles that are not part of the Material 3 [Typography] slots. */
 @Immutable
 data class ExtendedTypography(
     val posterTitle: TextStyle,
@@ -64,7 +63,6 @@ private fun textStyle(
         letterSpacing = letterSpacing,
     )
 
-/** Negative letter spacing breaks Arabic letter joining, so Arabic always uses zero. */
 internal fun movieTypography(isArabic: Boolean): Typography {
     val family = if (isArabic) IbmPlexSansArabic else PlusJakartaSans
     val extraBold = if (isArabic) FontWeight.Bold else FontWeight.ExtraBold
@@ -82,7 +80,6 @@ internal fun movieTypography(isArabic: Boolean): Typography {
     )
 }
 
-/** Fraunces has no Arabic glyphs, so poster titles use IBM Plex Sans Arabic Bold in Arabic. */
 internal fun movieExtendedTypography(isArabic: Boolean): ExtendedTypography {
     val family = if (isArabic) IbmPlexSansArabic else Fraunces
     val weight = if (isArabic) FontWeight.Bold else FontWeight.SemiBold
