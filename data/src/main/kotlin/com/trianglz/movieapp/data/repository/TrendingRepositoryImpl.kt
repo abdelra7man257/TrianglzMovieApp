@@ -13,7 +13,6 @@ import java.time.LocalDate
 private const val TRENDING_WINDOW_DAYS = 60L
 private const val TRENDING_COUNT = 10
 
-/** TMDb's own trending endpoint ignores the certification filter, so trending is built from discover. */
 internal class TrendingRepositoryImpl(
     private val remote: TrendingRemoteDataSource,
     private val local: TrendingLocalDataSource,

@@ -1,17 +1,17 @@
 package com.trianglz.movieapp.data.datasource.local.impl
 
-import androidx.room.withTransaction
 import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
-import com.trianglz.movieapp.data.local.AppDatabase
+import com.trianglz.movieapp.data.local.dao.MovieDao
+import com.trianglz.movieapp.data.local.dao.MoviePageDao
+import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
 
 internal class RoomMovieLocalDataSource(
-    private val database: AppDatabase,
+    private val movieDao: MovieDao,
+    private val moviePageDao: MoviePageDao,
+    private val remoteKeysDao: RemoteKeysDao,
 ) : MovieLocalDataSource {
-    private val movieDao = database.movieDao()
-    private val remoteKeysDao = database.remoteKeysDao()
-
     override fun pagingSource() = movieDao.pagingSource()
 
     override fun observeMovie(id: Int) = movieDao.observeById(id)
@@ -29,14 +29,7 @@ internal class RoomMovieLocalDataSource(
         clearExisting: Boolean,
     ) {
         val keys = movies.map { RemoteKeysEntity(movieId = it.id, nextPage = nextPage) }
-        database.withTransaction {
-            if (clearExisting) {
-                remoteKeysDao.clearAll()
-                movieDao.clearAll()
-            }
-            movieDao.insertAll(movies)
-            remoteKeysDao.upsertAll(keys)
-        }
+        moviePageDao.replacePage(movies, keys, clearExisting)
     }
 
     private fun String.escapeLike(): String = replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")

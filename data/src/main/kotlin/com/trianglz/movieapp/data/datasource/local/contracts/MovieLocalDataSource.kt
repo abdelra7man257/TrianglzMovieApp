@@ -17,7 +17,6 @@ internal interface MovieLocalDataSource {
 
     suspend fun getRemoteKeys(movieId: Int): RemoteKeysEntity?
 
-    /** Writes one fetched page and its remote keys atomically; [clearExisting] drops the cache first. */
     suspend fun storePage(
         movies: List<MovieEntity>,
         nextPage: Int?,

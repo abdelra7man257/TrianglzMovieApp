@@ -8,7 +8,6 @@ import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
 internal interface TmdbApi {
     suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>>
 
-    /** Newest popular movies, with the same content filter as the main list. */
     suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>>
 
     suspend fun getGenres(): Result<GenreListDto>

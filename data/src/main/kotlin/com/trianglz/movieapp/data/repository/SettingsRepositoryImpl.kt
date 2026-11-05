@@ -15,7 +15,6 @@ internal class SettingsRepositoryImpl(
     private val local: SettingsLocalDataSource,
     scope: CoroutineScope,
 ) : SettingsRepository {
-    // One small blocking read so the first frame already uses the saved theme and language.
     override val settings: StateFlow<AppSettings> =
         local.observeSettings().stateIn(scope, SharingStarted.Eagerly, runBlocking { local.readSettings() })
 

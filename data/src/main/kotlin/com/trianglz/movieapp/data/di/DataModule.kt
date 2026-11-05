@@ -54,6 +54,13 @@ val dataModule =
                 .build()
         }
 
+        single { get<AppDatabase>().movieDao() }
+        single { get<AppDatabase>().moviePageDao() }
+        single { get<AppDatabase>().remoteKeysDao() }
+        single { get<AppDatabase>().movieDetailDao() }
+        single { get<AppDatabase>().trendingDao() }
+        single { get<AppDatabase>().recentSearchDao() }
+
         singleOf(::MovieRemoteDataSourceImpl) bind MovieRemoteDataSource::class
         singleOf(::TrendingRemoteDataSourceImpl) bind TrendingRemoteDataSource::class
         singleOf(::RoomMovieLocalDataSource) bind MovieLocalDataSource::class

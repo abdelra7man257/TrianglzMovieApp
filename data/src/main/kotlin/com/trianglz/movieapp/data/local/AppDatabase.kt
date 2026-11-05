@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.trianglz.movieapp.data.local.dao.MovieDao
 import com.trianglz.movieapp.data.local.dao.MovieDetailDao
+import com.trianglz.movieapp.data.local.dao.MoviePageDao
 import com.trianglz.movieapp.data.local.dao.RecentSearchDao
 import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
 import com.trianglz.movieapp.data.local.dao.TrendingDao
@@ -26,6 +27,8 @@ import com.trianglz.movieapp.data.local.entity.TrendingEntity
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun movieDao(): MovieDao
+
+    abstract fun moviePageDao(): MoviePageDao
 
     abstract fun remoteKeysDao(): RemoteKeysDao
 
