@@ -33,8 +33,10 @@ internal class MovieRepositoryImpl(
     private val pagingConfig = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false)
     private val latestSearch = AtomicLong()
     private val offlineSearchResults = MutableStateFlow(false)
+    private val totalSearchResults = MutableStateFlow<Int?>(null)
 
     override val isOfflineSearchResults: StateFlow<Boolean> = offlineSearchResults
+    override val searchTotalResults: StateFlow<Int?> = totalSearchResults
 
     override fun getMovies(): Flow<PagingData<Movie>> =
         Pager(
@@ -46,9 +48,13 @@ internal class MovieRepositoryImpl(
     override fun searchMovies(query: String): Flow<PagingData<Movie>> {
         val searchId = latestSearch.incrementAndGet()
         offlineSearchResults.value = false
+        totalSearchResults.value = null
         return Pager(config = pagingConfig) {
-            SearchPagingSource(remote, local, query) { offline ->
-                if (latestSearch.get() == searchId) offlineSearchResults.value = offline
+            SearchPagingSource(remote, local, query) { offline, total ->
+                if (latestSearch.get() == searchId) {
+                    offlineSearchResults.value = offline
+                    totalSearchResults.value = total
+                }
             }
         }.flow
     }

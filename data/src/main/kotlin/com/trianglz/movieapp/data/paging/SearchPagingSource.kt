@@ -12,7 +12,7 @@ internal class SearchPagingSource(
     private val remote: MovieRemoteDataSource,
     private val local: MovieLocalDataSource,
     private val query: String,
-    private val reportOffline: (Boolean) -> Unit,
+    private val report: (isOffline: Boolean, totalResults: Int?) -> Unit,
 ) : PagingSource<Int, Movie>() {
     override fun getRefreshKey(state: PagingState<Int, Movie>): Int? =
         state.anchorPosition?.let { anchor ->
@@ -23,7 +23,7 @@ internal class SearchPagingSource(
         val page = params.key ?: FIRST_PAGE
         return remote.searchMovies(query, page).fold(
             onSuccess = { response ->
-                if (page == FIRST_PAGE) reportOffline(false)
+                if (page == FIRST_PAGE) report(false, response.totalResults)
                 LoadResult.Page(
                     data = response.results.map { it.toDomain() },
                     prevKey = null,
@@ -42,7 +42,7 @@ internal class SearchPagingSource(
 
     private suspend fun loadFromCache(): LoadResult<Int, Movie> {
         val cached = local.searchByTitle(query, CACHE_LIMIT)
-        reportOffline(true)
+        report(true, cached.size)
         return LoadResult.Page(data = cached.map { it.toDomain() }, prevKey = null, nextKey = null)
     }
 
