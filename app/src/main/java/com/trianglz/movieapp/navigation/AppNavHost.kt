@@ -5,6 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.trianglz.movieapp.feature.movielist.MovieListRoot
+import com.trianglz.movieapp.feature.search.SearchRoot
 
 @Composable
 fun AppNavHost() {
@@ -13,7 +14,13 @@ fun AppNavHost() {
         composable<MovieListRoute> {
             MovieListRoot(
                 onMovieClick = {},
-                onSearchClick = {},
+                onSearchClick = { navController.navigate(SearchRoute) },
+            )
+        }
+        composable<SearchRoute> {
+            SearchRoot(
+                onBack = navController::popBackStack,
+                onMovieClick = {},
             )
         }
     }
