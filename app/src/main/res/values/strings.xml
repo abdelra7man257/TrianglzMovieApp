@@ -1,25 +1,43 @@
 <resources>
     <string name="app_name" translatable="false">TrianglZMovieApp</string>
 
-    <string name="action_dismiss">Dismiss</string>
+    <string name="home_title">Discover</string>
+    <string name="home_subtitle">Popular this week</string>
+    <string name="home_trending_title">Trending today</string>
+    <string name="home_trending_swipe_hint">Swipe</string>
+    <string name="home_popular_title">Popular now</string>
+    <string name="home_rating_filter_hint">Rated PG-13 or lower</string>
+
+    <string name="search_hint">Search movies by title</string>
+    <string name="cd_search">Search movies</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_back">Back</string>
+
+    <string name="trending_rank">%1$s Trending</string>
+    <string name="cache_showing_saved">Showing saved movies</string>
+    <string name="cache_refreshing">· Refreshing…</string>
+    <string name="cache_updated_now">Updated just now</string>
+
+    <string name="paging_loading_more">Loading more movies…</string>
+    <string name="paging_error">Couldn’t load more movies</string>
+
     <string name="action_retry">Retry</string>
     <string name="action_try_again">Try again</string>
-    <string name="cache_refreshing">· Refreshing…</string>
-    <string name="cache_showing_saved">Showing saved movies</string>
-    <string name="cd_back">Back</string>
-    <string name="cd_clear_search">Clear search</string>
-    <string name="cd_search">Search movies</string>
-    <string name="detail_out_of_ten">/ 10</string>
+    <string name="action_dismiss">Dismiss</string>
+
     <string name="detail_votes">%1$s votes on TMDb</string>
-    <string name="error_no_internet_body">Connect to the internet to load movies.</string>
+    <string name="detail_out_of_ten">/ 10</string>
+
     <string name="error_no_internet_title">You’re offline</string>
-    <string name="paging_loading_more">Loading more movies…</string>
-    <string name="search_hint">Search movies by title</string>
-    <string name="search_recent_title">Recent searches</string>
-    <string name="trending_rank">%1$s Trending</string>
+    <string name="error_no_internet_body">Connect to the internet to load movies.</string>
     <string name="error_timeout">Taking too long, please retry</string>
     <string name="error_unauthorized">Invalid API key</string>
     <string name="error_not_found">Movie not found</string>
     <string name="error_server">Server problem, please retry</string>
     <string name="error_unknown">Something went wrong</string>
+
+    <string name="list_empty_title">No movies yet</string>
+
+    <string name="search_recent_title">Recent searches</string>
+
 </resources>
