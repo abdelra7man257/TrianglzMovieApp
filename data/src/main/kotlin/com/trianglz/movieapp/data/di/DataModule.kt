@@ -5,11 +5,13 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.trianglz.movieapp.data.datasource.local.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.datasource.local.contracts.RecentSearchLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.DataStoreSettingsLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieDetailLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieLocalDataSource
+import com.trianglz.movieapp.data.datasource.local.impl.RoomRecentSearchLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomTrendingLocalDataSource
 import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.datasource.remote.contracts.TrendingRemoteDataSource
@@ -20,10 +22,12 @@ import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.data.remote.createHttpClient
 import com.trianglz.movieapp.data.remote.impl.KtorTmdbApi
 import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
+import com.trianglz.movieapp.data.repository.RecentSearchesRepositoryImpl
 import com.trianglz.movieapp.data.repository.SettingsRepositoryImpl
 import com.trianglz.movieapp.data.repository.TrendingRepositoryImpl
 import com.trianglz.movieapp.domain.movie.MovieRepository
 import com.trianglz.movieapp.domain.movie.TrendingRepository
+import com.trianglz.movieapp.domain.search.RecentSearchesRepository
 import com.trianglz.movieapp.domain.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -55,6 +59,7 @@ val dataModule =
         singleOf(::RoomMovieLocalDataSource) bind MovieLocalDataSource::class
         singleOf(::RoomMovieDetailLocalDataSource) bind MovieDetailLocalDataSource::class
         singleOf(::RoomTrendingLocalDataSource) bind TrendingLocalDataSource::class
+        singleOf(::RoomRecentSearchLocalDataSource) bind RecentSearchLocalDataSource::class
         single {
             PreferenceDataStoreFactory.create(
                 produceFile = { androidContext().preferencesDataStoreFile(SETTINGS_STORE) },
@@ -64,5 +69,6 @@ val dataModule =
 
         singleOf(::MovieRepositoryImpl) bind MovieRepository::class
         singleOf(::TrendingRepositoryImpl) bind TrendingRepository::class
+        singleOf(::RecentSearchesRepositoryImpl) bind RecentSearchesRepository::class
         single<SettingsRepository> { SettingsRepositoryImpl(get(), get(named(APPLICATION_SCOPE))) }
     }
