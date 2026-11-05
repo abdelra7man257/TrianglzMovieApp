@@ -5,16 +5,15 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import com.trianglz.movieapp.data.local.AppDatabase
-import com.trianglz.movieapp.data.local.dao.MovieDao
-import com.trianglz.movieapp.data.local.dao.MovieDetailDao
+import com.trianglz.movieapp.data.datasource.local.contracts.MovieDetailLocalDataSource
+import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.data.mapper.toEntity
 import com.trianglz.movieapp.data.mapper.toPartialDetail
 import com.trianglz.movieapp.data.paging.MovieRemoteMediator
 import com.trianglz.movieapp.data.paging.PAGE_SIZE
 import com.trianglz.movieapp.data.paging.SearchPagingSource
-import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.domain.movie.Movie
 import com.trianglz.movieapp.domain.movie.MovieDetail
 import com.trianglz.movieapp.domain.movie.MovieRepository
@@ -27,10 +26,9 @@ import java.util.concurrent.atomic.AtomicLong
 
 @OptIn(ExperimentalPagingApi::class)
 internal class MovieRepositoryImpl(
-    private val api: TmdbApi,
-    private val database: AppDatabase,
-    private val movieDao: MovieDao,
-    private val movieDetailDao: MovieDetailDao,
+    private val remote: MovieRemoteDataSource,
+    private val local: MovieLocalDataSource,
+    private val detailLocal: MovieDetailLocalDataSource,
 ) : MovieRepository {
     private val pagingConfig = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false)
     private val latestSearch = AtomicLong()
@@ -41,15 +39,15 @@ internal class MovieRepositoryImpl(
     override fun getMovies(): Flow<PagingData<Movie>> =
         Pager(
             config = pagingConfig,
-            remoteMediator = MovieRemoteMediator(api, database),
-            pagingSourceFactory = { movieDao.pagingSource() },
+            remoteMediator = MovieRemoteMediator(remote, local),
+            pagingSourceFactory = { local.pagingSource() },
         ).flow.map { data -> data.map { it.toDomain() } }
 
     override fun searchMovies(query: String): Flow<PagingData<Movie>> {
         val searchId = latestSearch.incrementAndGet()
         offlineSearchResults.value = false
         return Pager(config = pagingConfig) {
-            SearchPagingSource(api, movieDao, query) { offline ->
+            SearchPagingSource(remote, local, query) { offline ->
                 if (latestSearch.get() == searchId) offlineSearchResults.value = offline
             }
         }.flow
@@ -57,10 +55,10 @@ internal class MovieRepositoryImpl(
 
     override fun observeMovieDetail(id: Int): Flow<MovieDetail?> =
         combine(
-            movieDetailDao.observe(id),
-            movieDao.observeById(id),
+            detailLocal.observeDetail(id),
+            local.observeMovie(id),
         ) { detail, listRow -> detail?.toDomain() ?: listRow?.toPartialDetail() }
 
     override suspend fun refreshMovieDetail(id: Int): Result<Unit> =
-        api.getMovieDetail(id).map { movieDetailDao.upsert(it.toEntity()) }
+        remote.getMovieDetail(id).map { detailLocal.upsertDetail(it.toEntity()) }
 }

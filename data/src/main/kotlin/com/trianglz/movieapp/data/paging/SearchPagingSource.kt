@@ -2,15 +2,15 @@ package com.trianglz.movieapp.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.trianglz.movieapp.data.local.dao.MovieDao
+import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
-import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.domain.movie.Movie
 
 internal class SearchPagingSource(
-    private val api: TmdbApi,
-    private val movieDao: MovieDao,
+    private val remote: MovieRemoteDataSource,
+    private val local: MovieLocalDataSource,
     private val query: String,
     private val reportOffline: (Boolean) -> Unit,
 ) : PagingSource<Int, Movie>() {
@@ -21,7 +21,7 @@ internal class SearchPagingSource(
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Movie> {
         val page = params.key ?: FIRST_PAGE
-        return api.searchMovies(query, page).fold(
+        return remote.searchMovies(query, page).fold(
             onSuccess = { response ->
                 if (page == FIRST_PAGE) reportOffline(false)
                 LoadResult.Page(
@@ -41,13 +41,10 @@ internal class SearchPagingSource(
     }
 
     private suspend fun loadFromCache(): LoadResult<Int, Movie> {
-        val cached =
-            movieDao.searchByTitle(pattern = "%${query.escapeLike()}%", limit = CACHE_LIMIT)
+        val cached = local.searchByTitle(query, CACHE_LIMIT)
         reportOffline(true)
         return LoadResult.Page(data = cached.map { it.toDomain() }, prevKey = null, nextKey = null)
     }
-
-    private fun String.escapeLike(): String = replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
     private companion object {
         const val CACHE_LIMIT = 100
