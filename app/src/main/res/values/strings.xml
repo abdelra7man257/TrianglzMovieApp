@@ -1,10 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">TrianglZMovieApp</string>
-    <string name="error_no_connection">No internet connection</string>
-    <string name="error_timeout">The request timed out. Try again.</string>
-    <string name="error_unauthorized">Access to the movie service was denied</string>
-    <string name="error_server">The server is unavailable right now. Try again later.</string>
-    <string name="error_unknown">Something went wrong</string>
 
     <string name="action_dismiss">Dismiss</string>
     <string name="action_retry">Retry</string>
@@ -22,4 +17,9 @@
     <string name="search_hint">Search movies by title</string>
     <string name="search_recent_title">Recent searches</string>
     <string name="trending_rank">%1$s Trending</string>
+    <string name="error_timeout">Taking too long, please retry</string>
+    <string name="error_unauthorized">Invalid API key</string>
+    <string name="error_not_found">Movie not found</string>
+    <string name="error_server">Server problem, please retry</string>
+    <string name="error_unknown">Something went wrong</string>
 </resources>

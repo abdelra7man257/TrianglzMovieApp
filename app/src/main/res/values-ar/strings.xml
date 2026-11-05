@@ -1,9 +1,4 @@
 <resources>
-    <string name="error_no_connection">لا يوجد اتصال بالإنترنت</string>
-    <string name="error_timeout">انتهت مهلة الطلب. حاول مرة أخرى.</string>
-    <string name="error_unauthorized">تم رفض الوصول إلى خدمة الأفلام</string>
-    <string name="error_server">الخادم غير متاح حاليًا. حاول لاحقًا.</string>
-    <string name="error_unknown">حدث خطأ ما</string>
 
     <string name="action_dismiss">إغلاق</string>
     <string name="action_retry">إعادة المحاولة</string>
@@ -21,4 +16,9 @@
     <string name="search_hint">ابحث عن فيلم بالاسم</string>
     <string name="search_recent_title">عمليات البحث الأخيرة</string>
     <string name="trending_rank">رائج %1$s</string>
+    <string name="error_timeout">الاتصال يستغرق وقتًا طويلًا، حاول مرة أخرى</string>
+    <string name="error_unauthorized">مفتاح الـ API غير صالح</string>
+    <string name="error_not_found">الفيلم غير موجود</string>
+    <string name="error_server">مشكلة في الخادم، حاول مرة أخرى</string>
+    <string name="error_unknown">حدث خطأ ما</string>
 </resources>
