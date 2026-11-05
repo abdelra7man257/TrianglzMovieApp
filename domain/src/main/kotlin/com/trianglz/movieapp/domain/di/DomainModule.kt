@@ -3,7 +3,9 @@ package com.trianglz.movieapp.domain.di
 import com.trianglz.movieapp.domain.movie.usecase.GetMoviesUseCase
 import com.trianglz.movieapp.domain.movie.usecase.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.movie.usecase.ObserveOfflineSearchUseCase
+import com.trianglz.movieapp.domain.movie.usecase.ObserveTrendingUseCase
 import com.trianglz.movieapp.domain.movie.usecase.RefreshMovieDetailUseCase
+import com.trianglz.movieapp.domain.movie.usecase.RefreshTrendingUseCase
 import com.trianglz.movieapp.domain.movie.usecase.SearchMoviesUseCase
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
@@ -15,4 +17,6 @@ val domainModule =
         factoryOf(::ObserveOfflineSearchUseCase)
         factoryOf(::ObserveMovieDetailUseCase)
         factoryOf(::RefreshMovieDetailUseCase)
+        factoryOf(::ObserveTrendingUseCase)
+        factoryOf(::RefreshTrendingUseCase)
     }
