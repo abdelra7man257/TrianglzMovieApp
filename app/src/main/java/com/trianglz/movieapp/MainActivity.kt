@@ -4,17 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.navigation.AppNavHost
+import com.trianglz.movieapp.shell.AppShell
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            MovieTheme {
-                AppNavHost()
-            }
-        }
+        setContent { AppShell() }
     }
 }

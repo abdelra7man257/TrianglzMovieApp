@@ -118,7 +118,7 @@ private fun MovieGrid(
                 start = spacing.screenHorizontal,
                 end = spacing.screenHorizontal,
                 top = spacing.s16,
-                bottom = spacing.s24,
+                bottom = spacing.s24 + MovieSize.floatingControlsClearance,
             ),
         horizontalArrangement = Arrangement.spacedBy(spacing.gridHorizontalGap),
         verticalArrangement = Arrangement.spacedBy(spacing.gridVerticalGap),

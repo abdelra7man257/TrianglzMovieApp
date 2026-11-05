@@ -1,9 +1,13 @@
 package com.trianglz.movieapp.data.di
 
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.trianglz.movieapp.data.datasource.local.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSource
+import com.trianglz.movieapp.data.datasource.local.impl.DataStoreSettingsLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieDetailLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomMovieLocalDataSource
 import com.trianglz.movieapp.data.datasource.local.impl.RoomTrendingLocalDataSource
@@ -16,18 +20,27 @@ import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.data.remote.createHttpClient
 import com.trianglz.movieapp.data.remote.impl.KtorTmdbApi
 import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
+import com.trianglz.movieapp.data.repository.SettingsRepositoryImpl
 import com.trianglz.movieapp.data.repository.TrendingRepositoryImpl
 import com.trianglz.movieapp.domain.movie.MovieRepository
 import com.trianglz.movieapp.domain.movie.TrendingRepository
+import com.trianglz.movieapp.domain.settings.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.qualifier.named
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
 private const val DATABASE_NAME = "movies.db"
+private const val SETTINGS_STORE = "settings"
+private const val APPLICATION_SCOPE = "applicationScope"
 
 val dataModule =
     module {
+        single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
         single { createHttpClient(get()) }
         single<TmdbApi> { KtorTmdbApi(get()) }
         single {
@@ -42,7 +55,14 @@ val dataModule =
         singleOf(::RoomMovieLocalDataSource) bind MovieLocalDataSource::class
         singleOf(::RoomMovieDetailLocalDataSource) bind MovieDetailLocalDataSource::class
         singleOf(::RoomTrendingLocalDataSource) bind TrendingLocalDataSource::class
+        single {
+            PreferenceDataStoreFactory.create(
+                produceFile = { androidContext().preferencesDataStoreFile(SETTINGS_STORE) },
+            )
+        }
+        singleOf(::DataStoreSettingsLocalDataSource) bind SettingsLocalDataSource::class
 
         singleOf(::MovieRepositoryImpl) bind MovieRepository::class
         singleOf(::TrendingRepositoryImpl) bind TrendingRepository::class
+        single<SettingsRepository> { SettingsRepositoryImpl(get(), get(named(APPLICATION_SCOPE))) }
     }
