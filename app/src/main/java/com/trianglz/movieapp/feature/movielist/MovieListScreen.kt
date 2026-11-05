@@ -39,29 +39,29 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.designsystem.component.CacheStatus
-import com.trianglz.movieapp.designsystem.component.CacheStatusChip
-import com.trianglz.movieapp.designsystem.component.EmptyState
-import com.trianglz.movieapp.designsystem.component.FeaturedCarousel
-import com.trianglz.movieapp.designsystem.component.FullScreenError
-import com.trianglz.movieapp.designsystem.component.MovieSnackbar
-import com.trianglz.movieapp.designsystem.component.PagingFooter
-import com.trianglz.movieapp.designsystem.component.PosterCard
-import com.trianglz.movieapp.designsystem.component.SearchBarButton
-import com.trianglz.movieapp.designsystem.component.SectionHeader
-import com.trianglz.movieapp.designsystem.component.ShimmerCarouselCard
-import com.trianglz.movieapp.designsystem.component.ShimmerPosterGrid
-import com.trianglz.movieapp.designsystem.component.SnackbarType
-import com.trianglz.movieapp.designsystem.component.showAutoDismissing
-import com.trianglz.movieapp.designsystem.component.showMovieSnackbar
+import com.trianglz.movieapp.common.error.toErrorMessageRes
+import com.trianglz.movieapp.common.error.toSnackbarType
+import com.trianglz.movieapp.common.paging.ListContent
+import com.trianglz.movieapp.common.paging.toListContent
+import com.trianglz.movieapp.designsystem.component.common.SectionHeader
+import com.trianglz.movieapp.designsystem.component.feedback.CacheStatus
+import com.trianglz.movieapp.designsystem.component.feedback.CacheStatusChip
+import com.trianglz.movieapp.designsystem.component.feedback.EmptyState
+import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
+import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbar
+import com.trianglz.movieapp.designsystem.component.feedback.PagingFooter
+import com.trianglz.movieapp.designsystem.component.feedback.ShimmerCarouselCard
+import com.trianglz.movieapp.designsystem.component.feedback.ShimmerPosterGrid
+import com.trianglz.movieapp.designsystem.component.feedback.SnackbarType
+import com.trianglz.movieapp.designsystem.component.feedback.showAutoDismissing
+import com.trianglz.movieapp.designsystem.component.feedback.showMovieSnackbar
+import com.trianglz.movieapp.designsystem.component.movie.FeaturedCarousel
+import com.trianglz.movieapp.designsystem.component.movie.PosterCard
+import com.trianglz.movieapp.designsystem.component.search.SearchBarButton
 import com.trianglz.movieapp.designsystem.modifier.bleed
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.Movie
-import com.trianglz.movieapp.error.toErrorMessageRes
-import com.trianglz.movieapp.error.toSnackbarType
-import com.trianglz.movieapp.feature.common.ListContent
-import com.trianglz.movieapp.feature.common.toListContent
 
 private const val FULL_SPAN_CONTENT = "full"
 
@@ -110,7 +110,6 @@ private fun MovieGrid(
     onAction: (MovieListUiAction) -> Unit,
 ) {
     val spacing = MovieTheme.spacing
-    val focusManager = LocalFocusManager.current
     LazyVerticalGrid(
         columns = GridCells.Fixed(MovieSize.gridColumns),
         contentPadding =
@@ -244,7 +243,6 @@ private fun LazyGridScope.movieContent(
 
 private val ERROR_HEIGHT = 320.dp
 
-/** Shows snackbars for a failed refresh over cached items, and once when a refresh over the cache finishes. */
 @Composable
 private fun RefreshFeedback(
     movies: LazyPagingItems<Movie>,

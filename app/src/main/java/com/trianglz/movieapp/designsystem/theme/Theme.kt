@@ -9,7 +9,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 
 private const val ARABIC = "ar"
 
-/** Dynamic color is off on purpose: the brand palette is always used. */
 @Composable
 fun MovieTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

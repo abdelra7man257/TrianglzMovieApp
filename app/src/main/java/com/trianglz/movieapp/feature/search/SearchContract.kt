@@ -1,5 +1,8 @@
 package com.trianglz.movieapp.feature.search
 
+import androidx.compose.runtime.Stable
+
+@Stable
 data class SearchUiState(
     val query: String = "",
     val recent: List<String> = emptyList(),

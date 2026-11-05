@@ -45,7 +45,6 @@ class MovieListViewModel(
         }
     }
 
-    /** A failed refresh keeps the cached trending movies, and the carousel hides when there are none. */
     private fun refresh() {
         viewModelScope.launch {
             refreshTrendingUseCase()

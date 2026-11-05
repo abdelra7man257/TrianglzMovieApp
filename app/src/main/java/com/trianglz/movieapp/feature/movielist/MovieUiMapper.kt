@@ -1,7 +1,7 @@
 package com.trianglz.movieapp.feature.movielist
 
 import com.trianglz.movieapp.BuildConfig
-import com.trianglz.movieapp.designsystem.component.formatRating
+import com.trianglz.movieapp.designsystem.component.common.formatRating
 import com.trianglz.movieapp.designsystem.model.MovieUi
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.TrendingMovie
