@@ -7,6 +7,8 @@ import com.trianglz.movieapp.domain.movie.usecase.ObserveTrendingUseCase
 import com.trianglz.movieapp.domain.movie.usecase.RefreshMovieDetailUseCase
 import com.trianglz.movieapp.domain.movie.usecase.RefreshTrendingUseCase
 import com.trianglz.movieapp.domain.movie.usecase.SearchMoviesUseCase
+import com.trianglz.movieapp.domain.search.ObserveRecentSearchesUseCase
+import com.trianglz.movieapp.domain.search.SaveRecentSearchUseCase
 import com.trianglz.movieapp.domain.settings.usecase.ObserveSettingsUseCase
 import com.trianglz.movieapp.domain.settings.usecase.SetLanguageUseCase
 import com.trianglz.movieapp.domain.settings.usecase.SetThemeModeUseCase
@@ -20,6 +22,8 @@ val domainModule =
         factoryOf(::ObserveOfflineSearchUseCase)
         factoryOf(::ObserveMovieDetailUseCase)
         factoryOf(::RefreshMovieDetailUseCase)
+        factoryOf(::ObserveRecentSearchesUseCase)
+        factoryOf(::SaveRecentSearchUseCase)
         factoryOf(::ObserveTrendingUseCase)
         factoryOf(::RefreshTrendingUseCase)
         factoryOf(::ObserveSettingsUseCase)
