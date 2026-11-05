@@ -12,4 +12,5 @@ data class MovieDto(
     @SerialName("backdrop_path") val backdropPath: String? = null,
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("vote_average") val voteAverage: Double = 0.0,
+    @SerialName("genre_ids") val genreIds: List<Int> = emptyList(),
 )

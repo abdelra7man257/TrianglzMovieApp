@@ -9,7 +9,7 @@ import com.trianglz.movieapp.data.local.AppDatabase
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
 import com.trianglz.movieapp.data.mapper.toEntity
-import com.trianglz.movieapp.data.remote.TmdbApi
+import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
 

@@ -14,7 +14,7 @@ import com.trianglz.movieapp.data.mapper.toPartialDetail
 import com.trianglz.movieapp.data.paging.MovieRemoteMediator
 import com.trianglz.movieapp.data.paging.PAGE_SIZE
 import com.trianglz.movieapp.data.paging.SearchPagingSource
-import com.trianglz.movieapp.data.remote.TmdbApi
+import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.domain.movie.Movie
 import com.trianglz.movieapp.domain.movie.MovieDetail
 import com.trianglz.movieapp.domain.movie.MovieRepository

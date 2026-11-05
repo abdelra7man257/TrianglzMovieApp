@@ -4,7 +4,7 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.trianglz.movieapp.data.local.dao.MovieDao
 import com.trianglz.movieapp.data.mapper.toDomain
-import com.trianglz.movieapp.data.remote.TmdbApi
+import com.trianglz.movieapp.data.remote.contracts.TmdbApi
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.domain.movie.Movie
 
