@@ -40,4 +40,6 @@
 
     <string name="search_recent_title">Recent searches</string>
 
+    <string name="cd_change_theme">Change theme</string>
+    <string name="cd_change_language">Change language</string>
 </resources>

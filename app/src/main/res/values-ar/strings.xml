@@ -38,4 +38,6 @@
 
     <string name="search_recent_title">عمليات البحث الأخيرة</string>
 
+    <string name="cd_change_theme">تغيير المظهر</string>
+    <string name="cd_change_language">تغيير اللغة</string>
 </resources>
