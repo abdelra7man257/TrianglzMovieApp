@@ -42,4 +42,15 @@
 
     <string name="cd_change_theme">Change theme</string>
     <string name="cd_change_language">Change language</string>
+
+    <string name="search_results_for">Results for “%1$s”</string>
+    <string name="search_empty_title">No movies match “%1$s”</string>
+    <string name="search_empty_body">Check the spelling or try another title.</string>
+    <string name="search_offline_results">You’re offline. Showing saved results.</string>
+    <string name="search_idle_title">Find a movie</string>
+    <string name="search_idle_body">Start typing a title to see results.</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$s movie</item>
+        <item quantity="other">%1$s movies</item>
+    </plurals>
 </resources>
