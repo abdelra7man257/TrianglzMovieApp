@@ -41,7 +41,7 @@ import com.trianglz.movieapp.designsystem.component.SearchResultRow
 import com.trianglz.movieapp.designsystem.component.ShimmerResultRows
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.domain.movie.Movie
+import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.error.toErrorMessageRes
 import com.trianglz.movieapp.feature.common.ListContent
 import com.trianglz.movieapp.feature.common.toListContent

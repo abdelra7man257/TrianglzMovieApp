@@ -15,7 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.ThemeMode
 import com.trianglz.movieapp.navigation.AppNavHost
 import org.koin.compose.viewmodel.koinViewModel
 import java.util.Locale

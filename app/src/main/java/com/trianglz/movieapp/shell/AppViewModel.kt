@@ -2,10 +2,10 @@ package com.trianglz.movieapp.shell
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.trianglz.movieapp.domain.settings.AppSettings
-import com.trianglz.movieapp.domain.settings.usecase.ObserveSettingsUseCase
-import com.trianglz.movieapp.domain.settings.usecase.SetLanguageUseCase
-import com.trianglz.movieapp.domain.settings.usecase.SetThemeModeUseCase
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.usecase.settings.ObserveSettingsUseCase
+import com.trianglz.movieapp.domain.usecase.settings.SetLanguageUseCase
+import com.trianglz.movieapp.domain.usecase.settings.SetThemeModeUseCase
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map

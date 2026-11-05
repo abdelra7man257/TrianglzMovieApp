@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.domain.movie.usecase.GetMoviesUseCase
-import com.trianglz.movieapp.domain.movie.usecase.ObserveTrendingUseCase
-import com.trianglz.movieapp.domain.movie.usecase.RefreshTrendingUseCase
+import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.usecase.movie.GetMoviesUseCase
+import com.trianglz.movieapp.domain.usecase.trending.ObserveTrendingUseCase
+import com.trianglz.movieapp.domain.usecase.trending.RefreshTrendingUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

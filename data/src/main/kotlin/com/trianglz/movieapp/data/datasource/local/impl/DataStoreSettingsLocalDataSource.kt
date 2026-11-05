@@ -5,9 +5,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
-import com.trianglz.movieapp.domain.settings.AppLanguage
-import com.trianglz.movieapp.domain.settings.AppSettings
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map

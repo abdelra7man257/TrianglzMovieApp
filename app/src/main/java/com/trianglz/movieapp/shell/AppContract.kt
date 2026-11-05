@@ -1,8 +1,8 @@
 package com.trianglz.movieapp.shell
 
 import androidx.compose.runtime.Stable
-import com.trianglz.movieapp.domain.settings.AppLanguage
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.ThemeMode
 
 @Stable
 data class AppUiState(

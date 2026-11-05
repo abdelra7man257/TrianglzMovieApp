@@ -1,7 +1,7 @@
 package com.trianglz.movieapp.data.repository
 
 import com.trianglz.movieapp.data.datasource.local.contracts.RecentSearchLocalDataSource
-import com.trianglz.movieapp.domain.search.RecentSearchesRepository
+import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
 import kotlinx.coroutines.flow.Flow
 
 private const val VISIBLE_COUNT = 6

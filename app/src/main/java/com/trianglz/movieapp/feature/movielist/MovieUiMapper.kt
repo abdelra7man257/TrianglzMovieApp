@@ -3,8 +3,8 @@ package com.trianglz.movieapp.feature.movielist
 import com.trianglz.movieapp.BuildConfig
 import com.trianglz.movieapp.designsystem.component.formatRating
 import com.trianglz.movieapp.designsystem.model.MovieUi
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.domain.movie.TrendingMovie
+import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.model.TrendingMovie
 
 private const val POSTER_SIZE = "w342"
 private const val BACKDROP_SIZE = "w780"

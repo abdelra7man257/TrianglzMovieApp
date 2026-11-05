@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.domain.movie
+package com.trianglz.movieapp.domain.model
 
 data class MovieDetail(
     val id: Int,

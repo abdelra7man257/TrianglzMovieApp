@@ -1,10 +1,10 @@
 package com.trianglz.movieapp.data.repository
 
 import com.trianglz.movieapp.data.datasource.local.contracts.SettingsLocalDataSource
-import com.trianglz.movieapp.domain.settings.AppLanguage
-import com.trianglz.movieapp.domain.settings.AppSettings
-import com.trianglz.movieapp.domain.settings.SettingsRepository
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.model.ThemeMode
+import com.trianglz.movieapp.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

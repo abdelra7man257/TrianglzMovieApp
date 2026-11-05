@@ -1,9 +1,11 @@
-package com.trianglz.movieapp.domain.settings
+package com.trianglz.movieapp.domain.repository
 
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.model.ThemeMode
 import kotlinx.coroutines.flow.StateFlow
 
 interface SettingsRepository {
-    /** Backed by the persisted settings, so every write is emitted here. */
     val settings: StateFlow<AppSettings>
 
     suspend fun setThemeMode(mode: ThemeMode)

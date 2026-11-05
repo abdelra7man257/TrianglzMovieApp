@@ -1,9 +1,8 @@
-package com.trianglz.movieapp.domain.search
+package com.trianglz.movieapp.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 
 interface RecentSearchesRepository {
-    /** Most recent first. */
     fun observeRecent(): Flow<List<String>>
 
     suspend fun save(query: String)

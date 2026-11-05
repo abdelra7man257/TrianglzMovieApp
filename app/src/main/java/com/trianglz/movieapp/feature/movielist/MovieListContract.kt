@@ -1,7 +1,7 @@
 package com.trianglz.movieapp.feature.movielist
 
 import androidx.compose.runtime.Stable
-import com.trianglz.movieapp.domain.movie.TrendingMovie
+import com.trianglz.movieapp.domain.model.TrendingMovie
 
 @Stable
 data class MovieListUiState(

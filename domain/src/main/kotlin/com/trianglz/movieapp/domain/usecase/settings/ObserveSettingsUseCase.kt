@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.domain.settings.usecase
+package com.trianglz.movieapp.domain.usecase.settings
 
-import com.trianglz.movieapp.domain.settings.AppSettings
-import com.trianglz.movieapp.domain.settings.SettingsRepository
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.StateFlow
 
 class ObserveSettingsUseCase(

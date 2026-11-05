@@ -1,8 +1,8 @@
-package com.trianglz.movieapp.domain.movie.usecase
+package com.trianglz.movieapp.domain.usecase.movie
 
 import androidx.paging.PagingData
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.domain.movie.MovieRepository
+import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.repository.MovieRepository
 import kotlinx.coroutines.flow.Flow
 
 class GetMoviesUseCase(

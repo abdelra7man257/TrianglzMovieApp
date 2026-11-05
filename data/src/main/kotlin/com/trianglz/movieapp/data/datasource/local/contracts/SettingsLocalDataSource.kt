@@ -1,8 +1,8 @@
 package com.trianglz.movieapp.data.datasource.local.contracts
 
-import com.trianglz.movieapp.domain.settings.AppLanguage
-import com.trianglz.movieapp.domain.settings.AppSettings
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.AppSettings
+import com.trianglz.movieapp.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 
 internal interface SettingsLocalDataSource {

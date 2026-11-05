@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.domain.movie.usecase
+package com.trianglz.movieapp.domain.usecase.movie
 
-import com.trianglz.movieapp.domain.movie.MovieDetail
-import com.trianglz.movieapp.domain.movie.MovieRepository
+import com.trianglz.movieapp.domain.model.MovieDetail
+import com.trianglz.movieapp.domain.repository.MovieRepository
 import kotlinx.coroutines.flow.Flow
 
 class ObserveMovieDetailUseCase(

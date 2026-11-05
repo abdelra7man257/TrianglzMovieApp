@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.domain.settings
+package com.trianglz.movieapp.domain.model
 
 data class AppSettings(
     val themeMode: ThemeMode,

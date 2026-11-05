@@ -14,9 +14,9 @@ import com.trianglz.movieapp.data.mapper.toPartialDetail
 import com.trianglz.movieapp.data.paging.MovieRemoteMediator
 import com.trianglz.movieapp.data.paging.PAGE_SIZE
 import com.trianglz.movieapp.data.paging.SearchPagingSource
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.domain.movie.MovieDetail
-import com.trianglz.movieapp.domain.movie.MovieRepository
+import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.model.MovieDetail
+import com.trianglz.movieapp.domain.repository.MovieRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

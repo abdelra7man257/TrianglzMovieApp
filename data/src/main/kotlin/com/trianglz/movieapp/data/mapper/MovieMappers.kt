@@ -2,8 +2,8 @@ package com.trianglz.movieapp.data.mapper
 
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.remote.dto.MovieDto
-import com.trianglz.movieapp.domain.movie.Movie
-import com.trianglz.movieapp.domain.movie.MovieDetail
+import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.model.MovieDetail
 
 internal fun MovieDto.toEntity(position: Int): MovieEntity =
     MovieEntity(

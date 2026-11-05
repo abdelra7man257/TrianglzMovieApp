@@ -1,5 +1,6 @@
-package com.trianglz.movieapp.domain.search
+package com.trianglz.movieapp.domain.usecase.search
 
+import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
 import kotlinx.coroutines.flow.Flow
 
 class ObserveRecentSearchesUseCase(

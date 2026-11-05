@@ -1,7 +1,7 @@
-package com.trianglz.movieapp.domain.movie.usecase
+package com.trianglz.movieapp.domain.usecase.trending
 
-import com.trianglz.movieapp.domain.movie.TrendingMovie
-import com.trianglz.movieapp.domain.movie.TrendingRepository
+import com.trianglz.movieapp.domain.model.TrendingMovie
+import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.flow.Flow
 
 class ObserveTrendingUseCase(

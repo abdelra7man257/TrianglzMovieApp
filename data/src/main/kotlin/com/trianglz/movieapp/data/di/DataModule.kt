@@ -25,10 +25,10 @@ import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
 import com.trianglz.movieapp.data.repository.RecentSearchesRepositoryImpl
 import com.trianglz.movieapp.data.repository.SettingsRepositoryImpl
 import com.trianglz.movieapp.data.repository.TrendingRepositoryImpl
-import com.trianglz.movieapp.domain.movie.MovieRepository
-import com.trianglz.movieapp.domain.movie.TrendingRepository
-import com.trianglz.movieapp.domain.search.RecentSearchesRepository
-import com.trianglz.movieapp.domain.settings.SettingsRepository
+import com.trianglz.movieapp.domain.repository.MovieRepository
+import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
+import com.trianglz.movieapp.domain.repository.SettingsRepository
+import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

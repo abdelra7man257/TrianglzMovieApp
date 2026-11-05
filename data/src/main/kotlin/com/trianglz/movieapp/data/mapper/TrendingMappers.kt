@@ -2,7 +2,7 @@ package com.trianglz.movieapp.data.mapper
 
 import com.trianglz.movieapp.data.local.entity.TrendingEntity
 import com.trianglz.movieapp.data.remote.dto.MovieDto
-import com.trianglz.movieapp.domain.movie.TrendingMovie
+import com.trianglz.movieapp.domain.model.TrendingMovie
 
 internal fun MovieDto.toTrendingEntity(
     rank: Int,

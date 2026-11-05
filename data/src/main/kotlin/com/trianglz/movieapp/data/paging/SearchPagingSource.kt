@@ -6,7 +6,7 @@ import com.trianglz.movieapp.data.datasource.local.contracts.MovieLocalDataSourc
 import com.trianglz.movieapp.data.datasource.remote.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.domain.error.AppException
-import com.trianglz.movieapp.domain.movie.Movie
+import com.trianglz.movieapp.domain.model.Movie
 
 internal class SearchPagingSource(
     private val remote: MovieRemoteDataSource,

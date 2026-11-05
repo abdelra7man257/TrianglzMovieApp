@@ -22,8 +22,8 @@ import com.trianglz.movieapp.designsystem.component.HeaderIconButton
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.domain.settings.AppLanguage
-import com.trianglz.movieapp.domain.settings.ThemeMode
+import com.trianglz.movieapp.domain.model.AppLanguage
+import com.trianglz.movieapp.domain.model.ThemeMode
 
 @Composable
 fun AppControls(

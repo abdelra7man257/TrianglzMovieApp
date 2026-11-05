@@ -1,6 +1,6 @@
-package com.trianglz.movieapp.domain.movie.usecase
+package com.trianglz.movieapp.domain.usecase.search
 
-import com.trianglz.movieapp.domain.movie.MovieRepository
+import com.trianglz.movieapp.domain.repository.MovieRepository
 import kotlinx.coroutines.flow.StateFlow
 
 class ObserveSearchTotalResultsUseCase(

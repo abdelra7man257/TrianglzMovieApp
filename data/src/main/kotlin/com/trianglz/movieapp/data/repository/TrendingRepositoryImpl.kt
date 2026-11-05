@@ -4,8 +4,8 @@ import com.trianglz.movieapp.data.datasource.local.contracts.TrendingLocalDataSo
 import com.trianglz.movieapp.data.datasource.remote.contracts.TrendingRemoteDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.data.mapper.toTrendingEntity
-import com.trianglz.movieapp.domain.movie.TrendingMovie
-import com.trianglz.movieapp.domain.movie.TrendingRepository
+import com.trianglz.movieapp.domain.model.TrendingMovie
+import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
