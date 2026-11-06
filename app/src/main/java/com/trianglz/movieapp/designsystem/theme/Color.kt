@@ -107,5 +107,4 @@ private val PosterPlaceholderColors =
         Color(0xFF4A3B6B),
     )
 
-fun posterPlaceholderColor(movieId: Int): Color =
-    PosterPlaceholderColors[Math.floorMod(movieId, PosterPlaceholderColors.size)]
+fun Int.toPosterPlaceholderColor(): Color = PosterPlaceholderColors[Math.floorMod(this, PosterPlaceholderColors.size)]

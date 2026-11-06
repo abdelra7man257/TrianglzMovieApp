@@ -1,8 +1,8 @@
 package com.trianglz.movieapp.feature.movielist
 
-import com.trianglz.movieapp.common.image.backdropUrl
-import com.trianglz.movieapp.common.image.posterUrl
-import com.trianglz.movieapp.designsystem.component.common.formatRating
+import com.trianglz.movieapp.common.image.toBackdropUrl
+import com.trianglz.movieapp.common.image.toPosterUrl
+import com.trianglz.movieapp.designsystem.component.common.toRatingText
 import com.trianglz.movieapp.designsystem.model.MovieUi
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.TrendingMovie
@@ -11,10 +11,10 @@ fun Movie.toUi(): MovieUi =
     MovieUi(
         id = id,
         title = title,
-        yearText = releaseYear?.toString().orEmpty(),
-        ratingText = rating.formatRating,
+        yearText = releaseYear.asYearText(),
+        ratingText = rating.toRatingText(),
         genresText = "",
-        posterUrl = posterUrl(posterPath),
+        posterUrl = posterPath.toPosterUrl(),
         backdropUrl = null,
     )
 
@@ -22,9 +22,11 @@ fun TrendingMovie.toUi(): MovieUi =
     MovieUi(
         id = id,
         title = title,
-        yearText = releaseYear?.toString().orEmpty(),
-        ratingText = rating.formatRating,
+        yearText = releaseYear.asYearText(),
+        ratingText = rating.toRatingText(),
         genresText = genreName.orEmpty(),
-        posterUrl = posterUrl(posterPath),
-        backdropUrl = backdropUrl(backdropPath),
+        posterUrl = posterPath.toPosterUrl(),
+        backdropUrl = backdropPath.toBackdropUrl(),
     )
+
+private fun Int?.asYearText(): String = this?.toString().orEmpty()

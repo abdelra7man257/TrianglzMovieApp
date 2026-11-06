@@ -14,7 +14,7 @@ internal fun MovieDto.toTrendingEntity(
         title = title,
         backdropPath = backdropPath,
         posterPath = posterPath,
-        releaseYear = parseReleaseYear(releaseDate),
+        releaseYear = releaseDate.toReleaseYear(),
         rating = voteAverage,
         genreName = genreName,
     )

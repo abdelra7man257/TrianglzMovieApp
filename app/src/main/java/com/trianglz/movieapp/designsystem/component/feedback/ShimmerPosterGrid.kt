@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.designsystem.modifier.rememberShimmerBrush
+import com.trianglz.movieapp.designsystem.modifier.shimmer
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
@@ -48,21 +49,21 @@ fun ShimmerPosterGrid(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(spacing.s8),
                     ) {
-                        MoviePosterShimmerBox(
+                        ShimmerBlock(
                             brush,
                             Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(POSTER_ASPECT_RATIO),
                             MovieShape.poster,
                         )
-                        MoviePosterShimmerBox(
+                        ShimmerBlock(
                             brush,
                             Modifier
                                 .fillMaxWidth(TITLE_WIDTH_FRACTION)
                                 .height(12.dp),
                             MovieShape.xs,
                         )
-                        MoviePosterShimmerBox(
+                        ShimmerBlock(
                             brush,
                             Modifier
                                 .fillMaxWidth(YEAR_WIDTH_FRACTION)
@@ -77,20 +78,16 @@ fun ShimmerPosterGrid(
 }
 
 @Composable
-private fun MoviePosterShimmerBox(
+private fun ShimmerBlock(
     brush: Brush,
     modifier: Modifier,
     shape: Shape,
-) = Box(
-    modifier
-        .clip(shape)
-        .background(brush),
-)
+) = Box(modifier.shimmer(brush, shape))
 
 @Composable
 fun ShimmerCarouselCard(modifier: Modifier = Modifier) {
     val brush = rememberShimmerBrush()
-    MoviePosterShimmerBox(
+    ShimmerBlock(
         brush,
         modifier
             .padding(
@@ -112,7 +109,7 @@ fun ShimmerResultRows(
                 horizontalArrangement = Arrangement.spacedBy(MovieTheme.spacing.s14),
                 modifier = Modifier.padding(vertical = 8.dp),
             ) {
-                MoviePosterShimmerBox(
+                ShimmerBlock(
                     brush,
                     Modifier.size(MovieSize.resultThumbWidth, MovieSize.resultThumbHeight),
                     MovieShape.md,
@@ -121,21 +118,21 @@ fun ShimmerResultRows(
                     verticalArrangement = Arrangement.spacedBy(MovieTheme.spacing.s8),
                     modifier = Modifier.weight(1f),
                 ) {
-                    MoviePosterShimmerBox(
+                    ShimmerBlock(
                         brush,
                         Modifier
                             .fillMaxWidth(TITLE_WIDTH_FRACTION)
                             .height(14.dp),
                         MovieShape.xs,
                     )
-                    MoviePosterShimmerBox(
+                    ShimmerBlock(
                         brush,
                         Modifier
                             .fillMaxWidth(YEAR_WIDTH_FRACTION)
                             .height(10.dp),
                         MovieShape.xs,
                     )
-                    MoviePosterShimmerBox(
+                    ShimmerBlock(
                         brush,
                         Modifier
                             .fillMaxWidth(RATING_WIDTH_FRACTION)

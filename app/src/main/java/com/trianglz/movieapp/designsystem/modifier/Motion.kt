@@ -20,46 +20,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 
-private const val PRESSED_SCALE = 0.97f
-private const val SHIMMER_DURATION_MS = 1200
-private const val SHIMMER_TRAVEL = 1000f
-
 @Composable
 fun rememberAnimationsEnabled(): Boolean {
     val context = LocalContext.current
     return remember(context) {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
     }
-}
-
-@Composable
-fun rememberShimmerBrush(): Brush {
-    val colors = MovieTheme.extended
-    val animate = rememberAnimationsEnabled()
-    val offset =
-        if (animate) {
-            val transition = rememberInfiniteTransition(label = "shimmer")
-            val value by transition.animateFloat(
-                initialValue = -SHIMMER_TRAVEL,
-                targetValue = SHIMMER_TRAVEL,
-                animationSpec =
-                    infiniteRepeatable(
-                        tween(SHIMMER_DURATION_MS, easing = LinearEasing),
-                        RepeatMode.Restart,
-                    ),
-                label = "shimmerOffset",
-            )
-            value
-        } else {
-            0f
-        }
-    return Brush.linearGradient(
-        colors = listOf(colors.skeleton, colors.skeletonHighlight, colors.skeleton),
-        start =
-            androidx.compose.ui.geometry
-                .Offset(offset, 0f),
-        end =
-            androidx.compose.ui.geometry
-                .Offset(offset + SHIMMER_TRAVEL, SHIMMER_TRAVEL),
-    )
 }

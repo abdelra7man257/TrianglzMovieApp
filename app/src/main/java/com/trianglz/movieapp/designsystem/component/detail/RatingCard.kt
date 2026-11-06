@@ -26,7 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.designsystem.component.common.formatRating
+import com.trianglz.movieapp.designsystem.component.common.toRatingText
 import com.trianglz.movieapp.designsystem.modifier.rememberAnimationsEnabled
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
@@ -63,7 +63,7 @@ fun RatingCard(
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = shown.value.toDouble().formatRating,
+            text = shown.value.toDouble().toRatingText(),
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurface,
         )

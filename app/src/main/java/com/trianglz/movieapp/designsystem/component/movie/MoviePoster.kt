@@ -20,7 +20,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.trianglz.movieapp.designsystem.theme.MovieShape
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.designsystem.theme.posterPlaceholderColor
+import com.trianglz.movieapp.designsystem.theme.toPosterPlaceholderColor
 
 private const val CROSSFADE_MS = 250
 private const val PLACEHOLDER_TITLE_LINES = 3
@@ -38,7 +38,7 @@ fun MoviePoster(
         modifier =
             modifier
                 .clip(shape)
-                .background(posterPlaceholderColor(movieId)),
+                .background(movieId.toPosterPlaceholderColor()),
     ) {
         Text(
             modifier =

@@ -7,16 +7,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.common.image.backdropUrl
-import com.trianglz.movieapp.common.image.posterUrl
+import com.trianglz.movieapp.common.image.toBackdropUrl
+import com.trianglz.movieapp.common.image.toPosterUrl
 import com.trianglz.movieapp.designsystem.component.detail.InfoItem
 import com.trianglz.movieapp.domain.model.MovieDetail
-import java.text.NumberFormat
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 
-private const val MINUTES_PER_HOUR = 60
 private const val META_SEPARATOR = " · "
 private val UPCOMING_STATUSES = setOf("Rumored", "Planned", "In Production", "Post Production")
 
@@ -49,14 +45,7 @@ fun rememberMovieDetailDisplay(detail: MovieDetail): MovieDetailDisplay {
             released = stringResource(R.string.status_released),
             upcoming = stringResource(R.string.status_upcoming),
         )
-    val runtimeText =
-        detail.runtimeMinutes?.let { minutes ->
-            if (minutes >= MINUTES_PER_HOUR) {
-                stringResource(R.string.runtime_format, minutes / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR)
-            } else {
-                stringResource(R.string.runtime_minutes_format, minutes)
-            }
-        }
+    val runtimeText = detail.runtimeMinutes?.toRuntimeText()
     return remember(detail, locale, runtimeText) { detail.toDisplay(locale, labels, runtimeText) }
 }
 
@@ -81,10 +70,10 @@ private fun MovieDetail.toDisplay(
         title = title,
         metaText = listOfNotNull(releaseYear?.toString(), runtimeText).joinToString(META_SEPARATOR),
         certification = certification,
-        posterUrl = posterUrl(posterPath),
-        backdropUrl = backdropUrl(backdropPath),
+        posterUrl = posterPath.toPosterUrl(),
+        backdropUrl = backdropPath.toBackdropUrl(),
         rating = rating.toFloat(),
-        votesText = voteCount?.let { NumberFormat.getIntegerInstance(latinLocale).format(it) },
+        votesText = voteCount?.toGroupedText(latinLocale),
         tagline = tagline,
         genres = genres.map { it.name },
         overview = overview.ifBlank { labels.overviewUnavailable },
@@ -99,36 +88,20 @@ private fun MovieDetail.infoItems(
 ): List<InfoItem> {
     val items = mutableListOf<InfoItem>()
     releaseDate?.let {
-        val formatted = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(latinLocale).format(it)
-        items += InfoItem(labels.releaseDate, formatted)
+        items += InfoItem(labels.releaseDate, it.toMediumDateText(latinLocale))
     }
-    originalLanguage?.let { code ->
-        val name = Locale.forLanguageTag(code).getDisplayLanguage(locale)
-        items += InfoItem(labels.language, name.ifBlank { code }.replaceFirstChar { it.titlecase(locale) })
-    }
-    status?.let { items += InfoItem(labels.status, localizedStatus(it, labels)) }
+    originalLanguage?.let { items += InfoItem(labels.language, it.toLanguageName(locale)) }
+    status?.let { items += InfoItem(labels.status, it.toLocalizedStatus(labels)) }
     if (originalLanguage != null || status != null) {
-        val budgetText = budget?.let { usdFormat().format(it) } ?: labels.budgetUnknown
+        val budgetText = budget?.toUsdText() ?: labels.budgetUnknown
         items += InfoItem(labels.budget, budgetText)
     }
     return items
 }
 
-private fun localizedStatus(
-    status: String,
-    labels: DetailLabels,
-): String =
+private fun String.toLocalizedStatus(labels: DetailLabels): String =
     when {
-        status == "Released" -> labels.released
-        status in UPCOMING_STATUSES -> labels.upcoming
-        else -> status
+        this == "Released" -> labels.released
+        this in UPCOMING_STATUSES -> labels.upcoming
+        else -> this
     }
-
-private fun usdFormat(): NumberFormat = NumberFormat.getCurrencyInstance(Locale.US).apply { maximumFractionDigits = 0 }
-
-private fun Locale.withLatinDigits(): Locale =
-    Locale
-        .Builder()
-        .setLocale(this)
-        .setUnicodeLocaleKeyword("nu", "latn")
-        .build()

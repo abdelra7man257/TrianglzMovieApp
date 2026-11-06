@@ -1,6 +1,8 @@
 package com.trianglz.movieapp.data.remote.api.impl
 
 import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
+import com.trianglz.movieapp.data.remote.client.MAX_CERTIFICATION
 import com.trianglz.movieapp.data.remote.client.safeCall
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
@@ -15,28 +17,10 @@ import io.ktor.client.request.parameter
 internal class KtorTmdbApi(
     private val client: HttpClient,
 ) : TmdbApi {
-    override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> =
-        safeCall {
-            client
-                .get("discover/movie") {
-                    excludeAdultContent()
-                    limitCertification()
-                    parameter("sort_by", "popularity.desc")
-                    parameter("page", page)
-                }.body()
-        }
+    override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> = discover(page)
 
     override suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>> =
-        safeCall {
-            client
-                .get("discover/movie") {
-                    excludeAdultContent()
-                    limitCertification()
-                    parameter("sort_by", "popularity.desc")
-                    parameter("primary_release_date.gte", releasedSince)
-                    parameter("page", 1)
-                }.body()
-        }
+        discover(page = 1) { parameter("primary_release_date.gte", releasedSince) }
 
     override suspend fun getGenres(): Result<GenreListDto> = safeCall { client.get("genre/movie/list").body() }
 
@@ -61,6 +45,21 @@ internal class KtorTmdbApi(
                 }.body()
         }
 
+    private suspend fun discover(
+        page: Int,
+        extra: HttpRequestBuilder.() -> Unit = {},
+    ): Result<PagedResponseDto<MovieDto>> =
+        safeCall {
+            client
+                .get("discover/movie") {
+                    excludeAdultContent()
+                    limitCertification()
+                    parameter("sort_by", "popularity.desc")
+                    parameter("page", page)
+                    extra()
+                }.body()
+        }
+
     private fun HttpRequestBuilder.excludeAdultContent() {
         parameter("include_adult", false)
     }
@@ -68,10 +67,5 @@ internal class KtorTmdbApi(
     private fun HttpRequestBuilder.limitCertification() {
         parameter("certification_country", CERTIFICATION_COUNTRY)
         parameter("certification.lte", MAX_CERTIFICATION)
-    }
-
-    private companion object {
-        const val CERTIFICATION_COUNTRY = "US"
-        const val MAX_CERTIFICATION = "PG-13"
     }
 }

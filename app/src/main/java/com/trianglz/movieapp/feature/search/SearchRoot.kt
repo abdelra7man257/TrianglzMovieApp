@@ -1,14 +1,11 @@
 package com.trianglz.movieapp.feature.search
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.trianglz.movieapp.common.event.CollectEvents
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -20,16 +17,11 @@ fun SearchRoot(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val movies = viewModel.movies.collectAsLazyPagingItems()
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(lifecycle, viewModel) {
-        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            viewModel.events.collect { event ->
-                when (event) {
-                    is SearchUiEvent.NavigateToDetail -> onMovieClick(event.id)
-                    SearchUiEvent.NavigateBack -> onBack()
-                }
-            }
+    CollectEvents(viewModel.events) { event ->
+        when (event) {
+            is SearchUiEvent.NavigateToDetail -> onMovieClick(event.id)
+            SearchUiEvent.NavigateBack -> onBack()
         }
     }
 

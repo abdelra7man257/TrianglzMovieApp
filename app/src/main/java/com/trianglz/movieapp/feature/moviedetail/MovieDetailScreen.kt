@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.R
+import com.trianglz.movieapp.designsystem.component.common.BackIconButton
 import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.component.detail.DetailHeader
 import com.trianglz.movieapp.designsystem.component.detail.GenreChips
@@ -43,6 +44,7 @@ import com.trianglz.movieapp.designsystem.component.detail.InfoGrid
 import com.trianglz.movieapp.designsystem.component.detail.RatingCard
 import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
 import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbar
+import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbarHost
 import com.trianglz.movieapp.designsystem.component.feedback.ShimmerDetail
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
@@ -63,11 +65,7 @@ fun MovieDetailScreen(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        snackbarHost = {
-            SnackbarHost(snackbarHostState, modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars)) {
-                MovieSnackbar(it)
-            }
-        },
+        snackbarHost = { MovieSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             when (state) {
@@ -93,9 +91,7 @@ fun MovieDetailScreen(
 
 @Composable
 private fun BackButton(onBack: () -> Unit) {
-    HeaderIconButton(
-        icon = Icons.AutoMirrored.Rounded.ArrowBack,
-        contentDescription = stringResource(R.string.cd_back),
+    BackIconButton(
         onClick = onBack,
         modifier =
             Modifier
@@ -206,11 +202,7 @@ private fun DetailTopBar(
                 .statusBarsPadding()
                 .padding(MovieTheme.spacing.s12),
     ) {
-        HeaderIconButton(
-            icon = Icons.AutoMirrored.Rounded.ArrowBack,
-            contentDescription = stringResource(R.string.cd_back),
-            onClick = onBack,
-        )
+        BackIconButton(onClick = onBack)
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,

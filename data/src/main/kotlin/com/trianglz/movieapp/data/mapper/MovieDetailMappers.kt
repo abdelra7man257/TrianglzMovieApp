@@ -1,6 +1,8 @@
 package com.trianglz.movieapp.data.mapper
 
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
+import com.trianglz.movieapp.data.local.entity.MovieEntity
+import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
 import com.trianglz.movieapp.data.remote.dto.GenreDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.domain.model.Genre
@@ -8,8 +10,6 @@ import com.trianglz.movieapp.domain.model.MovieDetail
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
-
-private const val CERTIFICATION_COUNTRY = "US"
 
 private val genresSerializer = ListSerializer(GenreDto.serializer())
 private val lenientJson = Json { ignoreUnknownKeys = true }
@@ -24,7 +24,7 @@ internal fun MovieDetailDto.toEntity(): MovieDetailEntity =
         runtimeMinutes = runtime?.takeIf { it > 0 },
         posterPath = posterPath,
         backdropPath = backdropPath,
-        releaseYear = parseReleaseYear(releaseDate),
+        releaseYear = releaseDate.toReleaseYear(),
         rating = voteAverage,
         voteCount = voteCount,
         releaseDate = releaseDate?.takeIf { it.isNotBlank() },
@@ -40,7 +40,7 @@ internal fun MovieDetailEntity.toDomain(): MovieDetail =
         title = title,
         tagline = tagline,
         overview = overview,
-        genres = decodeGenres(genresJson),
+        genres = genresJson.toGenres(),
         runtimeMinutes = runtimeMinutes,
         posterPath = posterPath,
         backdropPath = backdropPath,
@@ -62,7 +62,27 @@ private fun MovieDetailDto.usCertification(): String? =
         ?.map { it.certification.trim() }
         ?.firstOrNull { it.isNotEmpty() }
 
-private fun decodeGenres(genresJson: String): List<Genre> =
-    runCatching { lenientJson.decodeFromString(genresSerializer, genresJson) }
+private fun String.toGenres(): List<Genre> =
+    runCatching { lenientJson.decodeFromString(genresSerializer, this) }
         .getOrDefault(emptyList())
         .map { Genre(id = it.id, name = it.name) }
+
+internal fun MovieEntity.toPartialDetail(): MovieDetail =
+    MovieDetail(
+        id = id,
+        title = title,
+        tagline = null,
+        overview = overview,
+        genres = emptyList(),
+        runtimeMinutes = null,
+        posterPath = posterPath,
+        backdropPath = backdropPath,
+        releaseYear = releaseYear,
+        rating = rating,
+        voteCount = null,
+        releaseDate = null,
+        originalLanguage = null,
+        status = null,
+        budget = null,
+        certification = null,
+    )
