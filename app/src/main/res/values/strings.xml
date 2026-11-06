@@ -53,4 +53,16 @@
         <item quantity="one">%1$s movie</item>
         <item quantity="other">%1$s movies</item>
     </plurals>
+
+    <string name="detail_overview">Overview</string>
+    <string name="detail_overview_unavailable">No overview available yet.</string>
+    <string name="detail_release_date">Release date</string>
+    <string name="detail_language">Language</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_budget">Budget</string>
+    <string name="detail_budget_unknown">Not disclosed</string>
+    <string name="runtime_format">%1$dh %2$02dm</string>
+    <string name="runtime_minutes_format">%1$dm</string>
+    <string name="status_released">Released</string>
+    <string name="status_upcoming">Upcoming</string>
 </resources>

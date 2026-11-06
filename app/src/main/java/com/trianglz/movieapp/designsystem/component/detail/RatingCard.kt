@@ -37,7 +37,7 @@ private const val COUNT_UP_MS = 600
 @Composable
 fun RatingCard(
     rating: Float,
-    votesText: String,
+    votesText: String?,
     modifier: Modifier = Modifier,
 ) {
     val animationsEnabled = rememberAnimationsEnabled()
@@ -73,18 +73,20 @@ fun RatingCard(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(
-            Modifier
-                .padding(horizontal = 14.dp)
-                .width(1.dp)
-                .height(24.dp)
-                .background(MaterialTheme.colorScheme.outlineVariant),
-        )
-        Text(
-            text = stringResource(R.string.detail_votes, votesText),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (votesText != null) {
+            Spacer(
+                Modifier
+                    .padding(horizontal = 14.dp)
+                    .width(1.dp)
+                    .height(24.dp)
+                    .background(MaterialTheme.colorScheme.outlineVariant),
+            )
+            Text(
+                text = stringResource(R.string.detail_votes, votesText),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

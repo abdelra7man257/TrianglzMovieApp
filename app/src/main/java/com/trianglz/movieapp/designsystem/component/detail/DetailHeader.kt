@@ -40,6 +40,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.trianglz.movieapp.R
 import com.trianglz.movieapp.designsystem.component.movie.MoviePoster
+import com.trianglz.movieapp.designsystem.modifier.sharedPoster
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
@@ -122,6 +123,7 @@ fun DetailHeader(
                 modifier =
                     Modifier
                         .size(MovieSize.detailPosterWidth, MovieSize.detailPosterHeight)
+                        .sharedPoster(movieId)
                         .border(MovieSize.detailPosterBorder, MaterialTheme.colorScheme.background, MovieShape.lg),
                 title = title,
                 movieId = movieId,

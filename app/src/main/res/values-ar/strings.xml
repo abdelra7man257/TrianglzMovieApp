@@ -55,4 +55,16 @@
         <item quantity="many">%1$s فيلمًا</item>
         <item quantity="other">%1$s فيلم</item>
     </plurals>
+
+    <string name="detail_overview">نبذة عن الفيلم</string>
+    <string name="detail_overview_unavailable">لا يوجد ملخص بالعربية حاليًا.</string>
+    <string name="detail_release_date">تاريخ العرض</string>
+    <string name="detail_language">اللغة</string>
+    <string name="detail_status">الحالة</string>
+    <string name="detail_budget">الميزانية</string>
+    <string name="detail_budget_unknown">غير معلنة</string>
+    <string name="runtime_format">%1$d س %2$d د</string>
+    <string name="runtime_minutes_format">%1$d د</string>
+    <string name="status_released">تم العرض</string>
+    <string name="status_upcoming">قريبًا</string>
 </resources>

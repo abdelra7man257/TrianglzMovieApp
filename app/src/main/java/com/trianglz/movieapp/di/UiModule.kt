@@ -1,5 +1,6 @@
 package com.trianglz.movieapp.di
 
+import com.trianglz.movieapp.feature.moviedetail.MovieDetailViewModel
 import com.trianglz.movieapp.feature.movielist.MovieListViewModel
 import com.trianglz.movieapp.feature.search.SearchViewModel
 import com.trianglz.movieapp.root.AppViewModel
@@ -11,4 +12,5 @@ val uiModule =
         viewModelOf(::AppViewModel)
         viewModelOf(::MovieListViewModel)
         viewModelOf(::SearchViewModel)
+        viewModelOf(::MovieDetailViewModel)
     }

@@ -56,8 +56,9 @@ internal class KtorTmdbApi(
     override suspend fun getMovieDetail(id: Int): Result<MovieDetailDto> =
         safeCall {
             client
-                .get("movie/$id")
-                .body()
+                .get("movie/$id") {
+                    parameter("append_to_response", "release_dates")
+                }.body()
         }
 
     private fun HttpRequestBuilder.excludeAdultContent() {

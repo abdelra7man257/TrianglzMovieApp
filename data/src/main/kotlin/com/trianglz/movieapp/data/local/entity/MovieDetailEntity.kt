@@ -15,4 +15,10 @@ data class MovieDetailEntity(
     val backdropPath: String?,
     val releaseYear: Int?,
     val rating: Double,
+    val voteCount: Int?,
+    val releaseDate: String?,
+    val originalLanguage: String?,
+    val status: String?,
+    val budget: Long?,
+    val certification: String?,
 )
