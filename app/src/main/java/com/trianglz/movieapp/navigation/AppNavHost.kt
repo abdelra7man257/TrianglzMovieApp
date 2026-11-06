@@ -3,9 +3,9 @@ package com.trianglz.movieapp.navigation
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import com.trianglz.movieapp.designsystem.modifier.LocalNavAnimatedVisibilityScope
 import com.trianglz.movieapp.designsystem.modifier.LocalSharedTransitionScope
 import com.trianglz.movieapp.feature.moviedetail.ui.MovieDetailRoot
@@ -16,8 +16,7 @@ import com.trianglz.movieapp.navigation.route.MovieListRoute
 import com.trianglz.movieapp.navigation.route.SearchRoute
 
 @Composable
-fun AppNavHost() {
-    val navController = rememberNavController()
+fun AppNavHost(navController: NavHostController) {
     SharedTransitionLayout {
         CompositionLocalProvider(LocalSharedTransitionScope provides this) {
             NavHost(navController = navController, startDestination = MovieListRoute) {

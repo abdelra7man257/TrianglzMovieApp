@@ -43,7 +43,6 @@ import com.trianglz.movieapp.designsystem.component.feedback.ShimmerResultRows
 import com.trianglz.movieapp.designsystem.component.movie.SearchResultRow
 import com.trianglz.movieapp.designsystem.component.search.FocusedSearchField
 import com.trianglz.movieapp.designsystem.component.search.RecentSearchResults
-import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.feature.movielist.mapper.toUi
@@ -70,7 +69,6 @@ fun SearchScreen(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(end = MovieSize.floatingControlsWidth),
         ) {
             BackIconButton(onClick = { onAction(SearchUiAction.BackClicked) })
             FocusedSearchField(

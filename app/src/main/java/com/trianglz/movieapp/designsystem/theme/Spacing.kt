@@ -28,7 +28,6 @@ internal val LocalSpacing = staticCompositionLocalOf { Spacing() }
 
 object MovieSize {
     val minTouchTarget = 48.dp
-    val floatingControlsWidth = 108.dp
     val iconButton = 44.dp
     val searchBarHeight = 52.dp
     val clearButton = 36.dp

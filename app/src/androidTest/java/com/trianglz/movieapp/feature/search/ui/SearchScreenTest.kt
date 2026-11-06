@@ -147,4 +147,13 @@ class SearchScreenTest {
         rule.onNodeWithText(string(R.string.error_server)).assertIsDisplayed()
         rule.onNodeWithText(string(R.string.action_try_again)).assertIsDisplayed()
     }
+
+    @Test
+    fun being_offline_shows_the_offline_message_with_try_again_not_the_empty_state() {
+        show(SearchUiState(query = "dune"), refresh = LoadState.Error(AppException.Network.NoConnection()))
+
+        rule.onNodeWithText(string(R.string.error_no_internet_title)).assertIsDisplayed()
+        rule.onNodeWithText(string(R.string.action_try_again)).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.search_empty_title, "dune")).assertDoesNotExist()
+    }
 }
