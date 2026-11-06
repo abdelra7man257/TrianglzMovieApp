@@ -1,27 +1,47 @@
 package com.trianglz.movieapp.navigation
 
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.trianglz.movieapp.designsystem.modifier.LocalNavAnimatedVisibilityScope
+import com.trianglz.movieapp.designsystem.modifier.LocalSharedTransitionScope
+import com.trianglz.movieapp.feature.moviedetail.MovieDetailRoot
 import com.trianglz.movieapp.feature.movielist.MovieListRoot
 import com.trianglz.movieapp.feature.search.SearchRoot
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = MovieListRoute) {
-        composable<MovieListRoute> {
-            MovieListRoot(
-                onMovieClick = {},
-                onSearchClick = { navController.navigate(SearchRoute) },
-            )
-        }
-        composable<SearchRoute> {
-            SearchRoot(
-                onBack = navController::popBackStack,
-                onMovieClick = {},
-            )
+    SharedTransitionLayout {
+        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+            NavHost(navController = navController, startDestination = MovieListRoute) {
+                composable<MovieListRoute> {
+                    CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                        MovieListRoot(
+                            onMovieClick = { navController.navigate(MovieDetailRoute(it)) },
+                            onSearchClick = { navController.navigate(SearchRoute) },
+                        )
+                    }
+                }
+                composable<SearchRoute> {
+                    CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                        SearchRoot(
+                            onBack = navController::popBackStack,
+                            onMovieClick = { navController.navigate(MovieDetailRoute(it)) },
+                        )
+                    }
+                }
+                composable<MovieDetailRoute> {
+                    CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                        MovieDetailRoot(onBack = navController::popBackStack)
+                    }
+                }
+            }
         }
     }
 }
