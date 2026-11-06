@@ -67,7 +67,7 @@ fun MovieDetailScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { MovieSnackbarHost(snackbarHostState) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
+        Box(Modifier.fillMaxSize().padding(padding)) {
             when (state) {
                 MovieDetailUiState.Loading -> {
                     ShimmerDetail()

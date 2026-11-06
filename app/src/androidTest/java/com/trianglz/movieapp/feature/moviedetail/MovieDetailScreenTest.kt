@@ -101,4 +101,13 @@ class MovieDetailScreenTest {
 
         assertEquals(listOf<MovieDetailUiAction>(MovieDetailUiAction.Retry), actions)
     }
+
+    @Test
+    fun the_back_button_emits_BackClicked_on_error() {
+        show(MovieDetailUiState.Error(R.string.error_not_found))
+
+        clickBack()
+
+        assertEquals(listOf<MovieDetailUiAction>(MovieDetailUiAction.BackClicked), actions)
+    }
 }
