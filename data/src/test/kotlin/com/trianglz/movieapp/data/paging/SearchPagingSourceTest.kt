@@ -76,12 +76,38 @@ class SearchPagingSourceTest {
         runTest {
             coEvery { remote.searchMovies("dune", 1) } returns
                 Result.failure(AppException.Network.Timeout(IOException()))
-            coEvery { local.searchByTitle("dune", 100) } returns emptyList()
+            coEvery { local.searchByTitle("dune", 100) } returns
+                listOf(MovieEntity(7, 0, "Dune cached", "", null, null, 2021, 8.0))
 
             val page = source.load(params(null)) as PagingSource.LoadResult.Page
 
-            assertTrue(page.data.isEmpty())
-            assertEquals(listOf(true to 0), reports)
+            assertEquals(listOf("Dune cached"), page.data.map { it.title })
+            assertEquals(listOf(true to 1), reports)
+        }
+
+    @Test
+    fun `no connection with nothing cached is an error, not an empty result`() =
+        runTest {
+            val error = AppException.Network.NoConnection(IOException())
+            coEvery { remote.searchMovies("dune", 1) } returns Result.failure(error)
+            coEvery { local.searchByTitle("dune", 100) } returns emptyList()
+
+            val result = source.load(params(null)) as PagingSource.LoadResult.Error
+
+            assertSame(error, result.throwable)
+            assertTrue(reports.isEmpty())
+        }
+
+    @Test
+    fun `timeout with nothing cached is an error, not an empty result`() =
+        runTest {
+            val error = AppException.Network.Timeout(IOException())
+            coEvery { remote.searchMovies("dune", 1) } returns Result.failure(error)
+            coEvery { local.searchByTitle("dune", 100) } returns emptyList()
+
+            val result = source.load(params(null)) as PagingSource.LoadResult.Error
+
+            assertSame(error, result.throwable)
         }
 
     @Test

@@ -5,6 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,9 +17,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.ThemeMode
 import com.trianglz.movieapp.navigation.AppNavHost
+import com.trianglz.movieapp.navigation.route.SearchRoute
 import com.trianglz.movieapp.root.viewmodel.AppViewModel
 import org.koin.compose.viewmodel.koinViewModel
 import java.util.Locale
@@ -30,6 +37,9 @@ fun AppRoot(
     viewModel: AppViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val isSearch = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
     val darkTheme =
         when (state.themeMode) {
             ThemeMode.System -> isSystemInDarkTheme()
@@ -40,12 +50,15 @@ fun AppRoot(
     ProvideLocale(Locale.forLanguageTag(state.language.tag)) {
         MovieTheme(darkTheme = darkTheme) {
             Box(modifier = modifier.fillMaxSize()) {
-                AppNavHost()
-                AppControls(
-                    state = state,
-                    onAction = viewModel::onAction,
+                AppNavHost(navController)
+                AnimatedVisibility(
+                    visible = !isSearch,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
                     modifier = Modifier.align(Alignment.TopEnd),
-                )
+                ) {
+                    AppControls(state = state, onAction = viewModel::onAction)
+                }
             }
         }
     }

@@ -32,7 +32,7 @@ internal class SearchPagingSource(
             },
             onFailure = { error ->
                 if (page == FIRST_PAGE && error is AppException.Network) {
-                    loadFromCache()
+                    loadFromCache(error)
                 } else {
                     LoadResult.Error(error)
                 }
@@ -40,8 +40,9 @@ internal class SearchPagingSource(
         )
     }
 
-    private suspend fun loadFromCache(): LoadResult<Int, Movie> {
+    private suspend fun loadFromCache(networkError: Throwable): LoadResult<Int, Movie> {
         val cached = local.searchByTitle(query, CACHE_LIMIT)
+        if (cached.isEmpty()) return LoadResult.Error(networkError)
         report(true, cached.size)
         return LoadResult.Page(data = cached.map { it.toDomain() }, prevKey = null, nextKey = null)
     }
