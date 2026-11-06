@@ -1,5 +1,6 @@
 package com.trianglz.movieapp.data.remote.api.impl
 
+import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
 import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
 import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
 import com.trianglz.movieapp.data.remote.client.MAX_CERTIFICATION
@@ -13,22 +14,24 @@ import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import kotlinx.coroutines.withContext
 
 internal class KtorTmdbApi(
     private val client: HttpClient,
+    private val dispatchers: DispatcherProvider,
 ) : TmdbApi {
     override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> = discover(page)
 
     override suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>> =
         discover(page = 1) { parameter("primary_release_date.gte", releasedSince) }
 
-    override suspend fun getGenres(): Result<GenreListDto> = safeCall { client.get("genre/movie/list").body() }
+    override suspend fun getGenres(): Result<GenreListDto> = request { client.get("genre/movie/list").body() }
 
     override suspend fun searchMovies(
         query: String,
         page: Int,
     ): Result<PagedResponseDto<MovieDto>> =
-        safeCall {
+        request {
             client
                 .get("search/movie") {
                     excludeAdultContent()
@@ -38,7 +41,7 @@ internal class KtorTmdbApi(
         }
 
     override suspend fun getMovieDetail(id: Int): Result<MovieDetailDto> =
-        safeCall {
+        request {
             client
                 .get("movie/$id") {
                     parameter("append_to_response", "release_dates")
@@ -49,7 +52,7 @@ internal class KtorTmdbApi(
         page: Int,
         extra: HttpRequestBuilder.() -> Unit = {},
     ): Result<PagedResponseDto<MovieDto>> =
-        safeCall {
+        request {
             client
                 .get("discover/movie") {
                     excludeAdultContent()
@@ -59,6 +62,9 @@ internal class KtorTmdbApi(
                     extra()
                 }.body()
         }
+
+    private suspend inline fun <T> request(crossinline block: suspend () -> T): Result<T> =
+        safeCall { withContext(dispatchers.io) { block() } }
 
     private fun HttpRequestBuilder.excludeAdultContent() {
         parameter("include_adult", false)
