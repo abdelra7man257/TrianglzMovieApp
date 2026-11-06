@@ -7,6 +7,9 @@ import com.trianglz.movieapp.domain.model.Genre
 import com.trianglz.movieapp.domain.model.MovieDetail
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import java.time.LocalDate
+
+private const val CERTIFICATION_COUNTRY = "US"
 
 private val genresSerializer = ListSerializer(GenreDto.serializer())
 private val lenientJson = Json { ignoreUnknownKeys = true }
@@ -23,6 +26,12 @@ internal fun MovieDetailDto.toEntity(): MovieDetailEntity =
         backdropPath = backdropPath,
         releaseYear = parseReleaseYear(releaseDate),
         rating = voteAverage,
+        voteCount = voteCount,
+        releaseDate = releaseDate?.takeIf { it.isNotBlank() },
+        originalLanguage = originalLanguage?.takeIf { it.isNotBlank() },
+        status = status?.takeIf { it.isNotBlank() },
+        budget = budget.takeIf { it > 0 },
+        certification = usCertification(),
     )
 
 internal fun MovieDetailEntity.toDomain(): MovieDetail =
@@ -37,7 +46,21 @@ internal fun MovieDetailEntity.toDomain(): MovieDetail =
         backdropPath = backdropPath,
         releaseYear = releaseYear,
         rating = rating,
+        voteCount = voteCount,
+        releaseDate = releaseDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
+        originalLanguage = originalLanguage,
+        status = status,
+        budget = budget,
+        certification = certification,
     )
+
+private fun MovieDetailDto.usCertification(): String? =
+    releaseDates
+        ?.results
+        ?.firstOrNull { it.country == CERTIFICATION_COUNTRY }
+        ?.releaseDates
+        ?.map { it.certification.trim() }
+        ?.firstOrNull { it.isNotEmpty() }
 
 private fun decodeGenres(genresJson: String): List<Genre> =
     runCatching { lenientJson.decodeFromString(genresSerializer, genresJson) }

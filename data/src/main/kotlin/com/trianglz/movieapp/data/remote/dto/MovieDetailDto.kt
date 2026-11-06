@@ -15,6 +15,27 @@ data class MovieDetailDto(
     @SerialName("backdrop_path") val backdropPath: String? = null,
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("vote_average") val voteAverage: Double = 0.0,
+    @SerialName("vote_count") val voteCount: Int = 0,
+    @SerialName("original_language") val originalLanguage: String? = null,
+    val status: String? = null,
+    val budget: Long = 0,
+    @SerialName("release_dates") val releaseDates: ReleaseDatesDto? = null,
+)
+
+@Serializable
+data class ReleaseDatesDto(
+    val results: List<CountryReleaseDatesDto> = emptyList(),
+)
+
+@Serializable
+data class CountryReleaseDatesDto(
+    @SerialName("iso_3166_1") val country: String,
+    @SerialName("release_dates") val releaseDates: List<ReleaseDateDto> = emptyList(),
+)
+
+@Serializable
+data class ReleaseDateDto(
+    val certification: String = "",
 )
 
 @Serializable

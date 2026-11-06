@@ -49,4 +49,10 @@ internal fun MovieEntity.toPartialDetail(): MovieDetail =
         backdropPath = backdropPath,
         releaseYear = releaseYear,
         rating = rating,
+        voteCount = null,
+        releaseDate = null,
+        originalLanguage = null,
+        status = null,
+        budget = null,
+        certification = null,
     )
