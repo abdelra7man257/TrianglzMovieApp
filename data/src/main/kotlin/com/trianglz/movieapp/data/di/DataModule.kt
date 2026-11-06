@@ -3,6 +3,8 @@ package com.trianglz.movieapp.data.di
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import com.trianglz.movieapp.data.dispatcher.DefaultDispatcherProvider
+import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
 import com.trianglz.movieapp.data.local.database.AppDatabase
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
@@ -30,7 +32,6 @@ import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
 import com.trianglz.movieapp.domain.repository.SettingsRepository
 import com.trianglz.movieapp.domain.repository.TrendingRepository
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
@@ -44,12 +45,14 @@ private const val APPLICATION_SCOPE = "applicationScope"
 
 val dataModule =
     module {
-        single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+        single<DispatcherProvider> { DefaultDispatcherProvider }
+        single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + get<DispatcherProvider>().default) }
         single { createHttpClient(get()) }
-        single<TmdbApi> { KtorTmdbApi(get()) }
+        single<TmdbApi> { KtorTmdbApi(get(), get()) }
         single {
             Room
                 .databaseBuilder(androidContext(), AppDatabase::class.java, DATABASE_NAME)
+                .setQueryCoroutineContext(get<DispatcherProvider>().io)
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
         }
