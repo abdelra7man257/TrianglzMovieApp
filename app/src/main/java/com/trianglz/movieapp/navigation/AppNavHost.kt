@@ -1,6 +1,5 @@
 package com.trianglz.movieapp.navigation
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -13,7 +12,6 @@ import com.trianglz.movieapp.feature.moviedetail.MovieDetailRoot
 import com.trianglz.movieapp.feature.movielist.MovieListRoot
 import com.trianglz.movieapp.feature.search.SearchRoot
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()

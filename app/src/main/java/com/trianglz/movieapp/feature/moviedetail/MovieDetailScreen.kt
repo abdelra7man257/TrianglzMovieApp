@@ -69,7 +69,7 @@ fun MovieDetailScreen(
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        Column(Modifier.fillMaxSize().padding(padding)) {
             when (state) {
                 MovieDetailUiState.Loading -> {
                     ShimmerDetail()
