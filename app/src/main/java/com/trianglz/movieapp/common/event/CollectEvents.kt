@@ -7,6 +7,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 @Composable
 fun <E> CollectEvents(
@@ -17,7 +18,7 @@ fun <E> CollectEvents(
     val currentOnEvent = rememberUpdatedState(onEvent)
     LaunchedEffect(lifecycle, events) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            events.collect { currentOnEvent.value(it) }
+            events.collect { event -> this@repeatOnLifecycle.launch { currentOnEvent.value(event) } }
         }
     }
 }
