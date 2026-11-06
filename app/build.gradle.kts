@@ -64,7 +64,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.paging.common)
     implementation(libs.androidx.paging.compose)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.core.ktx)
@@ -79,15 +78,12 @@ dependencies {
     implementation(platform(libs.ktor.bom))
     implementation(libs.ktor.client.okhttp)
 
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
+    testImplementation(libs.bundles.unit.test)
     testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
-    testImplementation(libs.kotlinx.coroutines.test)
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(libs.androidx.test.espresso.core)
+    androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 
     debugImplementation(libs.androidx.compose.ui.tooling)

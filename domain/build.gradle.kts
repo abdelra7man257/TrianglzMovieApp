@@ -19,8 +19,6 @@ dependencies {
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
 
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
+    testImplementation(libs.bundles.unit.test)
     testImplementation(libs.turbine)
-    testImplementation(libs.kotlinx.coroutines.test)
 }
