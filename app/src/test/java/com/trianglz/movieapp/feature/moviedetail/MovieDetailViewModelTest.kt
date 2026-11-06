@@ -141,4 +141,55 @@ class MovieDetailViewModelTest {
                 assertEquals(MovieDetailUiEvent.NavigateBack, awaitItem())
             }
         }
+
+    @Test
+    fun `Retry while content is shown keeps the content and refreshes again`() =
+        runTest {
+            detail.emit(movieDetail(movieId))
+            val viewModel = viewModel()
+            val gate = CompletableDeferred<Result<Unit>>()
+            coEvery { refreshDetail(movieId) } coAnswers { gate.await() }
+
+            viewModel.onAction(MovieDetailUiAction.Retry)
+
+            assertEquals(MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = true), viewModel.uiState.value)
+            coVerify(exactly = 2) { refreshDetail(movieId) }
+        }
+
+    @Test
+    fun `Retry drops the stale error so it is not reported when content arrives`() =
+        runTest {
+            coEvery { refreshDetail(movieId) } returns Result.failure(offline)
+            val viewModel = viewModel()
+            coEvery { refreshDetail(movieId) } returns Result.success(Unit)
+
+            viewModel.onAction(MovieDetailUiAction.Retry)
+
+            viewModel.events.test {
+                detail.emit(movieDetail(movieId))
+
+                expectNoEvents()
+            }
+        }
+
+    @Test
+    fun `a newer refresh cancels the previous one`() =
+        runTest {
+            val first = CompletableDeferred<Result<Unit>>()
+            val second = CompletableDeferred<Result<Unit>>()
+            coEvery { refreshDetail(movieId) } coAnswers { first.await() }
+            val viewModel = viewModel()
+            detail.emit(movieDetail(movieId))
+            coEvery { refreshDetail(movieId) } coAnswers { second.await() }
+
+            viewModel.onAction(MovieDetailUiAction.Retry)
+            first.complete(Result.failure(offline))
+            second.complete(Result.success(Unit))
+
+            viewModel.events.test { expectNoEvents() }
+            assertEquals(
+                MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = false),
+                viewModel.uiState.value,
+            )
+        }
 }

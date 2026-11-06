@@ -168,4 +168,46 @@ class SearchViewModelTest {
             verify(exactly = 1) { searchMovies(any()) }
             verify(exactly = 1) { searchMovies("bat") }
         }
+
+    @Test
+    fun `clearing the query stops searching`() =
+        runTest {
+            val viewModel = viewModel()
+            backgroundScope.launch { viewModel.movies.collect {} }
+            viewModel.onAction(SearchUiAction.QueryChanged("bat"))
+            advanceTimeBy(400)
+            runCurrent()
+            verify(exactly = 1) { searchMovies("bat") }
+
+            viewModel.onAction(SearchUiAction.ClearQuery)
+            advanceTimeBy(400)
+            runCurrent()
+
+            verify(exactly = 1) { searchMovies(any()) }
+        }
+
+    @Test
+    fun `whitespace around the query does not trigger a second search`() =
+        runTest {
+            val viewModel = viewModel()
+            backgroundScope.launch { viewModel.movies.collect {} }
+            viewModel.onAction(SearchUiAction.QueryChanged("bat"))
+            advanceTimeBy(400)
+            runCurrent()
+
+            viewModel.onAction(SearchUiAction.QueryChanged("bat "))
+            advanceTimeBy(400)
+            runCurrent()
+
+            verify(exactly = 1) { searchMovies(any()) }
+        }
+
+    @Test
+    fun `Submit with a blank query still delegates to the save use case`() {
+        val viewModel = viewModel()
+
+        viewModel.onAction(SearchUiAction.Submit)
+
+        coVerify(exactly = 1) { saveRecent("") }
+    }
 }
