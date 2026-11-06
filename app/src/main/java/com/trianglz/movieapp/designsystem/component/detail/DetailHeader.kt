@@ -46,7 +46,7 @@ import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.designsystem.theme.posterPlaceholderColor
+import com.trianglz.movieapp.designsystem.theme.toPosterPlaceholderColor
 
 private const val PARALLAX_FACTOR = 0.5f
 private const val CROSSFADE_MS = 250
@@ -70,7 +70,7 @@ fun DetailHeader(
                 .fillMaxWidth()
                 .height(MovieSize.detailBackdropHeight)
                 .clipToBounds()
-                .background(posterPlaceholderColor(movieId)),
+                .background(movieId.toPosterPlaceholderColor()),
         ) {
             if (backdropUrl != null) {
                 AsyncImage(

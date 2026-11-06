@@ -46,7 +46,7 @@ import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.designsystem.theme.posterPlaceholderColor
+import com.trianglz.movieapp.designsystem.theme.toPosterPlaceholderColor
 
 private const val SCRIM_ALPHA = 0.65f
 private const val CROSSFADE_MS = 250
@@ -95,7 +95,7 @@ private fun CarouselCard(
             modifier
                 .size(MovieSize.carouselCardWidth, MovieSize.carouselCardHeight)
                 .clip(MovieShape.xxl)
-                .background(posterPlaceholderColor(movie.placeholderColorIndex))
+                .background(movie.placeholderColorIndex.toPosterPlaceholderColor())
                 .clickable(onClick = onClick)
                 .semantics(mergeDescendants = true) {},
     ) {

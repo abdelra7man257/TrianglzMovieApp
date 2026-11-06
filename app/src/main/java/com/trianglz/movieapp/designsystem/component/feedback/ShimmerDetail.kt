@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.designsystem.modifier.rememberShimmerBrush
+import com.trianglz.movieapp.designsystem.modifier.shimmer
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
@@ -36,7 +37,7 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
         Column(
             Modifier
-                .shimmerModifier(brush, MovieShape.xs)
+                .shimmer(brush, MovieShape.xs)
                 .fillMaxWidth()
                 .height(MovieSize.detailBackdropHeight),
         ) {}
@@ -49,7 +50,7 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
         ) {
             Column(
                 Modifier
-                    .shimmerModifier(brush, MovieShape.lg)
+                    .shimmer(brush, MovieShape.lg)
                     .size(MovieSize.detailPosterWidth, MovieSize.detailPosterHeight),
             ) {}
             Column(
@@ -58,13 +59,13 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
             ) {
                 Column(
                     Modifier
-                        .shimmerModifier(brush, MovieShape.xs)
+                        .shimmer(brush, MovieShape.xs)
                         .fillMaxWidth(TITLE_WIDTH_FRACTION)
                         .height(24.dp),
                 ) {}
                 Column(
                     Modifier
-                        .shimmerModifier(brush, MovieShape.xs)
+                        .shimmer(brush, MovieShape.xs)
                         .fillMaxWidth(META_WIDTH_FRACTION)
                         .height(14.dp),
                 ) {}
@@ -76,7 +77,7 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
         ) {
             Column(
                 Modifier
-                    .shimmerModifier(brush, MovieShape.xl)
+                    .shimmer(brush, MovieShape.xl)
                     .fillMaxWidth()
                     .height(56.dp),
             ) {}
@@ -84,7 +85,7 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
                 val width = if (index == BODY_LINES - 1) LAST_LINE_FRACTION else 1f
                 Column(
                     Modifier
-                        .shimmerModifier(brush, MovieShape.xs)
+                        .shimmer(brush, MovieShape.xs)
                         .fillMaxWidth(width)
                         .height(14.dp),
                 ) {}
@@ -93,14 +94,6 @@ fun ShimmerDetail(modifier: Modifier = Modifier) {
         }
     }
 }
-
-private fun Modifier.shimmerModifier(
-    brush: Brush,
-    shape: Shape,
-): Modifier =
-    this
-        .clip(shape)
-        .background(brush)
 
 @MoviePreviews
 @Composable
