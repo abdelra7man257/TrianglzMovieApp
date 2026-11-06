@@ -1,9 +1,9 @@
 package com.trianglz.movieapp.di
 
-import com.trianglz.movieapp.feature.moviedetail.MovieDetailViewModel
-import com.trianglz.movieapp.feature.movielist.MovieListViewModel
-import com.trianglz.movieapp.feature.search.SearchViewModel
-import com.trianglz.movieapp.root.AppViewModel
+import com.trianglz.movieapp.feature.moviedetail.viewmodel.MovieDetailViewModel
+import com.trianglz.movieapp.feature.movielist.viewmodel.MovieListViewModel
+import com.trianglz.movieapp.feature.search.viewmodel.SearchViewModel
+import com.trianglz.movieapp.root.viewmodel.AppViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 

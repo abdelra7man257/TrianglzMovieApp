@@ -11,8 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import com.trianglz.movieapp.common.extensions.applyApplicationNightMode
 import com.trianglz.movieapp.common.extensions.withThemeMode
 import com.trianglz.movieapp.domain.usecase.settings.ObserveSettingsUseCase
-import com.trianglz.movieapp.root.AppRoot
-import com.trianglz.movieapp.root.AppViewModel
+import com.trianglz.movieapp.root.ui.AppRoot
+import com.trianglz.movieapp.root.viewmodel.AppViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
