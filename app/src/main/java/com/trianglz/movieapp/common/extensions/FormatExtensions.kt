@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.feature.moviedetail
+package com.trianglz.movieapp.common.extensions
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -18,6 +18,8 @@ fun Int.toRuntimeText(): String =
     } else {
         stringResource(R.string.runtime_minutes_format, this)
     }
+
+fun Double.toRatingText(): String = String.format(Locale.ROOT, "%.1f", this)
 
 fun Int.toGroupedText(locale: Locale): String = NumberFormat.getIntegerInstance(locale).format(this)
 

@@ -1,9 +1,10 @@
-package com.trianglz.movieapp.root
+package com.trianglz.movieapp.common.extensions
 
 import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.provider.Settings
 import com.trianglz.movieapp.domain.model.ThemeMode
 
 fun Context.withThemeMode(mode: ThemeMode): Context {
@@ -28,3 +29,6 @@ fun Context.applyApplicationNightMode(mode: ThemeMode) {
         }
     getSystemService(UiModeManager::class.java).setApplicationNightMode(nightMode)
 }
+
+fun Context.areAnimationsEnabled(): Boolean =
+    Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f

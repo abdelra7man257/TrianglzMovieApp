@@ -1,8 +1,8 @@
 package com.trianglz.movieapp.feature.movielist
 
-import com.trianglz.movieapp.common.image.toBackdropUrl
-import com.trianglz.movieapp.common.image.toPosterUrl
-import com.trianglz.movieapp.designsystem.component.common.toRatingText
+import com.trianglz.movieapp.common.extensions.toBackdropUrl
+import com.trianglz.movieapp.common.extensions.toPosterUrl
+import com.trianglz.movieapp.common.extensions.toRatingText
 import com.trianglz.movieapp.designsystem.model.MovieUi
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.TrendingMovie

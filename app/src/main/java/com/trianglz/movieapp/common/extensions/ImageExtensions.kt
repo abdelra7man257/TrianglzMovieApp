@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.common.image
+package com.trianglz.movieapp.common.extensions
 
 import com.trianglz.movieapp.BuildConfig
 

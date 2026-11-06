@@ -1,4 +1,4 @@
-package com.trianglz.movieapp.common.error
+package com.trianglz.movieapp.common.extensions
 
 import androidx.annotation.StringRes
 import com.trianglz.movieapp.R
