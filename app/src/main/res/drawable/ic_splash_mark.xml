@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group
+        android:name="ring"
+        android:pivotX="120"
+        android:pivotY="120">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M120,40a80,80 0 1 0 0.01,0z"
+            android:strokeAlpha="0.45"
+            android:strokeColor="@color/brand_amber"
+            android:strokeWidth="2" />
+    </group>
+    <group
+        android:translateX="40"
+        android:translateY="40">
+        <path
+            android:fillColor="@color/brand_amber"
+            android:pathData="M80,0a80,80 0 1 0 0.01,0z" />
+        <path
+            android:fillColor="@color/brand_mark"
+            android:pathData="M54,50h52a14,14 0 0 1 14,14v32a14,14 0 0 1 -14,14h-52a14,14 0 0 1 -14,-14v-32a14,14 0 0 1 14,-14z" />
+        <path
+            android:fillColor="@color/brand_amber"
+            android:pathData="M52,55a3,3 0 1 0 0.01,0zM108,55a3,3 0 1 0 0.01,0zM52,99a3,3 0 1 0 0.01,0zM108,99a3,3 0 1 0 0.01,0z" />
+        <path
+            android:fillColor="@color/brand_amber"
+            android:pathData="M72,66.5v27a2,2 0 0 0 3,1.7l22,-13.5a2,2 0 0 0 0,-3.4l-22,-13.5a2,2 0 0 0 -3,1.7z" />
+    </group>
+</vector>
