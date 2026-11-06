@@ -8,9 +8,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.trianglz.movieapp.designsystem.modifier.LocalNavAnimatedVisibilityScope
 import com.trianglz.movieapp.designsystem.modifier.LocalSharedTransitionScope
-import com.trianglz.movieapp.feature.moviedetail.MovieDetailRoot
-import com.trianglz.movieapp.feature.movielist.MovieListRoot
-import com.trianglz.movieapp.feature.search.SearchRoot
+import com.trianglz.movieapp.feature.moviedetail.ui.MovieDetailRoot
+import com.trianglz.movieapp.feature.movielist.ui.MovieListRoot
+import com.trianglz.movieapp.feature.search.ui.SearchRoot
+import com.trianglz.movieapp.navigation.route.MovieDetailRoute
+import com.trianglz.movieapp.navigation.route.MovieListRoute
+import com.trianglz.movieapp.navigation.route.SearchRoute
 
 @Composable
 fun AppNavHost() {
