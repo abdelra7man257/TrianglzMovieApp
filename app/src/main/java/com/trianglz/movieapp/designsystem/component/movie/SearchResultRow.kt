@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.designsystem.component.common.previewMovies
 import com.trianglz.movieapp.designsystem.model.MovieUi
+import com.trianglz.movieapp.designsystem.modifier.sharedPoster
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
@@ -52,10 +53,11 @@ fun SearchResultRow(
             shape = MovieShape.md,
             titleStyle = MaterialTheme.typography.labelSmall,
             modifier =
-                Modifier.size(
-                    width = MovieSize.resultThumbWidth,
-                    height = MovieSize.resultThumbHeight,
-                ),
+                Modifier
+                    .size(
+                        width = MovieSize.resultThumbWidth,
+                        height = MovieSize.resultThumbHeight,
+                    ).sharedPoster(movie.id),
         )
         Spacer(Modifier.width(14.dp))
         Column(

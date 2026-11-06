@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.designsystem.component.common.previewMovies
 import com.trianglz.movieapp.designsystem.model.MovieUi
+import com.trianglz.movieapp.designsystem.modifier.sharedPoster
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieShape
@@ -56,7 +57,7 @@ fun PosterCard(
                 title = movie.title,
                 movieId = movie.placeholderColorIndex,
                 imageUrl = movie.posterUrl,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().sharedPoster(movie.id),
             )
             RatingBadge(
                 ratingText = movie.ratingText,
