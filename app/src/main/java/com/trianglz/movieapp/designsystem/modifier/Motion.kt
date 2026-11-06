@@ -1,6 +1,5 @@
 package com.trianglz.movieapp.designsystem.modifier
 
-import android.provider.Settings
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
@@ -18,12 +17,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
+import com.trianglz.movieapp.common.extensions.areAnimationsEnabled
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 
 @Composable
 fun rememberAnimationsEnabled(): Boolean {
     val context = LocalContext.current
     return remember(context) {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
+        context.areAnimationsEnabled()
     }
 }
