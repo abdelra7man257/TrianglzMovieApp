@@ -41,6 +41,7 @@ import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
 import com.trianglz.movieapp.common.error.toErrorMessageRes
 import com.trianglz.movieapp.common.error.toSnackbarType
+import com.trianglz.movieapp.common.paging.AppendFooter
 import com.trianglz.movieapp.common.paging.ListContent
 import com.trianglz.movieapp.common.paging.toListContent
 import com.trianglz.movieapp.designsystem.component.common.SectionHeader
@@ -49,6 +50,7 @@ import com.trianglz.movieapp.designsystem.component.feedback.CacheStatusChip
 import com.trianglz.movieapp.designsystem.component.feedback.EmptyState
 import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
 import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbar
+import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbarHost
 import com.trianglz.movieapp.designsystem.component.feedback.PagingFooter
 import com.trianglz.movieapp.designsystem.component.feedback.ShimmerCarouselCard
 import com.trianglz.movieapp.designsystem.component.feedback.ShimmerPosterGrid
@@ -64,6 +66,7 @@ import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.Movie
 
 private const val FULL_SPAN_CONTENT = "full"
+private val ERROR_HEIGHT = 320.dp
 
 @Composable
 fun MovieListScreen(
@@ -80,11 +83,7 @@ fun MovieListScreen(
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = {
-            SnackbarHost(snackbarHostState, modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars)) {
-                MovieSnackbar(it)
-            }
-        },
+        snackbarHost = { MovieSnackbarHost(snackbarHostState) },
     ) { padding ->
         PullToRefreshBox(
             isRefreshing = refresh is LoadState.Loading && movies.itemCount > 0,
@@ -128,7 +127,7 @@ private fun MovieGrid(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
                 ),
     ) {
-        fullSpan("header") { Header() }
+        fullSpan("header") { HomeHeader() }
         fullSpan("search") { SearchBarButton(onClick = { onAction(MovieListUiAction.SearchClicked) }) }
         if (state.trending.isNotEmpty() || state.isTrendingLoading) {
             fullSpan("trending") { TrendingSection(state, onAction) }
@@ -170,7 +169,7 @@ private fun TrendingSection(
 }
 
 @Composable
-private fun Header() {
+private fun HomeHeader() {
     Column {
         Text(
             text = stringResource(R.string.home_subtitle),
@@ -230,18 +229,10 @@ private fun LazyGridScope.movieContent(
                     )
                 }
             }
-            fullSpan("footer") {
-                PagingFooter(
-                    loadState = movies.loadState.append,
-                    errorMessage = { stringResource(it.toErrorMessageRes()) },
-                    onRetry = movies::retry,
-                )
-            }
+            fullSpan("footer") { AppendFooter(movies) }
         }
     }
 }
-
-private val ERROR_HEIGHT = 320.dp
 
 @Composable
 private fun RefreshFeedback(

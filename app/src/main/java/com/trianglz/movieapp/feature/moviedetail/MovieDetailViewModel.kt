@@ -6,19 +6,18 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.trianglz.movieapp.common.error.toErrorMessageRes
 import com.trianglz.movieapp.common.error.toSnackbarType
+import com.trianglz.movieapp.common.event.EventChannel
 import com.trianglz.movieapp.domain.model.MovieDetail
 import com.trianglz.movieapp.domain.usecase.movie.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.RefreshMovieDetailUseCase
 import com.trianglz.movieapp.navigation.MovieDetailRoute
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -32,8 +31,8 @@ class MovieDetailViewModel(
     private val _uiState = MutableStateFlow<MovieDetailUiState>(MovieDetailUiState.Loading)
     val uiState: StateFlow<MovieDetailUiState> = _uiState.asStateFlow()
 
-    private val eventChannel = Channel<MovieDetailUiEvent>(Channel.BUFFERED)
-    val events: Flow<MovieDetailUiEvent> = eventChannel.receiveAsFlow()
+    private val eventChannel = EventChannel<MovieDetailUiEvent>()
+    val events: Flow<MovieDetailUiEvent> = eventChannel.events
 
     private var refreshJob: Job? = null
     private var isRefreshing = false
@@ -47,7 +46,7 @@ class MovieDetailViewModel(
     fun onAction(action: MovieDetailUiAction) {
         when (action) {
             MovieDetailUiAction.Retry -> retry()
-            MovieDetailUiAction.BackClicked -> eventChannel.trySend(MovieDetailUiEvent.NavigateBack)
+            MovieDetailUiAction.BackClicked -> eventChannel.send(MovieDetailUiEvent.NavigateBack)
         }
     }
 
@@ -96,6 +95,6 @@ class MovieDetailViewModel(
     }
 
     private fun sendRefreshError(error: Throwable) {
-        eventChannel.trySend(MovieDetailUiEvent.ShowError(error.toErrorMessageRes(), error.toSnackbarType()))
+        eventChannel.send(MovieDetailUiEvent.ShowError(error.toErrorMessageRes(), error.toSnackbarType()))
     }
 }

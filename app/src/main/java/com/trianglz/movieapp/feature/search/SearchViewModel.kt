@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.trianglz.movieapp.common.event.EventChannel
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.usecase.search.ObserveOfflineSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.ObserveRecentSearchesUseCase
@@ -13,7 +14,6 @@ import com.trianglz.movieapp.domain.usecase.search.SaveRecentSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.SearchMoviesUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +26,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -45,8 +44,8 @@ class SearchViewModel(
     private val _uiState = MutableStateFlow(SearchUiState(query = savedStateHandle[QUERY_KEY] ?: ""))
     val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
 
-    private val eventChannel = Channel<SearchUiEvent>(Channel.BUFFERED)
-    val events: Flow<SearchUiEvent> = eventChannel.receiveAsFlow()
+    private val eventChannel = EventChannel<SearchUiEvent>()
+    val events: Flow<SearchUiEvent> = eventChannel.events
 
     val movies: Flow<PagingData<Movie>> =
         _uiState
@@ -81,11 +80,11 @@ class SearchViewModel(
 
             is SearchUiAction.MovieClicked -> {
                 saveCurrentQuery()
-                eventChannel.trySend(SearchUiEvent.NavigateToDetail(action.id))
+                eventChannel.send(SearchUiEvent.NavigateToDetail(action.id))
             }
 
             SearchUiAction.BackClicked -> {
-                eventChannel.trySend(SearchUiEvent.NavigateBack)
+                eventChannel.send(SearchUiEvent.NavigateBack)
             }
         }
     }

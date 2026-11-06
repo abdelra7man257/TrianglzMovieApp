@@ -5,10 +5,10 @@ import androidx.compose.runtime.Stable
 import com.trianglz.movieapp.designsystem.component.feedback.SnackbarType
 import com.trianglz.movieapp.domain.model.MovieDetail
 
-@Stable
 sealed interface MovieDetailUiState {
     data object Loading : MovieDetailUiState
 
+    @Stable
     data class Content(
         val detail: MovieDetail,
         val isRefreshing: Boolean,

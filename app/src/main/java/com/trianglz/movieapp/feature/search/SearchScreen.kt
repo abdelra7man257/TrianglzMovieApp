@@ -24,16 +24,17 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
 import com.trianglz.movieapp.common.error.toErrorMessageRes
+import com.trianglz.movieapp.common.paging.AppendFooter
 import com.trianglz.movieapp.common.paging.ListContent
 import com.trianglz.movieapp.common.paging.toListContent
+import com.trianglz.movieapp.common.text.withEmphasis
+import com.trianglz.movieapp.designsystem.component.common.BackIconButton
 import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.component.feedback.EmptyState
 import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
@@ -69,11 +70,7 @@ fun SearchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(end = MovieSize.floatingControlsWidth),
         ) {
-            HeaderIconButton(
-                icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                contentDescription = stringResource(R.string.cd_back),
-                onClick = { onAction(SearchUiAction.BackClicked) },
-            )
+            BackIconButton(onClick = { onAction(SearchUiAction.BackClicked) })
             FocusedSearchField(
                 query = state.query,
                 onQueryChange = { onAction(SearchUiAction.QueryChanged(it)) },
@@ -92,16 +89,16 @@ fun SearchScreen(
                     .fillMaxSize(),
         ) {
             if (state.query.isBlank()) {
-                Idle(state.recent, onAction)
+                SearchIdleContent(state.recent, onAction)
             } else {
-                Results(state, movies, onAction)
+                SearchResultsContent(state, movies, onAction)
             }
         }
     }
 }
 
 @Composable
-private fun Idle(
+private fun SearchIdleContent(
     recent: List<String>,
     onAction: (SearchUiAction) -> Unit,
 ) {
@@ -117,7 +114,7 @@ private fun Idle(
 }
 
 @Composable
-private fun Results(
+private fun SearchResultsContent(
     state: SearchUiState,
     movies: LazyPagingItems<Movie>,
     onAction: (SearchUiAction) -> Unit,
@@ -153,13 +150,7 @@ private fun Results(
                         )
                     }
                 }
-                item {
-                    PagingFooter(
-                        loadState = movies.loadState.append,
-                        errorMessage = { stringResource(it.toErrorMessageRes()) },
-                        onRetry = movies::retry,
-                    )
-                }
+                item { AppendFooter(movies) }
             }
         }
     }
@@ -171,19 +162,8 @@ private fun ResultsHeader(
     total: Int?,
     isOffline: Boolean,
 ) {
-    val full = stringResource(R.string.search_results_for, query)
     val emphasis = SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-    val text =
-        buildAnnotatedString {
-            val start = full.lastIndexOf(query)
-            if (start < 0) {
-                append(full)
-            } else {
-                append(full.substring(0, start))
-                withStyle(emphasis) { append(query) }
-                append(full.substring(start + query.length))
-            }
-        }
+    val text = stringResource(R.string.search_results_for, query).withEmphasis(query, emphasis)
     Column(
         verticalArrangement = Arrangement.spacedBy(MovieTheme.spacing.s4),
         modifier = Modifier.padding(bottom = 6.dp),
