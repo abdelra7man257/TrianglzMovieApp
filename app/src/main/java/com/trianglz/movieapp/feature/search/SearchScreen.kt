@@ -29,11 +29,11 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.common.error.toErrorMessageRes
+import com.trianglz.movieapp.common.extensions.toErrorMessageRes
+import com.trianglz.movieapp.common.extensions.toListContent
+import com.trianglz.movieapp.common.extensions.withEmphasis
 import com.trianglz.movieapp.common.paging.AppendFooter
 import com.trianglz.movieapp.common.paging.ListContent
-import com.trianglz.movieapp.common.paging.toListContent
-import com.trianglz.movieapp.common.text.withEmphasis
 import com.trianglz.movieapp.designsystem.component.common.BackIconButton
 import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.component.feedback.EmptyState

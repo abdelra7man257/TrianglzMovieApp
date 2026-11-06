@@ -4,9 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.trianglz.movieapp.common.error.toErrorMessageRes
-import com.trianglz.movieapp.common.error.toSnackbarType
 import com.trianglz.movieapp.common.event.EventChannel
+import com.trianglz.movieapp.common.extensions.toErrorMessageRes
+import com.trianglz.movieapp.common.extensions.toSnackbarType
 import com.trianglz.movieapp.domain.model.MovieDetail
 import com.trianglz.movieapp.domain.usecase.movie.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.RefreshMovieDetailUseCase

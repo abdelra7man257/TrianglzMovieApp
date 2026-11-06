@@ -39,11 +39,11 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.common.error.toErrorMessageRes
-import com.trianglz.movieapp.common.error.toSnackbarType
+import com.trianglz.movieapp.common.extensions.toErrorMessageRes
+import com.trianglz.movieapp.common.extensions.toListContent
+import com.trianglz.movieapp.common.extensions.toSnackbarType
 import com.trianglz.movieapp.common.paging.AppendFooter
 import com.trianglz.movieapp.common.paging.ListContent
-import com.trianglz.movieapp.common.paging.toListContent
 import com.trianglz.movieapp.designsystem.component.common.SectionHeader
 import com.trianglz.movieapp.designsystem.component.feedback.CacheStatus
 import com.trianglz.movieapp.designsystem.component.feedback.CacheStatusChip
