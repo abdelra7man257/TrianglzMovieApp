@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
+import com.trianglz.movieapp.common.extensions.applyApplicationLocale
 import com.trianglz.movieapp.common.extensions.applyApplicationNightMode
 import com.trianglz.movieapp.root.ui.AppRoot
 import com.trianglz.movieapp.root.viewmodel.AppViewModel
@@ -47,6 +48,12 @@ class MainActivity : ComponentActivity() {
                 .map { it.themeMode }
                 .distinctUntilChanged()
                 .collect { applicationContext.applyApplicationNightMode(it) }
+        }
+        lifecycleScope.launch {
+            appViewModel.uiState
+                .map { it.language }
+                .distinctUntilChanged()
+                .collect { applicationContext.applyApplicationLocale(it) }
         }
         enableEdgeToEdge()
         setContent { AppRoot() }
