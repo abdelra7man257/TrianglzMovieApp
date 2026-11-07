@@ -17,7 +17,10 @@ import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomRecentSearchLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomTrendingLocalDataSource
 import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.impl.KtorBackendApi
 import com.trianglz.movieapp.data.remote.api.impl.KtorTmdbApi
+import com.trianglz.movieapp.data.remote.client.ApiConfig
+import com.trianglz.movieapp.data.remote.client.ApiSource
 import com.trianglz.movieapp.data.remote.client.createHttpClient
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
@@ -48,7 +51,12 @@ val dataModule =
         single<DispatcherProvider> { DefaultDispatcherProvider }
         single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + get<DispatcherProvider>().default) }
         single { createHttpClient(get()) }
-        single<TmdbApi> { KtorTmdbApi(get(), get()) }
+        single<TmdbApi> {
+            when (get<ApiConfig>().source) {
+                ApiSource.TMDB -> KtorTmdbApi(get(), get())
+                ApiSource.BACKEND -> KtorBackendApi(get(), get())
+            }
+        }
         single {
             Room
                 .databaseBuilder(androidContext(), AppDatabase::class.java, DATABASE_NAME)

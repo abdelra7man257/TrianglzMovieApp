@@ -28,9 +28,24 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "TMDB_BASE_URL", "\"https://api.themoviedb.org/3/\"")
         buildConfigField("String", "TMDB_IMAGE_BASE_URL", "\"https://image.tmdb.org/t/p/\"")
         buildConfigField("String", "TMDB_ACCESS_TOKEN", "\"${localProperties.getProperty("TMDB_ACCESS_TOKEN", "")}\"")
+    }
+
+    flavorDimensions += "source"
+    productFlavors {
+        create("tmdb") {
+            dimension = "source"
+            buildConfigField("String", "API_SOURCE", "\"TMDB\"")
+            buildConfigField("String", "API_BASE_URL", "\"https://api.themoviedb.org/3/\"")
+        }
+        create("backend") {
+            dimension = "source"
+            versionNameSuffix = "-backend"
+            val backendUrl = localProperties.getProperty("BACKEND_BASE_URL", "http://10.0.2.2:8081/")
+            buildConfigField("String", "API_SOURCE", "\"BACKEND\"")
+            buildConfigField("String", "API_BASE_URL", "\"$backendUrl\"")
+        }
     }
 
     buildTypes {
