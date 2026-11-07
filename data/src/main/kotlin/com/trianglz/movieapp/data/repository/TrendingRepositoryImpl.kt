@@ -32,7 +32,11 @@ internal class TrendingRepositoryImpl(
                 .associate { it.id to it.name }
         val rows =
             page.results.take(TRENDING_COUNT).mapIndexed { index, dto ->
-                dto.toTrendingEntity(rank = index + 1, genreName = dto.genreIds.firstNotNullOfOrNull { genres[it] })
+                dto.toTrendingEntity(
+                    rank = index + 1,
+                    genreName =
+                        dto.genreIds.firstNotNullOfOrNull { genres[it] } ?: dto.genreNames.firstOrNull(),
+                )
             }
         local.replaceAll(rows)
         return Result.success(Unit)
