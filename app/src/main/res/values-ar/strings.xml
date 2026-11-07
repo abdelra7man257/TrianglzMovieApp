@@ -67,4 +67,9 @@
     <string name="runtime_minutes_format">%1$d د</string>
     <string name="status_released">تم العرض</string>
     <string name="status_upcoming">قريبًا</string>
+
+    <string name="notification_channel_name">تحديثات الأفلام</string>
+    <string name="notification_channel_description">ينبهك عند توفر تفاصيل جديدة لفيلم</string>
+    <string name="notification_movie_updated_title">تم تحديث الفيلم</string>
+    <string name="notification_movie_updated_text">%1$s لديه تفاصيل جديدة. اضغط للعرض.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.trianglz.movieapp.root.ui
 
+import android.content.Intent
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -16,8 +17,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.core.util.Consumer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
@@ -47,10 +50,12 @@ fun AppRoot(
             ThemeMode.Dark -> true
         }
     SystemBarsEffect(darkTheme)
+    DeepLinkEffect(navController)
     ProvideLocale(Locale.forLanguageTag(state.language.tag)) {
         MovieTheme(darkTheme = darkTheme) {
             Box(modifier = modifier.fillMaxSize()) {
                 AppNavHost(navController)
+                RequestAppPermissions()
                 AnimatedVisibility(
                     visible = !isSearch,
                     enter = fadeIn(),
@@ -61,6 +66,16 @@ fun AppRoot(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DeepLinkEffect(navController: NavHostController) {
+    val activity = LocalActivity.current as? ComponentActivity ?: return
+    DisposableEffect(activity, navController) {
+        val listener = Consumer<Intent> { navController.handleDeepLink(it) }
+        activity.addOnNewIntentListener(listener)
+        onDispose { activity.removeOnNewIntentListener(listener) }
     }
 }
 
