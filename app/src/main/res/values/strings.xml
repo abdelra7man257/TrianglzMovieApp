@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name" translatable="false">TrianglZMovieApp</string>
+
+    <string name="home_title">Discover</string>
+    <string name="home_subtitle">Popular this week</string>
+    <string name="home_trending_title">Trending today</string>
+    <string name="home_trending_swipe_hint">Swipe</string>
+    <string name="home_popular_title">Popular now</string>
+    <string name="home_rating_filter_hint">Rated PG-13 or lower</string>
+
+    <string name="search_hint">Search movies by title</string>
+    <string name="cd_search">Search movies</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_back">Back</string>
+
+    <string name="trending_rank">%1$s Trending</string>
+    <string name="cache_showing_saved">Showing saved movies</string>
+    <string name="cache_refreshing">· Refreshing…</string>
+    <string name="cache_updated_now">Updated just now</string>
+
+    <string name="paging_loading_more">Loading more movies…</string>
+    <string name="paging_error">Couldn’t load more movies</string>
+
+    <string name="action_retry">Retry</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <string name="detail_votes">%1$s votes on TMDb</string>
+    <string name="detail_out_of_ten">/ 10</string>
+
+    <string name="error_no_internet_title">You’re offline</string>
+    <string name="error_no_internet_body">Connect to the internet to load movies.</string>
+    <string name="error_timeout">Taking too long, please retry</string>
+    <string name="error_unauthorized">Invalid API key</string>
+    <string name="error_not_found">Movie not found</string>
+    <string name="error_server">Server problem, please retry</string>
+    <string name="error_unknown">Something went wrong</string>
+
+    <string name="list_empty_title">No movies yet</string>
+
+    <string name="search_recent_title">Recent searches</string>
+
+    <string name="cd_change_theme">Change theme</string>
+    <string name="cd_change_language">Change language</string>
+
+    <string name="search_results_for">Results for “%1$s”</string>
+    <string name="search_empty_title">No movies match “%1$s”</string>
+    <string name="search_empty_body">Check the spelling or try another title.</string>
+    <string name="search_offline_results">You’re offline. Showing saved results.</string>
+    <string name="search_idle_title">Find a movie</string>
+    <string name="search_idle_body">Start typing a title to see results.</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$s movie</item>
+        <item quantity="other">%1$s movies</item>
+    </plurals>
+
+    <string name="detail_overview">Overview</string>
+    <string name="detail_overview_unavailable">No overview available yet.</string>
+    <string name="detail_release_date">Release date</string>
+    <string name="detail_language">Language</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_budget">Budget</string>
+    <string name="detail_budget_unknown">Not disclosed</string>
+    <string name="runtime_format">%1$dh %2$02dm</string>
+    <string name="runtime_minutes_format">%1$dm</string>
+    <string name="status_released">Released</string>
+    <string name="status_upcoming">Upcoming</string>
+
+    <string name="notification_channel_name">Movie updates</string>
+    <string name="notification_channel_description">Tells you when a movie has new details</string>
+    <string name="notification_movie_updated_title">Movie updated</string>
+    <string name="notification_movie_updated_text">%1$s has new details. Tap to view.</string>
+
+    <string name="permission_local_network_title">Allow access to your local network</string>
+    <string name="permission_local_network_body">This version loads movies from a server on your network. Without this permission it cannot show anything.</string>
+    <string name="permission_action_allow">Allow</string>
+    <string name="permission_action_open_settings">Open settings</string>
+</resources>
