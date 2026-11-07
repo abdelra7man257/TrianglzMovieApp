@@ -17,7 +17,7 @@ import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomRecentSearchLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomTrendingLocalDataSource
 import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
-import com.trianglz.movieapp.data.remote.api.impl.KtorBackendApi
+import com.trianglz.movieapp.data.remote.api.impl.KtorCustomTrianglzApi
 import com.trianglz.movieapp.data.remote.api.impl.KtorTmdbApi
 import com.trianglz.movieapp.data.remote.client.ApiConfig
 import com.trianglz.movieapp.data.remote.client.ApiSource
@@ -54,7 +54,7 @@ val dataModule =
         single<TmdbApi> {
             when (get<ApiConfig>().source) {
                 ApiSource.TMDB -> KtorTmdbApi(get(), get())
-                ApiSource.BACKEND -> KtorBackendApi(get(), get())
+                ApiSource.CUSTOM_TRIANGLZ_API -> KtorCustomTrianglzApi(get(), get())
             }
         }
         single {

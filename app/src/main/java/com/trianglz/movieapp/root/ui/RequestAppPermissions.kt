@@ -32,7 +32,7 @@ private fun requiredPermissions(): List<String> =
     buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
         // Only the backend flavor talks to a private address (10.0.2.2), which Android 17 gates behind this.
-        val usesLocalBackend = ApiSource.valueOf(BuildConfig.API_SOURCE) == ApiSource.BACKEND
+        val usesLocalBackend = ApiSource.valueOf(BuildConfig.API_SOURCE) == ApiSource.CUSTOM_TRIANGLZ_API
         if (usesLocalBackend && Build.VERSION.SDK_INT >= MIN_SDK_WITH_LOCAL_NETWORK_PERMISSION) {
             add(LOCAL_NETWORK_PERMISSION)
         }
