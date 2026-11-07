@@ -2,6 +2,7 @@ package com.trianglz.movieapp.data.repository
 
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
@@ -25,7 +26,8 @@ class MovieRepositoryImplTest {
     private val remote = mockk<MovieRemoteDataSource>()
     private val local = mockk<MovieLocalDataSource>()
     private val detailLocal = mockk<MovieDetailLocalDataSource>(relaxed = true)
-    private val repository = MovieRepositoryImpl(remote, local, detailLocal)
+    private val trendingLocal = mockk<TrendingLocalDataSource>(relaxed = true)
+    private val repository = MovieRepositoryImpl(remote, local, detailLocal, trendingLocal)
 
     private val listRow = MovieEntity(1, 0, "From list", "Overview", null, null, 2024, 7.0)
     private val detailRow =

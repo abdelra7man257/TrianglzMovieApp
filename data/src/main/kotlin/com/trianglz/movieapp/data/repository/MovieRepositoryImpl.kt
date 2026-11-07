@@ -7,6 +7,7 @@ import androidx.paging.PagingData
 import androidx.paging.map
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieDetailLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
+import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
 import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.data.mapper.toEntity
 import com.trianglz.movieapp.data.mapper.toPartialDetail
@@ -28,6 +29,7 @@ internal class MovieRepositoryImpl(
     private val remote: MovieRemoteDataSource,
     private val local: MovieLocalDataSource,
     private val detailLocal: MovieDetailLocalDataSource,
+    private val trendingLocal: TrendingLocalDataSource,
 ) : MovieRepository {
     private val pagingConfig = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false)
 
@@ -57,6 +59,7 @@ internal class MovieRepositoryImpl(
         runCatching {
             val inList = local.update(movie)
             val inDetail = detailLocal.update(movie)
-            inList || inDetail
+            val inTrending = trendingLocal.update(movie)
+            inList || inDetail || inTrending
         }.onFailure { if (it is CancellationException) throw it }
 }
