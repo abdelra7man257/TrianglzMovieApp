@@ -2,22 +2,9 @@ package com.trianglz.movieapp.common.extensions
 
 import android.app.UiModeManager
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Build
 import android.provider.Settings
 import com.trianglz.movieapp.domain.model.ThemeMode
-
-fun Context.withThemeMode(mode: ThemeMode): Context {
-    val night =
-        when (mode) {
-            ThemeMode.SYSTEM -> return this
-            ThemeMode.LIGHT -> Configuration.UI_MODE_NIGHT_NO
-            ThemeMode.DARK -> Configuration.UI_MODE_NIGHT_YES
-        }
-    val config = Configuration(resources.configuration)
-    config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
-    return createConfigurationContext(config)
-}
 
 fun Context.applyApplicationNightMode(mode: ThemeMode) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return

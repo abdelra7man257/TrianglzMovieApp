@@ -6,8 +6,9 @@ import com.trianglz.movieapp.domain.model.ThemeMode
 
 @Stable
 data class AppUiState(
-    val themeMode: ThemeMode,
-    val language: AppLanguage,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
+    val language: AppLanguage = AppLanguage.ARABIC,
+    val isLoading: Boolean = true,
 )
 
 sealed interface AppUiAction {

@@ -34,22 +34,17 @@ import com.trianglz.movieapp.domain.repository.MovieRepository
 import com.trianglz.movieapp.domain.repository.RecentSearchesRepository
 import com.trianglz.movieapp.domain.repository.SettingsRepository
 import com.trianglz.movieapp.domain.repository.TrendingRepository
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
-import org.koin.core.qualifier.named
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
 private const val DATABASE_NAME = "movies.db"
 private const val SETTINGS_STORE = "settings"
-private const val APPLICATION_SCOPE = "applicationScope"
 
 val dataModule =
     module {
         single<DispatcherProvider> { DefaultDispatcherProvider }
-        single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + get<DispatcherProvider>().default) }
         single { createHttpClient(get()) }
         single<MovieApi> {
             when (get<ApiConfig>().source) {
@@ -88,5 +83,5 @@ val dataModule =
         singleOf(::MovieRepositoryImpl) bind MovieRepository::class
         singleOf(::TrendingRepositoryImpl) bind TrendingRepository::class
         singleOf(::RecentSearchesRepositoryImpl) bind RecentSearchesRepository::class
-        single<SettingsRepository> { SettingsRepositoryImpl(get(), get(named(APPLICATION_SCOPE))) }
+        singleOf(::SettingsRepositoryImpl) bind SettingsRepository::class
     }

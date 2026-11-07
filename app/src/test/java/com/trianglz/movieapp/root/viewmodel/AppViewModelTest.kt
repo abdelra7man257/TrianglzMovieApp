@@ -37,11 +37,11 @@ class AppViewModelTest {
             val viewModel = viewModel()
 
             viewModel.uiState.test {
-                assertEquals(AppUiState(ThemeMode.SYSTEM, AppLanguage.ENGLISH), awaitItem())
+                assertEquals(AppUiState(ThemeMode.SYSTEM, AppLanguage.ENGLISH, isLoading = false), awaitItem())
 
                 settings.value = AppSettings(ThemeMode.DARK, AppLanguage.ARABIC)
 
-                assertEquals(AppUiState(ThemeMode.DARK, AppLanguage.ARABIC), awaitItem())
+                assertEquals(AppUiState(ThemeMode.DARK, AppLanguage.ARABIC, isLoading = false), awaitItem())
             }
         }
 

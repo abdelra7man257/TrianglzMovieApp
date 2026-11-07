@@ -3,10 +3,10 @@ package com.trianglz.movieapp.domain.repository
 import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.AppSettings
 import com.trianglz.movieapp.domain.model.ThemeMode
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {
-    val settings: StateFlow<AppSettings>
+    val settings: Flow<AppSettings>
 
     suspend fun setThemeMode(mode: ThemeMode)
 
