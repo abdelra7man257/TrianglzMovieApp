@@ -9,12 +9,9 @@ import com.trianglz.movieapp.domain.repository.MovieRepository
 import com.trianglz.movieapp.domain.usecase.movie.GetMoviesUseCase
 import com.trianglz.movieapp.domain.usecase.movie.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.RefreshMovieDetailUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveOfflineSearchUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveSearchTotalResultsUseCase
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -63,15 +60,4 @@ class MovieUseCasesTest {
 
             assertSame(error, RefreshMovieDetailUseCase(repository)(7).exceptionOrNull())
         }
-
-    @Test
-    fun `search state use cases expose the repository state flows`() {
-        val offline = MutableStateFlow(true)
-        val total = MutableStateFlow<Int?>(42)
-        every { repository.isOfflineSearchResults } returns offline
-        every { repository.searchTotalResults } returns total
-
-        assertSame(offline, ObserveOfflineSearchUseCase(repository)())
-        assertSame(total, ObserveSearchTotalResultsUseCase(repository)())
-    }
 }

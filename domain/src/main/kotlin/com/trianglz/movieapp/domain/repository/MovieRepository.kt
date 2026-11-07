@@ -3,17 +3,20 @@ package com.trianglz.movieapp.domain.repository
 import androidx.paging.PagingData
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.MovieDetail
+import com.trianglz.movieapp.domain.model.SearchSummary
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.StateFlow
 
 interface MovieRepository {
     fun getMovies(): Flow<PagingData<Movie>>
 
-    fun searchMovies(query: String): Flow<PagingData<Movie>>
-
-    val isOfflineSearchResults: StateFlow<Boolean>
-
-    val searchTotalResults: StateFlow<Int?>
+    /**
+     * [onSummary] is called, possibly from a background thread, each time the first page of this search
+     * is resolved, either from the network or from the offline cache.
+     */
+    fun searchMovies(
+        query: String,
+        onSummary: (SearchSummary) -> Unit,
+    ): Flow<PagingData<Movie>>
 
     fun observeMovieDetail(id: Int): Flow<MovieDetail?>
 

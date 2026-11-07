@@ -4,9 +4,7 @@ import com.trianglz.movieapp.domain.usecase.movie.GetMoviesUseCase
 import com.trianglz.movieapp.domain.usecase.movie.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.RefreshMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.UpdateCachedMovieUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveOfflineSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.ObserveRecentSearchesUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveSearchTotalResultsUseCase
 import com.trianglz.movieapp.domain.usecase.search.SaveRecentSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.SearchMoviesUseCase
 import com.trianglz.movieapp.domain.usecase.settings.ObserveSettingsUseCase
@@ -21,11 +19,9 @@ val domainModule =
     module {
         factoryOf(::GetMoviesUseCase)
         factoryOf(::SearchMoviesUseCase)
-        factoryOf(::ObserveOfflineSearchUseCase)
         factoryOf(::ObserveMovieDetailUseCase)
         factoryOf(::RefreshMovieDetailUseCase)
         factoryOf(::UpdateCachedMovieUseCase)
-        factoryOf(::ObserveSearchTotalResultsUseCase)
         factoryOf(::ObserveRecentSearchesUseCase)
         factoryOf(::SaveRecentSearchUseCase)
         factoryOf(::ObserveTrendingUseCase)

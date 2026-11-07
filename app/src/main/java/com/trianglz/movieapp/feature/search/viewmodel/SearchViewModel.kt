@@ -7,9 +7,8 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.trianglz.movieapp.common.event.EventChannel
 import com.trianglz.movieapp.domain.model.Movie
-import com.trianglz.movieapp.domain.usecase.search.ObserveOfflineSearchUseCase
+import com.trianglz.movieapp.domain.model.SearchSummary
 import com.trianglz.movieapp.domain.usecase.search.ObserveRecentSearchesUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveSearchTotalResultsUseCase
 import com.trianglz.movieapp.domain.usecase.search.SaveRecentSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.SearchMoviesUseCase
 import com.trianglz.movieapp.feature.search.contract.SearchUiAction
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -39,8 +37,6 @@ private const val SEARCH_DEBOUNCE_MS = 350L
 class SearchViewModel(
     private val savedStateHandle: SavedStateHandle,
     searchMovies: SearchMoviesUseCase,
-    private val observeOfflineSearch: ObserveOfflineSearchUseCase,
-    private val observeTotalResults: ObserveSearchTotalResultsUseCase,
     private val observeRecentSearches: ObserveRecentSearchesUseCase,
     private val saveRecentSearch: SaveRecentSearchUseCase,
 ) : ViewModel() {
@@ -56,11 +52,13 @@ class SearchViewModel(
             .distinctUntilChanged()
             .debounce { if (it.isEmpty()) 0L else SEARCH_DEBOUNCE_MS }
             .distinctUntilChanged()
-            .flatMapLatest { if (it.isEmpty()) flowOf(PagingData.empty()) else searchMovies(it) }
-            .cachedIn(viewModelScope)
+            .flatMapLatest { query ->
+                _uiState.update { it.copy(totalResults = null, isOfflineResults = false) }
+                if (query.isEmpty()) flowOf(PagingData.empty()) else searchMovies(query, ::showSearchSummary)
+            }.cachedIn(viewModelScope)
 
     init {
-        startObserveSearchMoviesResults()
+        startObserveRecentSearches()
     }
 
     fun onAction(action: SearchUiAction) {
@@ -102,11 +100,13 @@ class SearchViewModel(
         viewModelScope.launch { saveRecentSearch(query) }
     }
 
-    private fun startObserveSearchMoviesResults() {
-        combine(observeOfflineSearch(), observeTotalResults(), observeRecentSearches()) { offline, total, recent ->
-            Triple(offline, total, recent)
-        }.onEach { (offline, total, recent) ->
-            _uiState.update { it.copy(isOfflineResults = offline, totalResults = total, recentSearches = recent) }
-        }.launchIn(viewModelScope)
+    private fun showSearchSummary(summary: SearchSummary) {
+        _uiState.update { it.copy(totalResults = summary.totalResults, isOfflineResults = summary.isOffline) }
+    }
+
+    private fun startObserveRecentSearches() {
+        observeRecentSearches()
+            .onEach { recentSearches -> _uiState.update { it.copy(recentSearches = recentSearches) } }
+            .launchIn(viewModelScope)
     }
 }

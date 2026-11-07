@@ -7,12 +7,13 @@ import com.trianglz.movieapp.data.mapper.toDomain
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.model.SearchSummary
 
 internal class SearchPagingSource(
     private val remote: MovieRemoteDataSource,
     private val local: MovieLocalDataSource,
     private val query: String,
-    private val report: (isOffline: Boolean, totalResults: Int?) -> Unit,
+    private val onSummary: (SearchSummary) -> Unit,
 ) : PagingSource<Int, Movie>() {
     override fun getRefreshKey(state: PagingState<Int, Movie>): Int? =
         state.anchorPosition?.let { anchor ->
@@ -23,7 +24,7 @@ internal class SearchPagingSource(
         val page = params.key ?: FIRST_PAGE
         return remote.searchMovies(query, page).fold(
             onSuccess = { response ->
-                if (page == FIRST_PAGE) report(false, response.totalResults)
+                if (page == FIRST_PAGE) onSummary(SearchSummary(response.totalResults, isOffline = false))
                 LoadResult.Page(
                     data = response.results.map { it.toDomain() },
                     prevKey = null,
@@ -43,7 +44,7 @@ internal class SearchPagingSource(
     private suspend fun loadFromCache(networkError: Throwable): LoadResult<Int, Movie> {
         val cached = local.searchByTitle(query, CACHE_LIMIT)
         if (cached.isEmpty()) return LoadResult.Error(networkError)
-        report(true, cached.size)
+        onSummary(SearchSummary(cached.size, isOffline = true))
         return LoadResult.Page(data = cached.map { it.toDomain() }, prevKey = null, nextKey = null)
     }
 

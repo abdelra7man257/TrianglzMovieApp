@@ -7,6 +7,7 @@ import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSou
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
 import com.trianglz.movieapp.domain.error.AppException
+import com.trianglz.movieapp.domain.model.SearchSummary
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -21,8 +22,8 @@ import java.io.IOException
 class SearchPagingSourceTest {
     private val remote = mockk<MovieRemoteDataSource>()
     private val local = mockk<MovieLocalDataSource>()
-    private val reports = mutableListOf<Pair<Boolean, Int?>>()
-    private val source = SearchPagingSource(remote, local, "dune") { offline, total -> reports += offline to total }
+    private val summaries = mutableListOf<SearchSummary>()
+    private val source = SearchPagingSource(remote, local, "dune") { summary -> summaries += summary }
 
     private fun params(key: Int?) = PagingSource.LoadParams.Refresh(key, 20, false)
 
@@ -42,7 +43,7 @@ class SearchPagingSourceTest {
             assertEquals(listOf("Dune 1"), page.data.map { it.title })
             assertEquals(2, page.nextKey)
             assertNull(page.prevKey)
-            assertEquals(listOf(false to 40), reports)
+            assertEquals(listOf(SearchSummary(40, isOffline = false)), summaries)
         }
 
     @Test
@@ -53,7 +54,7 @@ class SearchPagingSourceTest {
             val page = source.load(params(2)) as PagingSource.LoadResult.Page
 
             assertNull(page.nextKey)
-            assertTrue(reports.isEmpty())
+            assertTrue(summaries.isEmpty())
         }
 
     @Test
@@ -68,7 +69,7 @@ class SearchPagingSourceTest {
 
             assertEquals(listOf("Dune cached"), page.data.map { it.title })
             assertNull(page.nextKey)
-            assertEquals(listOf(true to 1), reports)
+            assertEquals(listOf(SearchSummary(1, isOffline = true)), summaries)
         }
 
     @Test
@@ -82,7 +83,7 @@ class SearchPagingSourceTest {
             val page = source.load(params(null)) as PagingSource.LoadResult.Page
 
             assertEquals(listOf("Dune cached"), page.data.map { it.title })
-            assertEquals(listOf(true to 1), reports)
+            assertEquals(listOf(SearchSummary(1, isOffline = true)), summaries)
         }
 
     @Test
@@ -95,7 +96,7 @@ class SearchPagingSourceTest {
             val result = source.load(params(null)) as PagingSource.LoadResult.Error
 
             assertSame(error, result.throwable)
-            assertTrue(reports.isEmpty())
+            assertTrue(summaries.isEmpty())
         }
 
     @Test
@@ -137,6 +138,6 @@ class SearchPagingSourceTest {
                 assertSame(error, result.throwable)
             }
             coVerify(exactly = 0) { local.searchByTitle(any(), any()) }
-            assertTrue(reports.isEmpty())
+            assertTrue(summaries.isEmpty())
         }
 }
