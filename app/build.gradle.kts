@@ -56,6 +56,11 @@ android {
             }
             optimization {
                 enable = true
+                isMinifyEnabled = true
+                isShrinkResources = true
+                keepRules {
+                    files.add(file("proguard-rules.pro"))
+                }
             }
         }
     }
