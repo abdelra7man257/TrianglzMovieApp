@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.MaterialTheme
@@ -29,16 +28,13 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import com.trianglz.movieapp.R
-import com.trianglz.movieapp.common.extensions.toErrorMessageRes
 import com.trianglz.movieapp.common.extensions.toListContent
 import com.trianglz.movieapp.common.extensions.withEmphasis
 import com.trianglz.movieapp.common.paging.AppendFooter
 import com.trianglz.movieapp.common.paging.ListContent
 import com.trianglz.movieapp.designsystem.component.common.BackIconButton
-import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.component.feedback.EmptyState
 import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
-import com.trianglz.movieapp.designsystem.component.feedback.PagingFooter
 import com.trianglz.movieapp.designsystem.component.feedback.ShimmerResultRows
 import com.trianglz.movieapp.designsystem.component.movie.SearchResultRow
 import com.trianglz.movieapp.designsystem.component.search.FocusedSearchField
@@ -47,11 +43,13 @@ import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.feature.movielist.mapper.toUi
 import com.trianglz.movieapp.feature.search.contract.SearchUiAction
-import com.trianglz.movieapp.feature.search.contract.SearchUiState
 
 @Composable
 fun SearchScreen(
-    state: SearchUiState,
+    query: String,
+    recentSearches: List<String>,
+    totalResults: Int?,
+    isOfflineResults: Boolean,
     movies: LazyPagingItems<Movie>,
     onAction: (SearchUiAction) -> Unit,
     modifier: Modifier = Modifier,
@@ -72,7 +70,7 @@ fun SearchScreen(
         ) {
             BackIconButton(onClick = { onAction(SearchUiAction.BackClicked) })
             FocusedSearchField(
-                query = state.query,
+                query = query,
                 onQueryChange = { onAction(SearchUiAction.QueryChanged(it)) },
                 onClear = { onAction(SearchUiAction.ClearQuery) },
                 onSearch = {
@@ -88,10 +86,19 @@ fun SearchScreen(
                     .padding(top = MovieTheme.spacing.s18)
                     .fillMaxSize(),
         ) {
-            if (state.query.isBlank()) {
-                SearchIdleContent(state.recentSearches, onAction)
+            if (query.isBlank()) {
+                SearchIdleContent(
+                    recentSearches = recentSearches,
+                    onRecentSearchClick = { recentQuery -> onAction(SearchUiAction.PickRecent(recentQuery)) },
+                )
             } else {
-                SearchResultsContent(state, movies, onAction)
+                SearchResultsContent(
+                    query = query,
+                    totalResults = totalResults,
+                    isOfflineResults = isOfflineResults,
+                    movies = movies,
+                    onMovieClick = { movieId -> onAction(SearchUiAction.MovieClicked(movieId)) },
+                )
             }
         }
     }
@@ -99,46 +106,48 @@ fun SearchScreen(
 
 @Composable
 private fun SearchIdleContent(
-    recent: List<String>,
-    onAction: (SearchUiAction) -> Unit,
+    recentSearches: List<String>,
+    onRecentSearchClick: (recentQuery: String) -> Unit,
 ) {
-    if (recent.isEmpty()) {
+    if (recentSearches.isEmpty()) {
         EmptyState(
             icon = Icons.Rounded.Search,
             title = stringResource(R.string.search_idle_title),
             body = stringResource(R.string.search_idle_body),
         )
     } else {
-        RecentSearchResults(searches = recent, onSearchClick = { onAction(SearchUiAction.PickRecent(it)) })
+        RecentSearchResults(searches = recentSearches, onSearchClick = onRecentSearchClick)
     }
 }
 
 @Composable
 private fun SearchResultsContent(
-    state: SearchUiState,
+    query: String,
+    totalResults: Int?,
+    isOfflineResults: Boolean,
     movies: LazyPagingItems<Movie>,
-    onAction: (SearchUiAction) -> Unit,
+    onMovieClick: (movieId: Int) -> Unit,
 ) {
-    val query = state.query.trim()
-    when (val content = movies.loadState.toListContent(movies.itemCount)) {
+    val trimmedQuery = query.trim()
+    when (val listContent = movies.loadState.toListContent(movies.itemCount)) {
         ListContent.Loading -> {
             ShimmerResultRows()
         }
 
         is ListContent.Error -> {
-            FullScreenError(message = stringResource(content.messageRes), onRetry = movies::refresh)
+            FullScreenError(message = stringResource(listContent.messageRes), onRetry = movies::refresh)
         }
 
         ListContent.Empty -> {
             EmptyState(
                 icon = Icons.Rounded.SearchOff,
-                title = stringResource(R.string.search_empty_title, query),
+                title = stringResource(R.string.search_empty_title, trimmedQuery),
                 body = stringResource(R.string.search_empty_body),
             )
         }
 
         ListContent.Success -> {
-            ResultsHeader(query = query, total = state.totalResults, isOffline = state.isOfflineResults)
+            ResultsHeader(query = trimmedQuery, totalResults = totalResults, isOffline = isOfflineResults)
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(MovieTheme.spacing.s4),
             ) {
@@ -146,7 +155,7 @@ private fun SearchResultsContent(
                     movies[index]?.let { movie ->
                         SearchResultRow(
                             movie = movie.toUi(),
-                            onClick = { onAction(SearchUiAction.MovieClicked(movie.id)) },
+                            onClick = { onMovieClick(movie.id) },
                         )
                     }
                 }
@@ -159,7 +168,7 @@ private fun SearchResultsContent(
 @Composable
 private fun ResultsHeader(
     query: String,
-    total: Int?,
+    totalResults: Int?,
     isOffline: Boolean,
 ) {
     val emphasis = SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
@@ -168,11 +177,18 @@ private fun ResultsHeader(
         verticalArrangement = Arrangement.spacedBy(MovieTheme.spacing.s4),
         modifier = Modifier.padding(bottom = 6.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-            Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (total != null) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (totalResults != null) {
                 Text(
-                    text = pluralStringResource(R.plurals.search_results_count, total, total.toString()),
+                    text = pluralStringResource(R.plurals.search_results_count, totalResults, totalResults.toString()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

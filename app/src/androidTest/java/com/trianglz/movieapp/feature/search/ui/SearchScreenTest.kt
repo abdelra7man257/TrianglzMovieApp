@@ -43,7 +43,14 @@ class SearchScreenTest {
                     } else {
                         rememberPagingItems(movies)
                     }
-                SearchScreen(state = state, movies = items, onAction = { actions += it })
+                SearchScreen(
+                    query = state.query,
+                    recentSearches = state.recentSearches,
+                    totalResults = state.totalResults,
+                    isOfflineResults = state.isOfflineResults,
+                    movies = items,
+                    onAction = { actions += it },
+                )
             }
         }
     }

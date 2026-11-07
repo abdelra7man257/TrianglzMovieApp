@@ -27,5 +27,13 @@ fun SearchRoot(
         }
     }
 
-    SearchScreen(state = state, movies = movies, onAction = viewModel::onAction, modifier = modifier)
+    SearchScreen(
+        query = state.query,
+        recentSearches = state.recentSearches,
+        totalResults = state.totalResults,
+        isOfflineResults = state.isOfflineResults,
+        movies = movies,
+        onAction = viewModel::onAction,
+        modifier = modifier,
+    )
 }

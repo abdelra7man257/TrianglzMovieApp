@@ -8,6 +8,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import com.trianglz.movieapp.common.event.CollectEvents
 import com.trianglz.movieapp.feature.movielist.contract.MovieListUiEvent
 import com.trianglz.movieapp.feature.movielist.viewmodel.MovieListViewModel
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -26,6 +27,13 @@ fun MovieListRoot(
             MovieListUiEvent.NavigateToSearch -> onSearchClick()
         }
     }
+    RefreshFeedbackEffect(movies = movies, snackbarController = koinInject())
 
-    MovieListScreen(state = state, movies = movies, onAction = viewModel::onAction, modifier = modifier)
+    MovieListScreen(
+        trending = state.trending,
+        isTrendingLoading = state.isTrendingLoading,
+        movies = movies,
+        onAction = viewModel::onAction,
+        modifier = modifier,
+    )
 }

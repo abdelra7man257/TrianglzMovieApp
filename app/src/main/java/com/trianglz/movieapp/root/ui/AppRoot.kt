@@ -10,12 +10,18 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.core.util.Consumer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,11 +29,15 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.trianglz.movieapp.common.snackbar.CollectSnackbarMessages
+import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbarHost
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.model.ThemeMode
 import com.trianglz.movieapp.navigation.AppNavHost
 import com.trianglz.movieapp.navigation.route.SearchRoute
+import com.trianglz.movieapp.root.contract.AppUiAction
 import com.trianglz.movieapp.root.viewmodel.AppViewModel
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import java.util.Locale
 
@@ -43,6 +53,7 @@ fun AppRoot(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val isSearchScreen = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
+    val snackbarHostState = remember { SnackbarHostState() }
     val darkTheme =
         when (state.themeMode) {
             ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -53,17 +64,37 @@ fun AppRoot(
     DeepLinkEffect(navController)
     ProvideLocale(Locale.forLanguageTag(state.language.tag)) {
         MovieTheme(darkTheme = darkTheme) {
-            Box(modifier = modifier.fillMaxSize()) {
+            Scaffold(
+                modifier =
+                    modifier
+                        .fillMaxSize()
+                        .imePadding(),
+                topBar = {
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .statusBarsPadding(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        AnimatedVisibility(
+                            visible = !isSearchScreen,
+                            enter = fadeIn(),
+                            exit = fadeOut(),
+                        ) {
+                            AppControls(
+                                themeMode = state.themeMode,
+                                onLanguageToggleClick = { viewModel.onAction(AppUiAction.ToggleLanguage) },
+                                onThemeToggleClick = { viewModel.onAction(AppUiAction.ToggleTheme) },
+                            )
+                        }
+                    }
+                },
+                snackbarHost = { MovieSnackbarHost(snackbarHostState) },
+            ) {
+                CollectSnackbarMessages(controller = koinInject(), snackbarHostState = snackbarHostState)
                 AppNavHost(navController)
                 RequestAppPermissions()
-                AnimatedVisibility(
-                    visible = !isSearchScreen,
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                    modifier = Modifier.align(Alignment.TopEnd),
-                ) {
-                    AppControls(state = state, onAction = viewModel::onAction)
-                }
             }
         }
     }

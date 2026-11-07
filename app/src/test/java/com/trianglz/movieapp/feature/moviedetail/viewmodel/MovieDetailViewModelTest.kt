@@ -1,8 +1,11 @@
 package com.trianglz.movieapp.feature.moviedetail.viewmodel
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.trianglz.movieapp.R
+import com.trianglz.movieapp.common.snackbar.SnackbarController
+import com.trianglz.movieapp.common.snackbar.SnackbarMessage
 import com.trianglz.movieapp.designsystem.component.feedback.SnackbarType
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.domain.model.MovieDetail
@@ -43,17 +46,27 @@ class MovieDetailViewModelTest {
                 Result.success(Unit)
         }
 
+    private val snackbarController = SnackbarController()
     private val offline = AppException.Network.NoConnection(IOException())
 
     private fun viewModel() =
-        MovieDetailViewModel(SavedStateHandle(mapOf("id" to movieId)), observeDetail, refreshDetail)
+        MovieDetailViewModel(SavedStateHandle(mapOf("id" to movieId)), observeDetail, refreshDetail, snackbarController)
+
+    private fun loadingState() = MovieDetailUiState()
+
+    private fun contentState(isRefreshing: Boolean) =
+        MovieDetailUiState(detail = movieDetail(movieId), isLoading = false, isRefreshing = isRefreshing)
+
+    private fun errorState(
+        @StringRes messageRes: Int,
+    ) = MovieDetailUiState(isLoading = false, errorMessageRes = messageRes)
 
     @Test
-    fun `starts in Loading while nothing is cached and the refresh is pending`() =
+    fun `starts loading while nothing is cached and the refresh is pending`() =
         runTest {
             coEvery { refreshDetail(movieId) } coAnswers { CompletableDeferred<Result<Unit>>().await() }
 
-            assertEquals(MovieDetailUiState.Loading, viewModel().uiState.value)
+            assertEquals(loadingState(), viewModel().uiState.value)
         }
 
     @Test
@@ -64,13 +77,10 @@ class MovieDetailViewModelTest {
             val viewModel = viewModel()
 
             detail.emit(movieDetail(movieId))
-            assertEquals(MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = true), viewModel.uiState.value)
+            assertEquals(contentState(isRefreshing = true), viewModel.uiState.value)
 
             gate.complete(Result.success(Unit))
-            assertEquals(
-                MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = false),
-                viewModel.uiState.value,
-            )
+            assertEquals(contentState(isRefreshing = false), viewModel.uiState.value)
         }
 
     @Test
@@ -78,7 +88,7 @@ class MovieDetailViewModelTest {
         runTest {
             coEvery { refreshDetail(movieId) } returns Result.failure(offline)
 
-            assertEquals(MovieDetailUiState.Error(R.string.error_no_internet_title), viewModel().uiState.value)
+            assertEquals(errorState(R.string.error_no_internet_title), viewModel().uiState.value)
         }
 
     @Test
@@ -87,41 +97,29 @@ class MovieDetailViewModelTest {
             coEvery { refreshDetail(movieId) } returns Result.failure(offline)
             val viewModel = viewModel()
 
-            viewModel.events.test {
+            snackbarController.messages.test {
                 detail.emit(movieDetail(movieId))
 
-                assertEquals(
-                    MovieDetailUiEvent.ShowError(R.string.error_no_internet_title, SnackbarType.OFFLINE),
-                    awaitItem(),
-                )
+                assertEquals(SnackbarMessage(R.string.error_no_internet_title, SnackbarType.OFFLINE), awaitItem())
             }
-            assertEquals(
-                MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = false),
-                viewModel.uiState.value,
-            )
+            assertEquals(contentState(isRefreshing = false), viewModel.uiState.value)
         }
 
     @Test
-    fun `refresh failure with cached content keeps the content and emits ShowError`() =
+    fun `refresh failure with cached content keeps the content and shows an error snackbar`() =
         runTest {
             detail.emit(movieDetail(movieId))
             coEvery { refreshDetail(movieId) } returns Result.failure(AppException.Network.Timeout(IOException()))
             val viewModel = viewModel()
 
-            viewModel.events.test {
-                assertEquals(
-                    MovieDetailUiEvent.ShowError(R.string.error_timeout, SnackbarType.WARNING),
-                    awaitItem(),
-                )
+            snackbarController.messages.test {
+                assertEquals(SnackbarMessage(R.string.error_timeout, SnackbarType.WARNING), awaitItem())
             }
-            assertEquals(
-                MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = false),
-                viewModel.uiState.value,
-            )
+            assertEquals(contentState(isRefreshing = false), viewModel.uiState.value)
         }
 
     @Test
-    fun `Retry from the error state goes back to Loading and refreshes again`() =
+    fun `Retry from the error state goes back to loading and refreshes again`() =
         runTest {
             coEvery { refreshDetail(movieId) } returns Result.failure(offline)
             val viewModel = viewModel()
@@ -130,7 +128,7 @@ class MovieDetailViewModelTest {
 
             viewModel.onAction(MovieDetailUiAction.Retry)
 
-            assertEquals(MovieDetailUiState.Loading, viewModel.uiState.value)
+            assertEquals(loadingState(), viewModel.uiState.value)
             coVerify(exactly = 2) { refreshDetail(movieId) }
         }
 
@@ -155,7 +153,7 @@ class MovieDetailViewModelTest {
 
             viewModel.onAction(MovieDetailUiAction.Retry)
 
-            assertEquals(MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = true), viewModel.uiState.value)
+            assertEquals(contentState(isRefreshing = true), viewModel.uiState.value)
             coVerify(exactly = 2) { refreshDetail(movieId) }
         }
 
@@ -168,7 +166,7 @@ class MovieDetailViewModelTest {
 
             viewModel.onAction(MovieDetailUiAction.Retry)
 
-            viewModel.events.test {
+            snackbarController.messages.test {
                 detail.emit(movieDetail(movieId))
 
                 expectNoEvents()
@@ -189,10 +187,7 @@ class MovieDetailViewModelTest {
             first.complete(Result.failure(offline))
             second.complete(Result.success(Unit))
 
-            viewModel.events.test { expectNoEvents() }
-            assertEquals(
-                MovieDetailUiState.Content(movieDetail(movieId), isRefreshing = false),
-                viewModel.uiState.value,
-            )
+            snackbarController.messages.test { expectNoEvents() }
+            assertEquals(contentState(isRefreshing = false), viewModel.uiState.value)
         }
 }

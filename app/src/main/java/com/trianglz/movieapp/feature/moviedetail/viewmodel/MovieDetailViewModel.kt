@@ -7,6 +7,8 @@ import androidx.navigation.toRoute
 import com.trianglz.movieapp.common.event.EventChannel
 import com.trianglz.movieapp.common.extensions.toErrorMessageRes
 import com.trianglz.movieapp.common.extensions.toSnackbarType
+import com.trianglz.movieapp.common.snackbar.SnackbarController
+import com.trianglz.movieapp.common.snackbar.SnackbarMessage
 import com.trianglz.movieapp.domain.model.MovieDetail
 import com.trianglz.movieapp.domain.usecase.movie.ObserveMovieDetailUseCase
 import com.trianglz.movieapp.domain.usecase.movie.RefreshMovieDetailUseCase
@@ -28,17 +30,17 @@ class MovieDetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val observeMovieDetail: ObserveMovieDetailUseCase,
     private val refreshMovieDetail: RefreshMovieDetailUseCase,
+    private val snackbarController: SnackbarController,
 ) : ViewModel() {
     private val movieId = savedStateHandle.toRoute<MovieDetailRoute>().id
 
-    private val _uiState = MutableStateFlow<MovieDetailUiState>(MovieDetailUiState.Loading)
+    private val _uiState = MutableStateFlow(MovieDetailUiState())
     val uiState: StateFlow<MovieDetailUiState> = _uiState.asStateFlow()
 
     private val eventChannel = EventChannel<MovieDetailUiEvent>()
     val events: Flow<MovieDetailUiEvent> = eventChannel.events
 
     private var refreshJob: Job? = null
-    private var isRefreshing = false
     private var pendingRefreshError: Throwable? = null
 
     init {
@@ -60,16 +62,23 @@ class MovieDetailViewModel(
     }
 
     private fun showContent(detail: MovieDetail) {
-        _uiState.value = MovieDetailUiState.Content(detail = detail, isRefreshing = isRefreshing)
+        _uiState.update {
+            it.copy(
+                detail = detail,
+                isLoading = false,
+                isRefreshing = refreshJob?.isActive == true,
+                errorMessageRes = null,
+            )
+        }
         pendingRefreshError?.let { error ->
             pendingRefreshError = null
-            sendRefreshError(error)
+            showRefreshError(error)
         }
     }
 
     private fun retry() {
         pendingRefreshError = null
-        _uiState.update { if (it is MovieDetailUiState.Error) MovieDetailUiState.Loading else it }
+        _uiState.update { if (it.errorMessageRes != null) it.copy(isLoading = true, errorMessageRes = null) else it }
         refresh()
     }
 
@@ -77,27 +86,26 @@ class MovieDetailViewModel(
         refreshJob?.cancel()
         refreshJob =
             viewModelScope.launch {
-                setRefreshing(true)
+                showRefreshing(true)
                 refreshMovieDetail(movieId).onFailure(::onRefreshFailed)
-                setRefreshing(false)
+                showRefreshing(false)
             }
     }
 
-    private fun setRefreshing(value: Boolean) {
-        isRefreshing = value
-        _uiState.update { if (it is MovieDetailUiState.Content) it.copy(isRefreshing = value) else it }
+    private fun showRefreshing(isRefreshing: Boolean) {
+        _uiState.update { if (it.detail != null) it.copy(isRefreshing = isRefreshing) else it }
     }
 
     private fun onRefreshFailed(error: Throwable) {
-        if (_uiState.value is MovieDetailUiState.Content) {
-            sendRefreshError(error)
+        if (_uiState.value.detail != null) {
+            showRefreshError(error)
         } else {
             pendingRefreshError = error
-            _uiState.value = MovieDetailUiState.Error(error.toErrorMessageRes())
+            _uiState.update { it.copy(isLoading = false, errorMessageRes = error.toErrorMessageRes()) }
         }
     }
 
-    private fun sendRefreshError(error: Throwable) {
-        eventChannel.send(MovieDetailUiEvent.ShowError(error.toErrorMessageRes(), error.toSnackbarType()))
+    private fun showRefreshError(error: Throwable) {
+        snackbarController.show(SnackbarMessage(error.toErrorMessageRes(), error.toSnackbarType()))
     }
 }
