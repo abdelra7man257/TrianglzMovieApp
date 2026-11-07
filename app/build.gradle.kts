@@ -50,6 +50,10 @@ android {
 
     buildTypes {
         release {
+            // Local testing only: lets a release build be installed. Never set this for a real release.
+            if (localProperties.getProperty("SIGN_RELEASE_WITH_DEBUG_KEY") == "true") {
+                signingConfig = signingConfigs.getByName("debug")
+            }
             optimization {
                 enable = true
             }
