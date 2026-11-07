@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.spotless) apply false
     alias(libs.plugins.kover)
+    alias(libs.plugins.google.gms.google.services) apply false
 }
 
 val ktlintVersion = libs.versions.ktlint.get()
