@@ -17,7 +17,7 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsRepositoryImplTest {
-    private val stored = AppSettings(ThemeMode.Dark, AppLanguage.Arabic)
+    private val stored = AppSettings(ThemeMode.DARK, AppLanguage.ARABIC)
     private val updates = MutableSharedFlow<AppSettings>()
     private val local =
         mockk<SettingsLocalDataSource>(relaxed = true) {
@@ -37,7 +37,7 @@ class SettingsRepositoryImplTest {
     fun `settings follow later changes from storage`() =
         runTest(UnconfinedTestDispatcher()) {
             val repository = SettingsRepositoryImpl(local, backgroundScope)
-            val changed = AppSettings(ThemeMode.Light, AppLanguage.English)
+            val changed = AppSettings(ThemeMode.LIGHT, AppLanguage.ENGLISH)
 
             updates.emit(changed)
 
@@ -49,10 +49,10 @@ class SettingsRepositoryImplTest {
         runTest(UnconfinedTestDispatcher()) {
             val repository = SettingsRepositoryImpl(local, backgroundScope)
 
-            repository.setThemeMode(ThemeMode.Light)
-            repository.setLanguage(AppLanguage.English)
+            repository.setThemeMode(ThemeMode.LIGHT)
+            repository.setLanguage(AppLanguage.ENGLISH)
 
-            coVerify(exactly = 1) { local.writeThemeMode(ThemeMode.Light) }
-            coVerify(exactly = 1) { local.writeLanguage(AppLanguage.English) }
+            coVerify(exactly = 1) { local.writeThemeMode(ThemeMode.LIGHT) }
+            coVerify(exactly = 1) { local.writeLanguage(AppLanguage.ENGLISH) }
         }
 }

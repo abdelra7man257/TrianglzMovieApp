@@ -1,10 +1,10 @@
 package com.trianglz.movieapp.data.remote.datasource.impl
 
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 
-internal class TmdbMovieRemoteDataSource(
-    private val api: TmdbApi,
+internal class MovieRemoteDataSourceImpl(
+    private val api: MovieApi,
 ) : MovieRemoteDataSource {
     override suspend fun getPopularMovies(page: Int) = api.discoverMovies(page)
 

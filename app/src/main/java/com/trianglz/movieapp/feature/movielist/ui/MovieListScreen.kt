@@ -130,21 +130,21 @@ private fun MovieGrid(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
                 ),
     ) {
-        fullSpan("header") { HomeHeader() }
-        fullSpan("search") { SearchBarButton(onClick = { onAction(MovieListUiAction.SearchClicked) }) }
+        fullWidthItem("header") { HomeHeader() }
+        fullWidthItem("search") { SearchBarButton(onClick = { onAction(MovieListUiAction.SearchClicked) }) }
         if (state.trending.isNotEmpty() || state.isTrendingLoading) {
-            fullSpan("trending") { TrendingSection(state, onAction) }
+            fullWidthItem("trending") { TrendingSection(state, onAction) }
         }
-        fullSpan("cache") {
+        fullWidthItem("cache") {
             CacheStatusChip(if (isRefreshingWithItems) CacheStatus.Refreshing else CacheStatus.Hidden)
         }
-        fullSpan("section") {
+        fullWidthItem("section") {
             SectionHeader(
                 title = stringResource(R.string.home_popular_title),
                 trailing = stringResource(R.string.home_rating_filter_hint),
             )
         }
-        movieContent(movies, onAction)
+        movieGridItems(movies, onAction)
     }
 }
 
@@ -187,24 +187,24 @@ private fun HomeHeader() {
     }
 }
 
-private fun LazyGridScope.fullSpan(
+private fun LazyGridScope.fullWidthItem(
     key: String,
     content: @Composable () -> Unit,
 ) {
     item(key = key, span = { GridItemSpan(maxLineSpan) }, contentType = FULL_SPAN_CONTENT) { content() }
 }
 
-private fun LazyGridScope.movieContent(
+private fun LazyGridScope.movieGridItems(
     movies: LazyPagingItems<Movie>,
     onAction: (MovieListUiAction) -> Unit,
 ) {
     when (val content = movies.loadState.toListContent(movies.itemCount)) {
         ListContent.Loading -> {
-            fullSpan("loading") { ShimmerPosterGrid() }
+            fullWidthItem("loading") { ShimmerPosterGrid() }
         }
 
         is ListContent.Error -> {
-            fullSpan("error") {
+            fullWidthItem("error") {
                 FullScreenError(
                     message = stringResource(content.messageRes),
                     onRetry = movies::refresh,
@@ -214,7 +214,7 @@ private fun LazyGridScope.movieContent(
         }
 
         ListContent.Empty -> {
-            fullSpan("empty") {
+            fullWidthItem("empty") {
                 EmptyState(
                     icon = Icons.Rounded.SearchOff,
                     title = stringResource(R.string.list_empty_title),
@@ -232,7 +232,7 @@ private fun LazyGridScope.movieContent(
                     )
                 }
             }
-            fullSpan("footer") { AppendFooter(movies) }
+            fullWidthItem("footer") { AppendFooter(movies) }
         }
     }
 }

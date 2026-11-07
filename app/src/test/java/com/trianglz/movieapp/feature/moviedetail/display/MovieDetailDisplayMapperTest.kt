@@ -2,7 +2,7 @@ package com.trianglz.movieapp.feature.moviedetail.display
 
 import com.trianglz.movieapp.designsystem.component.detail.InfoItem
 import com.trianglz.movieapp.domain.model.Genre
-import com.trianglz.movieapp.feature.moviedetail.ui.DetailLabels
+import com.trianglz.movieapp.feature.moviedetail.ui.MovieDetailLabels
 import com.trianglz.movieapp.testing.movieDetail
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -12,7 +12,7 @@ import java.util.Locale
 
 class MovieDetailDisplayMapperTest {
     private val labels =
-        DetailLabels(
+        MovieDetailLabels(
             releaseDate = "Release date",
             language = "Language",
             status = "Status",

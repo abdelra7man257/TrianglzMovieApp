@@ -1,8 +1,8 @@
 package com.trianglz.movieapp.data.remote
 
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
-import com.trianglz.movieapp.data.remote.datasource.impl.TmdbMovieRemoteDataSource
-import com.trianglz.movieapp.data.remote.datasource.impl.TmdbTrendingRemoteDataSource
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
+import com.trianglz.movieapp.data.remote.datasource.impl.MovieRemoteDataSourceImpl
+import com.trianglz.movieapp.data.remote.datasource.impl.TrendingRemoteDataSourceImpl
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto
@@ -14,7 +14,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class RemoteDataSourcesTest {
-    private val api = mockk<TmdbApi>()
+    private val api = mockk<MovieApi>()
     private val paged = Result.success(PagedResponseDto<MovieDto>(1, emptyList(), 1, 0))
 
     @Test
@@ -24,7 +24,7 @@ class RemoteDataSourcesTest {
             coEvery { api.discoverMovies(2) } returns paged
             coEvery { api.searchMovies("q", 3) } returns paged
             coEvery { api.getMovieDetail(1) } returns detail
-            val source = TmdbMovieRemoteDataSource(api)
+            val source = MovieRemoteDataSourceImpl(api)
 
             assertEquals(paged, source.getPopularMovies(2))
             assertEquals(paged, source.searchMovies("q", 3))
@@ -37,7 +37,7 @@ class RemoteDataSourcesTest {
             val genres = Result.success(GenreListDto(emptyList()))
             coEvery { api.discoverTrending("2026-01-01") } returns paged
             coEvery { api.getGenres() } returns genres
-            val source = TmdbTrendingRemoteDataSource(api)
+            val source = TrendingRemoteDataSourceImpl(api)
 
             assertEquals(paged, source.getTrendingMovies("2026-01-01"))
             assertEquals(genres, source.getGenres())

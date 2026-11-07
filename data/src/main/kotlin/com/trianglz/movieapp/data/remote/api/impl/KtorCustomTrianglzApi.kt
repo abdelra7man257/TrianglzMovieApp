@@ -2,9 +2,9 @@ package com.trianglz.movieapp.data.remote.api.impl
 
 import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
 import com.trianglz.movieapp.data.paging.PAGE_SIZE
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
 import com.trianglz.movieapp.data.remote.client.safeCall
-import com.trianglz.movieapp.data.remote.dto.BackendMovieDto
+import com.trianglz.movieapp.data.remote.dto.CustomTrianglzApiMovieDto
 import com.trianglz.movieapp.data.remote.dto.GenreDto
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
@@ -18,14 +18,14 @@ import kotlinx.coroutines.withContext
 
 private const val TRENDING_COUNT = 10
 
-internal class KtorBackendApi(
+internal class KtorCustomTrianglzApi(
     private val client: HttpClient,
     private val dispatchers: DispatcherProvider,
-) : TmdbApi {
+) : MovieApi {
     override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> =
         movies("api/movies", page, PAGE_SIZE)
 
-    // The backend has no trending endpoint; its list is ordered by popularity, so the top of it is used.
+    // The custom API has no trending endpoint; its list is ordered by popularity, so the top of it is used.
     override suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>> =
         movies("api/movies", page = 1, size = TRENDING_COUNT)
 
@@ -39,7 +39,7 @@ internal class KtorBackendApi(
     override suspend fun getMovieDetail(id: Int): Result<MovieDetailDto> =
         safeCall {
             withContext(dispatchers.io) {
-                client.get("api/movies/$id").body<BackendMovieDto>().toDetail()
+                client.get("api/movies/$id").body<CustomTrianglzApiMovieDto>().toDetail()
             }
         }
 
@@ -61,7 +61,7 @@ internal class KtorBackendApi(
         }
 }
 
-private fun BackendMovieDto.toDetail(): MovieDetailDto =
+private fun CustomTrianglzApiMovieDto.toDetail(): MovieDetailDto =
     MovieDetailDto(
         id = id,
         title = title,

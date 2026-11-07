@@ -5,7 +5,7 @@ import androidx.compose.runtime.Stable
 @Stable
 data class SearchUiState(
     val query: String = "",
-    val recent: List<String> = emptyList(),
+    val recentSearches: List<String> = emptyList(),
     val totalResults: Int? = null,
     val isOfflineResults: Boolean = false,
 )

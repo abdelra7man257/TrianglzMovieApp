@@ -24,7 +24,7 @@ class AppViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val settings = MutableStateFlow(AppSettings(ThemeMode.System, AppLanguage.English))
+    private val settings = MutableStateFlow(AppSettings(ThemeMode.SYSTEM, AppLanguage.ENGLISH))
     private val observeSettings = mockk<ObserveSettingsUseCase> { every { this@mockk() } returns settings }
     private val setThemeMode = mockk<SetThemeModeUseCase> { coEvery { this@mockk(any()) } returns Unit }
     private val setLanguage = mockk<SetLanguageUseCase> { coEvery { this@mockk(any()) } returns Unit }
@@ -37,11 +37,11 @@ class AppViewModelTest {
             val viewModel = viewModel()
 
             viewModel.uiState.test {
-                assertEquals(AppUiState(ThemeMode.System, AppLanguage.English), awaitItem())
+                assertEquals(AppUiState(ThemeMode.SYSTEM, AppLanguage.ENGLISH), awaitItem())
 
-                settings.value = AppSettings(ThemeMode.Dark, AppLanguage.Arabic)
+                settings.value = AppSettings(ThemeMode.DARK, AppLanguage.ARABIC)
 
-                assertEquals(AppUiState(ThemeMode.Dark, AppLanguage.Arabic), awaitItem())
+                assertEquals(AppUiState(ThemeMode.DARK, AppLanguage.ARABIC), awaitItem())
             }
         }
 
@@ -54,7 +54,7 @@ class AppViewModelTest {
 
                 viewModel.onAction(AppUiAction.ToggleTheme)
 
-                coVerify(exactly = 1) { setThemeMode(ThemeMode.Light) }
+                coVerify(exactly = 1) { setThemeMode(ThemeMode.LIGHT) }
                 cancelAndIgnoreRemainingEvents()
             }
         }
@@ -68,7 +68,7 @@ class AppViewModelTest {
 
                 viewModel.onAction(AppUiAction.ToggleLanguage)
 
-                coVerify(exactly = 1) { setLanguage(AppLanguage.Arabic) }
+                coVerify(exactly = 1) { setLanguage(AppLanguage.ARABIC) }
                 cancelAndIgnoreRemainingEvents()
             }
         }

@@ -39,12 +39,12 @@ android {
             buildConfigField("String", "API_SOURCE", "\"TMDB\"")
             buildConfigField("String", "API_BASE_URL", "\"https://api.themoviedb.org/3/\"")
         }
-        create("backend") {
+        create("customTrianglzApi") {
             dimension = "source"
-            versionNameSuffix = "-backend"
-            val backendUrl = localProperties.getProperty("BACKEND_BASE_URL", "http://10.0.2.2:8081/")
-            buildConfigField("String", "API_SOURCE", "\"BACKEND\"")
-            buildConfigField("String", "API_BASE_URL", "\"$backendUrl\"")
+            versionNameSuffix = "-customTrianglzApi"
+            val customApiUrl = localProperties.getProperty("CUSTOM_TRIANGLZ_API_BASE_URL", "http://10.0.2.2:8081/")
+            buildConfigField("String", "API_SOURCE", "\"CUSTOM_TRIANGLZ_API\"")
+            buildConfigField("String", "API_BASE_URL", "\"$customApiUrl\"")
         }
     }
 

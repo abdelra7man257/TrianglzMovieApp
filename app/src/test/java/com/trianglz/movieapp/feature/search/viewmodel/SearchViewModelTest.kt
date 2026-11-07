@@ -96,7 +96,12 @@ class SearchViewModelTest {
         recent.value = listOf("batman", "dune")
 
         assertEquals(
-            SearchUiState(query = "", recent = listOf("batman", "dune"), totalResults = 12, isOfflineResults = true),
+            SearchUiState(
+                query = "",
+                recentSearches = listOf("batman", "dune"),
+                totalResults = 12,
+                isOfflineResults = true,
+            ),
             viewModel.uiState.value,
         )
     }

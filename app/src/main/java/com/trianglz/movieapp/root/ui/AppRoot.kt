@@ -42,12 +42,12 @@ fun AppRoot(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val isSearch = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
+    val isSearchScreen = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
     val darkTheme =
         when (state.themeMode) {
-            ThemeMode.System -> isSystemInDarkTheme()
-            ThemeMode.Light -> false
-            ThemeMode.Dark -> true
+            ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK -> true
         }
     SystemBarsEffect(darkTheme)
     DeepLinkEffect(navController)
@@ -57,7 +57,7 @@ fun AppRoot(
                 AppNavHost(navController)
                 RequestAppPermissions()
                 AnimatedVisibility(
-                    visible = !isSearch,
+                    visible = !isSearchScreen,
                     enter = fadeIn(),
                     exit = fadeOut(),
                     modifier = Modifier.align(Alignment.TopEnd),

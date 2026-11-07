@@ -6,19 +6,19 @@ import org.junit.Test
 class AppLanguageTest {
     @Test
     fun `other switches between English and Arabic`() {
-        assertEquals(AppLanguage.Arabic, AppLanguage.English.other())
-        assertEquals(AppLanguage.English, AppLanguage.Arabic.other())
+        assertEquals(AppLanguage.ARABIC, AppLanguage.ENGLISH.other())
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.ARABIC.other())
     }
 
     @Test
     fun `fromTag resolves known tags`() {
-        assertEquals(AppLanguage.English, AppLanguage.fromTag("en"))
-        assertEquals(AppLanguage.Arabic, AppLanguage.fromTag("ar"))
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag("en"))
+        assertEquals(AppLanguage.ARABIC, AppLanguage.fromTag("ar"))
     }
 
     @Test
     fun `fromTag falls back to English for unknown or null tags`() {
-        assertEquals(AppLanguage.English, AppLanguage.fromTag("fr"))
-        assertEquals(AppLanguage.English, AppLanguage.fromTag(null))
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag("fr"))
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag(null))
     }
 }
