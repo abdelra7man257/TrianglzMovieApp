@@ -15,6 +15,19 @@ interface MovieDao {
     fun observeById(id: Int): Flow<MovieEntity?>
 
     @Query(
+        "UPDATE movies SET title = :title, overview = :overview, posterPath = COALESCE(:posterPath, posterPath), " +
+            "releaseYear = COALESCE(:releaseYear, releaseYear), rating = :rating WHERE id = :id",
+    )
+    suspend fun updateFields(
+        id: Int,
+        title: String,
+        overview: String,
+        posterPath: String?,
+        releaseYear: Int?,
+        rating: Double,
+    ): Int
+
+    @Query(
         "SELECT * FROM movies WHERE title LIKE :pattern ESCAPE '\\' ORDER BY position ASC LIMIT :limit",
     )
     suspend fun searchByTitle(

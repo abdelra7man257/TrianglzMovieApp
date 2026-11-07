@@ -65,4 +65,9 @@
     <string name="runtime_minutes_format">%1$dm</string>
     <string name="status_released">Released</string>
     <string name="status_upcoming">Upcoming</string>
+
+    <string name="notification_channel_name">Movie updates</string>
+    <string name="notification_channel_description">Tells you when a movie has new details</string>
+    <string name="notification_movie_updated_title">Movie updated</string>
+    <string name="notification_movie_updated_text">%1$s has new details. Tap to view.</string>
 </resources>

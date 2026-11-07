@@ -17,6 +17,7 @@ import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSou
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.MovieDetail
 import com.trianglz.movieapp.domain.repository.MovieRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,4 +68,11 @@ internal class MovieRepositoryImpl(
 
     override suspend fun refreshMovieDetail(id: Int): Result<Unit> =
         remote.getMovieDetail(id).map { detailLocal.upsertDetail(it.toEntity()) }
+
+    override suspend fun updateCachedMovie(movie: Movie): Result<Boolean> =
+        runCatching {
+            val inList = local.update(movie)
+            val inDetail = detailLocal.update(movie)
+            inList || inDetail
+        }.onFailure { if (it is CancellationException) throw it }
 }

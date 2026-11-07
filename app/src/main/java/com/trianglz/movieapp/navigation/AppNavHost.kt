@@ -6,6 +6,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navDeepLink
 import com.trianglz.movieapp.designsystem.modifier.LocalNavAnimatedVisibilityScope
 import com.trianglz.movieapp.designsystem.modifier.LocalSharedTransitionScope
 import com.trianglz.movieapp.feature.moviedetail.ui.MovieDetailRoot
@@ -36,7 +37,9 @@ fun AppNavHost(navController: NavHostController) {
                         )
                     }
                 }
-                composable<MovieDetailRoute> {
+                composable<MovieDetailRoute>(
+                    deepLinks = listOf(navDeepLink<MovieDetailRoute>(basePath = MOVIE_DEEP_LINK)),
+                ) {
                     CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                         MovieDetailRoot(onBack = navController::popBackStack)
                     }

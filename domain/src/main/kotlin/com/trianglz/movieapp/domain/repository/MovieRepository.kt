@@ -18,4 +18,6 @@ interface MovieRepository {
     fun observeMovieDetail(id: Int): Flow<MovieDetail?>
 
     suspend fun refreshMovieDetail(id: Int): Result<Unit>
+
+    suspend fun updateCachedMovie(movie: Movie): Result<Boolean>
 }
