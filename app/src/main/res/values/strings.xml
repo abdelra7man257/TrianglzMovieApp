@@ -70,4 +70,9 @@
     <string name="notification_channel_description">Tells you when a movie has new details</string>
     <string name="notification_movie_updated_title">Movie updated</string>
     <string name="notification_movie_updated_text">%1$s has new details. Tap to view.</string>
+
+    <string name="permission_local_network_title">Allow access to your local network</string>
+    <string name="permission_local_network_body">This version loads movies from a server on your network. Without this permission it cannot show anything.</string>
+    <string name="permission_action_allow">Allow</string>
+    <string name="permission_action_open_settings">Open settings</string>
 </resources>
