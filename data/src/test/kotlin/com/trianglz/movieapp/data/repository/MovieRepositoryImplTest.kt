@@ -94,10 +94,4 @@ class MovieRepositoryImplTest {
 
             assertNull(repository.observeMovieDetail(1).first())
         }
-
-    @Test
-    fun `search state starts online with unknown total`() {
-        assertEquals(false, repository.isOfflineSearchResults.value)
-        assertNull(repository.searchTotalResults.value)
-    }
 }

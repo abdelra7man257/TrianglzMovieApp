@@ -2,6 +2,7 @@ package com.trianglz.movieapp.domain.usecase
 
 import androidx.paging.PagingData
 import com.trianglz.movieapp.domain.model.Movie
+import com.trianglz.movieapp.domain.model.SearchSummary
 import com.trianglz.movieapp.domain.repository.MovieRepository
 import com.trianglz.movieapp.domain.usecase.search.SearchMoviesUseCase
 import io.mockk.every
@@ -17,20 +18,21 @@ class SearchMoviesUseCaseTest {
 
     private val popular = flowOf(PagingData.empty<Movie>())
     private val results = flowOf(PagingData.empty<Movie>())
+    private val onSummary: (SearchSummary) -> Unit = {}
 
     @Test
     fun `blank query returns the popular movies`() {
         every { repository.getMovies() } returns popular
 
-        assertSame(popular, useCase("   "))
-        verify(exactly = 0) { repository.searchMovies(any()) }
+        assertSame(popular, useCase("   ", onSummary))
+        verify(exactly = 0) { repository.searchMovies(any(), any()) }
     }
 
     @Test
     fun `non blank query searches with the trimmed text`() {
-        every { repository.searchMovies("batman") } returns results
+        every { repository.searchMovies("batman", onSummary) } returns results
 
-        assertSame(results, useCase("  batman "))
+        assertSame(results, useCase("  batman ", onSummary))
         verify(exactly = 0) { repository.getMovies() }
     }
 }

@@ -4,9 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.paging.PagingData
 import app.cash.turbine.test
 import com.trianglz.movieapp.domain.model.Movie
-import com.trianglz.movieapp.domain.usecase.search.ObserveOfflineSearchUseCase
+import com.trianglz.movieapp.domain.model.SearchSummary
 import com.trianglz.movieapp.domain.usecase.search.ObserveRecentSearchesUseCase
-import com.trianglz.movieapp.domain.usecase.search.ObserveSearchTotalResultsUseCase
 import com.trianglz.movieapp.domain.usecase.search.SaveRecentSearchUseCase
 import com.trianglz.movieapp.domain.usecase.search.SearchMoviesUseCase
 import com.trianglz.movieapp.feature.search.contract.SearchUiAction
@@ -17,6 +16,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,22 +34,18 @@ class SearchViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val offline = MutableStateFlow(false)
-    private val total = MutableStateFlow<Int?>(null)
     private val recent = MutableStateFlow(emptyList<String>())
 
     private val searchMovies =
         mockk<SearchMoviesUseCase> {
-            every { this@mockk(any()) } returns
+            every { this@mockk(any(), any()) } returns
                 flowOf(PagingData.empty<Movie>())
         }
-    private val observeOffline = mockk<ObserveOfflineSearchUseCase> { every { this@mockk() } returns offline }
-    private val observeTotal = mockk<ObserveSearchTotalResultsUseCase> { every { this@mockk() } returns total }
     private val observeRecent = mockk<ObserveRecentSearchesUseCase> { every { this@mockk() } returns recent }
     private val saveRecent = mockk<SaveRecentSearchUseCase> { coEvery { this@mockk(any()) } returns Unit }
 
     private fun viewModel(handle: SavedStateHandle = SavedStateHandle()) =
-        SearchViewModel(handle, searchMovies, observeOffline, observeTotal, observeRecent, saveRecent)
+        SearchViewModel(handle, searchMovies, observeRecent, saveRecent)
 
     @Test
     fun `initial query is restored from the saved state`() {
@@ -88,23 +84,36 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun `offline flag total results and recent searches are reflected in the state`() {
-        val viewModel = viewModel()
+    fun `search summary is reflected in the state and cleared for the next search`() =
+        runTest {
+            val onSummary = slot<(SearchSummary) -> Unit>()
+            every { searchMovies(any(), capture(onSummary)) } returns flowOf(PagingData.empty<Movie>())
+            val viewModel = viewModel()
+            backgroundScope.launch { viewModel.movies.collect {} }
+            recent.value = listOf("batman", "dune")
+            viewModel.onAction(SearchUiAction.QueryChanged("bat"))
+            advanceTimeBy(350)
+            runCurrent()
 
-        offline.value = true
-        total.value = 12
-        recent.value = listOf("batman", "dune")
+            onSummary.captured(SearchSummary(totalResults = 12, isOffline = true))
 
-        assertEquals(
-            SearchUiState(
-                query = "",
-                recentSearches = listOf("batman", "dune"),
-                totalResults = 12,
-                isOfflineResults = true,
-            ),
-            viewModel.uiState.value,
-        )
-    }
+            assertEquals(
+                SearchUiState(
+                    query = "bat",
+                    recentSearches = listOf("batman", "dune"),
+                    totalResults = 12,
+                    isOfflineResults = true,
+                ),
+                viewModel.uiState.value,
+            )
+
+            viewModel.onAction(SearchUiAction.QueryChanged("batman"))
+            advanceTimeBy(350)
+            runCurrent()
+
+            assertEquals(null, viewModel.uiState.value.totalResults)
+            assertEquals(false, viewModel.uiState.value.isOfflineResults)
+        }
 
     @Test
     fun `Submit saves the current query`() {
@@ -147,16 +156,16 @@ class SearchViewModelTest {
             val viewModel = viewModel()
             backgroundScope.launch { viewModel.movies.collect {} }
             runCurrent()
-            verify(exactly = 0) { searchMovies(any()) }
+            verify(exactly = 0) { searchMovies(any(), any()) }
 
             viewModel.onAction(SearchUiAction.QueryChanged("bat"))
             advanceTimeBy(349)
             runCurrent()
-            verify(exactly = 0) { searchMovies(any()) }
+            verify(exactly = 0) { searchMovies(any(), any()) }
 
             advanceTimeBy(1)
             runCurrent()
-            verify(exactly = 1) { searchMovies("bat") }
+            verify(exactly = 1) { searchMovies("bat", any()) }
         }
 
     @Test
@@ -173,8 +182,8 @@ class SearchViewModelTest {
             advanceTimeBy(400)
             runCurrent()
 
-            verify(exactly = 1) { searchMovies(any()) }
-            verify(exactly = 1) { searchMovies("bat") }
+            verify(exactly = 1) { searchMovies(any(), any()) }
+            verify(exactly = 1) { searchMovies("bat", any()) }
         }
 
     @Test
@@ -185,13 +194,13 @@ class SearchViewModelTest {
             viewModel.onAction(SearchUiAction.QueryChanged("bat"))
             advanceTimeBy(400)
             runCurrent()
-            verify(exactly = 1) { searchMovies("bat") }
+            verify(exactly = 1) { searchMovies("bat", any()) }
 
             viewModel.onAction(SearchUiAction.ClearQuery)
             advanceTimeBy(400)
             runCurrent()
 
-            verify(exactly = 1) { searchMovies(any()) }
+            verify(exactly = 1) { searchMovies(any(), any()) }
         }
 
     @Test
@@ -207,7 +216,7 @@ class SearchViewModelTest {
             advanceTimeBy(400)
             runCurrent()
 
-            verify(exactly = 1) { searchMovies(any()) }
+            verify(exactly = 1) { searchMovies(any(), any()) }
         }
 
     @Test

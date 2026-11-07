@@ -16,14 +16,12 @@ import com.trianglz.movieapp.data.paging.SearchPagingSource
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.domain.model.Movie
 import com.trianglz.movieapp.domain.model.MovieDetail
+import com.trianglz.movieapp.domain.model.SearchSummary
 import com.trianglz.movieapp.domain.repository.MovieRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
-import java.util.concurrent.atomic.AtomicLong
 
 @OptIn(ExperimentalPagingApi::class)
 internal class MovieRepositoryImpl(
@@ -32,12 +30,6 @@ internal class MovieRepositoryImpl(
     private val detailLocal: MovieDetailLocalDataSource,
 ) : MovieRepository {
     private val pagingConfig = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false)
-    private val latestSearch = AtomicLong()
-    private val offlineSearchResults = MutableStateFlow(false)
-    private val totalSearchResults = MutableStateFlow<Int?>(null)
-
-    override val isOfflineSearchResults: StateFlow<Boolean> = offlineSearchResults
-    override val searchTotalResults: StateFlow<Int?> = totalSearchResults
 
     override fun getMovies(): Flow<PagingData<Movie>> =
         Pager(
@@ -46,19 +38,11 @@ internal class MovieRepositoryImpl(
             pagingSourceFactory = { local.pagingSource() },
         ).flow.map { data -> data.map { it.toDomain() } }
 
-    override fun searchMovies(query: String): Flow<PagingData<Movie>> {
-        val searchId = latestSearch.incrementAndGet()
-        offlineSearchResults.value = false
-        totalSearchResults.value = null
-        return Pager(config = pagingConfig) {
-            SearchPagingSource(remote, local, query) { offline, total ->
-                if (latestSearch.get() == searchId) {
-                    offlineSearchResults.value = offline
-                    totalSearchResults.value = total
-                }
-            }
-        }.flow
-    }
+    override fun searchMovies(
+        query: String,
+        onSummary: (SearchSummary) -> Unit,
+    ): Flow<PagingData<Movie>> =
+        Pager(config = pagingConfig) { SearchPagingSource(remote, local, query, onSummary) }.flow
 
     override fun observeMovieDetail(id: Int): Flow<MovieDetail?> =
         combine(
