@@ -4,12 +4,15 @@ import com.trianglz.movieapp.data.local.datasource.contracts.SettingsLocalDataSo
 import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.AppSettings
 import com.trianglz.movieapp.domain.model.ThemeMode
-import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -21,33 +24,38 @@ class SettingsRepositoryImplTest {
     private val updates = MutableSharedFlow<AppSettings>()
     private val local =
         mockk<SettingsLocalDataSource>(relaxed = true) {
-            coEvery { readSettings() } returns stored
             every { observeSettings() } returns updates
         }
 
     @Test
-    fun `settings start with the value read from storage`() =
+    fun `settings expose what storage emits`() =
         runTest(UnconfinedTestDispatcher()) {
-            val repository = SettingsRepositoryImpl(local, backgroundScope)
+            val repository = SettingsRepositoryImpl(local)
+            val firstSettings = async { repository.settings.first() }
 
-            assertEquals(stored, repository.settings.value)
+            updates.emit(stored)
+
+            assertEquals(stored, firstSettings.await())
         }
 
     @Test
     fun `settings follow later changes from storage`() =
         runTest(UnconfinedTestDispatcher()) {
-            val repository = SettingsRepositoryImpl(local, backgroundScope)
+            val repository = SettingsRepositoryImpl(local)
             val changed = AppSettings(ThemeMode.LIGHT, AppLanguage.ENGLISH)
+            val collected = mutableListOf<AppSettings>()
+            backgroundScope.launch { repository.settings.toList(collected) }
 
+            updates.emit(stored)
             updates.emit(changed)
 
-            assertEquals(changed, repository.settings.value)
+            assertEquals(listOf(stored, changed), collected)
         }
 
     @Test
     fun `writes are forwarded to storage`() =
         runTest(UnconfinedTestDispatcher()) {
-            val repository = SettingsRepositoryImpl(local, backgroundScope)
+            val repository = SettingsRepositoryImpl(local)
 
             repository.setThemeMode(ThemeMode.LIGHT)
             repository.setLanguage(AppLanguage.ENGLISH)

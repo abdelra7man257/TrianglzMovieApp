@@ -5,18 +5,12 @@ import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.AppSettings
 import com.trianglz.movieapp.domain.model.ThemeMode
 import com.trianglz.movieapp.domain.repository.SettingsRepository
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.Flow
 
 internal class SettingsRepositoryImpl(
     private val local: SettingsLocalDataSource,
-    scope: CoroutineScope,
 ) : SettingsRepository {
-    override val settings: StateFlow<AppSettings> =
-        local.observeSettings().stateIn(scope, SharingStarted.Eagerly, runBlocking { local.readSettings() })
+    override val settings: Flow<AppSettings> = local.observeSettings()
 
     override suspend fun setThemeMode(mode: ThemeMode) = local.writeThemeMode(mode)
 
