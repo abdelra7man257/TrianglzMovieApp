@@ -21,14 +21,18 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.util.Consumer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.trianglz.movieapp.common.permission.AppPermissions
 import com.trianglz.movieapp.common.snackbar.CollectSnackbarMessages
 import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbarHost
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
@@ -54,6 +58,8 @@ fun AppRoot(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val isSearchScreen = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    var arePermissionsGranted by remember { mutableStateOf(AppPermissions.missingRequired(context).isEmpty()) }
     val darkTheme =
         when (state.themeMode) {
             ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -61,7 +67,7 @@ fun AppRoot(
             ThemeMode.DARK -> true
         }
     SystemBarsEffect(darkTheme)
-    DeepLinkEffect(navController)
+    if (arePermissionsGranted) DeepLinkEffect(navController)
     ProvideLocale(Locale.forLanguageTag(state.language.tag)) {
         MovieTheme(darkTheme = darkTheme) {
             Scaffold(
@@ -93,8 +99,8 @@ fun AppRoot(
                 snackbarHost = { MovieSnackbarHost(snackbarHostState) },
             ) {
                 CollectSnackbarMessages(controller = koinInject(), snackbarHostState = snackbarHostState)
-                AppNavHost(navController)
-                RequestAppPermissions()
+                if (arePermissionsGranted) AppNavHost(navController)
+                RequestAppPermissions(onGranted = { arePermissionsGranted = true })
             }
         }
     }

@@ -72,4 +72,9 @@
     <string name="notification_channel_description">ينبهك عند توفر تفاصيل جديدة لفيلم</string>
     <string name="notification_movie_updated_title">تم تحديث الفيلم</string>
     <string name="notification_movie_updated_text">%1$s لديه تفاصيل جديدة. اضغط للعرض.</string>
+
+    <string name="permission_local_network_title">اسمح بالوصول إلى شبكتك المحلية</string>
+    <string name="permission_local_network_body">تحمّل هذه النسخة الأفلام من خادم على شبكتك، ولا يمكنها عرض أي شيء من دونه.</string>
+    <string name="permission_action_allow">السماح</string>
+    <string name="permission_action_open_settings">فتح الإعدادات</string>
 </resources>

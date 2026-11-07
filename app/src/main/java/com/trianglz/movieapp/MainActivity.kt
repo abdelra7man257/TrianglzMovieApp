@@ -1,6 +1,7 @@
 package com.trianglz.movieapp
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.animation.AccelerateInterpolator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,6 +18,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 private const val SPLASH_EXIT_MS = 200L
 private const val SPLASH_EXIT_SCALE = 1.1f
+private const val SETTINGS_SPLASH_LIMIT_MS = 1_500L
 
 class MainActivity : ComponentActivity() {
     private val appViewModel: AppViewModel by viewModel()
@@ -24,6 +26,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        val startedAtMs = SystemClock.elapsedRealtime()
+        splashScreen.setKeepOnScreenCondition {
+            appViewModel.uiState.value.isLoading &&
+                SystemClock.elapsedRealtime() - startedAtMs < SETTINGS_SPLASH_LIMIT_MS
+        }
         splashScreen.setOnExitAnimationListener { provider ->
             provider.view
                 .animate()
