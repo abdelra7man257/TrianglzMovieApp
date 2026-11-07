@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <!-- The custom Trianglz API runs locally over plain HTTP, so only debug builds may use it. -->
-    <application android:usesCleartextTraffic="true" />
-
-</manifest>
