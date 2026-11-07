@@ -22,5 +22,10 @@ interface MovieRepository {
 
     suspend fun refreshMovieDetail(id: Int): Result<Unit>
 
+    /**
+     * Overwrites the cached copies of [movie] (list row, detail and trending) with its title and rating, and with
+     * its poster and release year when they are not null. The overview only applies to the list row and the detail.
+     * Returns true when the movie was cached anywhere, false when it is not cached at all.
+     */
     suspend fun updateCachedMovie(movie: Movie): Result<Boolean>
 }

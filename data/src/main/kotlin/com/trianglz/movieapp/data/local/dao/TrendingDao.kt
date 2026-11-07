@@ -13,6 +13,18 @@ abstract class TrendingDao {
     @Query("SELECT * FROM trending ORDER BY rank ASC")
     abstract fun observe(): Flow<List<TrendingEntity>>
 
+    @Query(
+        "UPDATE trending SET title = :title, posterPath = COALESCE(:posterPath, posterPath), " +
+            "releaseYear = COALESCE(:releaseYear, releaseYear), rating = :rating WHERE id = :id",
+    )
+    abstract suspend fun updateFields(
+        id: Int,
+        title: String,
+        posterPath: String?,
+        releaseYear: Int?,
+        rating: Double,
+    ): Int
+
     @Transaction
     open suspend fun replaceAll(items: List<TrendingEntity>) {
         clearAll()
