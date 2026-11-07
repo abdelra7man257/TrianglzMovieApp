@@ -12,6 +12,6 @@ fun CombinedLoadStates.toListContent(itemCount: Int): ListContent =
     when {
         itemCount > 0 -> ListContent.Success
         refresh is LoadState.Error -> ListContent.Error((refresh as LoadState.Error).error.toErrorMessageRes())
-        refresh is LoadState.NotLoading && refresh.endOfPaginationReached -> ListContent.Empty
+        refresh is LoadState.NotLoading && append.endOfPaginationReached -> ListContent.Empty
         else -> ListContent.Loading
     }

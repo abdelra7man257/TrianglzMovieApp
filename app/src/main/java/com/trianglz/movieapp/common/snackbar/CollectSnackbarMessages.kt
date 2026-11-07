@@ -5,6 +5,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalResources
 import com.trianglz.movieapp.designsystem.component.feedback.showAutoDismissing
 import com.trianglz.movieapp.designsystem.component.feedback.showMovieSnackbar
@@ -15,7 +17,7 @@ fun CollectSnackbarMessages(
     controller: SnackbarController,
     snackbarHostState: SnackbarHostState,
 ) {
-    val resources = LocalResources.current
+    val resources by rememberUpdatedState(LocalResources.current)
     LaunchedEffect(controller, snackbarHostState) {
         controller.messages.collect { message ->
             launch { snackbarHostState.showMessage(message, resources) }

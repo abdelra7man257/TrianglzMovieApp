@@ -13,13 +13,15 @@ class PagingExtensionsTest {
     private val idle = LoadState.NotLoading(endOfPaginationReached = false)
     private val end = LoadState.NotLoading(endOfPaginationReached = true)
 
-    private fun states(refresh: LoadState) =
-        CombinedLoadStates(
-            refresh = refresh,
-            prepend = end,
-            append = end,
-            source = LoadStates(refresh, end, end),
-        )
+    private fun states(
+        refresh: LoadState,
+        append: LoadState = idle,
+    ) = CombinedLoadStates(
+        refresh = refresh,
+        prepend = end,
+        append = append,
+        source = LoadStates(refresh, end, append),
+    )
 
     @Test
     fun `items on screen are always success`() {
@@ -43,7 +45,7 @@ class PagingExtensionsTest {
 
     @Test
     fun `no items at the end of pagination is empty`() {
-        assertEquals(ListContent.Empty, states(end).toListContent(itemCount = 0))
+        assertEquals(ListContent.Empty, states(idle, append = end).toListContent(itemCount = 0))
     }
 
     @Test
