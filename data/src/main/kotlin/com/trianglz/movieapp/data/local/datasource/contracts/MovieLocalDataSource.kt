@@ -3,6 +3,7 @@ package com.trianglz.movieapp.data.local.datasource.contracts
 import androidx.paging.PagingSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity
 import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
+import com.trianglz.movieapp.domain.model.Movie
 import kotlinx.coroutines.flow.Flow
 
 internal interface MovieLocalDataSource {
@@ -14,6 +15,8 @@ internal interface MovieLocalDataSource {
         query: String,
         limit: Int,
     ): List<MovieEntity>
+
+    suspend fun update(movie: Movie): Boolean
 
     suspend fun getRemoteKeys(movieId: Int): RemoteKeysEntity?
 
