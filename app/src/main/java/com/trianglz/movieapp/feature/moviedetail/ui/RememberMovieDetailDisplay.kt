@@ -14,7 +14,7 @@ import com.trianglz.movieapp.feature.moviedetail.display.toDisplay
 fun rememberMovieDetailDisplay(detail: MovieDetail): MovieDetailDisplay {
     val locale = LocalConfiguration.current.locales[0]
     val labels =
-        DetailLabels(
+        MovieDetailLabels(
             releaseDate = stringResource(R.string.detail_release_date),
             language = stringResource(R.string.detail_language),
             status = stringResource(R.string.detail_status),

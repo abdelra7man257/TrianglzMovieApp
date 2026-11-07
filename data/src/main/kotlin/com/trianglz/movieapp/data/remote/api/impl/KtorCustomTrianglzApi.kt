@@ -2,7 +2,7 @@ package com.trianglz.movieapp.data.remote.api.impl
 
 import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
 import com.trianglz.movieapp.data.paging.PAGE_SIZE
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
 import com.trianglz.movieapp.data.remote.client.safeCall
 import com.trianglz.movieapp.data.remote.dto.CustomTrianglzApiMovieDto
 import com.trianglz.movieapp.data.remote.dto.GenreDto
@@ -21,7 +21,7 @@ private const val TRENDING_COUNT = 10
 internal class KtorCustomTrianglzApi(
     private val client: HttpClient,
     private val dispatchers: DispatcherProvider,
-) : TmdbApi {
+) : MovieApi {
     override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> =
         movies("api/movies", page, PAGE_SIZE)
 

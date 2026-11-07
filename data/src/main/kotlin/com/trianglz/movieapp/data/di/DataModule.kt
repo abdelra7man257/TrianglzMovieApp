@@ -16,7 +16,7 @@ import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieDetailLocalData
 import com.trianglz.movieapp.data.local.datasource.impl.RoomMovieLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomRecentSearchLocalDataSource
 import com.trianglz.movieapp.data.local.datasource.impl.RoomTrendingLocalDataSource
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
 import com.trianglz.movieapp.data.remote.api.impl.KtorCustomTrianglzApi
 import com.trianglz.movieapp.data.remote.api.impl.KtorTmdbApi
 import com.trianglz.movieapp.data.remote.client.ApiConfig
@@ -24,8 +24,8 @@ import com.trianglz.movieapp.data.remote.client.ApiSource
 import com.trianglz.movieapp.data.remote.client.createHttpClient
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
-import com.trianglz.movieapp.data.remote.datasource.impl.TmdbMovieRemoteDataSource
-import com.trianglz.movieapp.data.remote.datasource.impl.TmdbTrendingRemoteDataSource
+import com.trianglz.movieapp.data.remote.datasource.impl.MovieRemoteDataSourceImpl
+import com.trianglz.movieapp.data.remote.datasource.impl.TrendingRemoteDataSourceImpl
 import com.trianglz.movieapp.data.repository.MovieRepositoryImpl
 import com.trianglz.movieapp.data.repository.RecentSearchesRepositoryImpl
 import com.trianglz.movieapp.data.repository.SettingsRepositoryImpl
@@ -51,7 +51,7 @@ val dataModule =
         single<DispatcherProvider> { DefaultDispatcherProvider }
         single(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + get<DispatcherProvider>().default) }
         single { createHttpClient(get()) }
-        single<TmdbApi> {
+        single<MovieApi> {
             when (get<ApiConfig>().source) {
                 ApiSource.TMDB -> KtorTmdbApi(get(), get())
                 ApiSource.CUSTOM_TRIANGLZ_API -> KtorCustomTrianglzApi(get(), get())
@@ -72,8 +72,8 @@ val dataModule =
         single { get<AppDatabase>().trendingDao() }
         single { get<AppDatabase>().recentSearchDao() }
 
-        singleOf(::TmdbMovieRemoteDataSource) bind MovieRemoteDataSource::class
-        singleOf(::TmdbTrendingRemoteDataSource) bind TrendingRemoteDataSource::class
+        singleOf(::MovieRemoteDataSourceImpl) bind MovieRemoteDataSource::class
+        singleOf(::TrendingRemoteDataSourceImpl) bind TrendingRemoteDataSource::class
         singleOf(::RoomMovieLocalDataSource) bind MovieLocalDataSource::class
         singleOf(::RoomMovieDetailLocalDataSource) bind MovieDetailLocalDataSource::class
         singleOf(::RoomTrendingLocalDataSource) bind TrendingLocalDataSource::class

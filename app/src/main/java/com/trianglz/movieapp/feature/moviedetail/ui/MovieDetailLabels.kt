@@ -1,6 +1,6 @@
 package com.trianglz.movieapp.feature.moviedetail.ui
 
-data class DetailLabels(
+data class MovieDetailLabels(
     val releaseDate: String,
     val language: String,
     val status: String,

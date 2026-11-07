@@ -92,7 +92,7 @@ class SearchScreenTest {
 
     @Test
     fun recent_searches_are_listed_and_tapping_one_emits_PickRecent() {
-        show(SearchUiState(recent = listOf("Harbor", "Garden")))
+        show(SearchUiState(recentSearches = listOf("Harbor", "Garden")))
 
         rule.onNodeWithText(string(R.string.search_recent_title)).assertIsDisplayed()
         rule.onNodeWithText("Garden").performClick()

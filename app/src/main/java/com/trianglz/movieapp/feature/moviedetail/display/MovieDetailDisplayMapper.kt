@@ -9,7 +9,7 @@ import com.trianglz.movieapp.common.extensions.toUsdText
 import com.trianglz.movieapp.common.extensions.withLatinDigits
 import com.trianglz.movieapp.designsystem.component.detail.InfoItem
 import com.trianglz.movieapp.domain.model.MovieDetail
-import com.trianglz.movieapp.feature.moviedetail.ui.DetailLabels
+import com.trianglz.movieapp.feature.moviedetail.ui.MovieDetailLabels
 import java.util.Locale
 
 private const val META_SEPARATOR = " · "
@@ -17,7 +17,7 @@ private val UPCOMING_STATUSES = setOf("Rumored", "Planned", "In Production", "Po
 
 fun MovieDetail.toDisplay(
     locale: Locale,
-    labels: DetailLabels,
+    labels: MovieDetailLabels,
     runtimeText: String?,
 ): MovieDetailDisplay {
     val latinLocale = locale.withLatinDigits()
@@ -39,7 +39,7 @@ fun MovieDetail.toDisplay(
 private fun MovieDetail.infoItems(
     locale: Locale,
     latinLocale: Locale,
-    labels: DetailLabels,
+    labels: MovieDetailLabels,
 ): List<InfoItem> {
     val items = mutableListOf<InfoItem>()
     releaseDate?.let { items += InfoItem(labels.releaseDate, it.toMediumDateText(latinLocale)) }
@@ -52,7 +52,7 @@ private fun MovieDetail.infoItems(
     return items
 }
 
-private fun String.toLocalizedStatus(labels: DetailLabels): String =
+private fun String.toLocalizedStatus(labels: MovieDetailLabels): String =
     when {
         this == "Released" -> labels.released
         this in UPCOMING_STATUSES -> labels.upcoming

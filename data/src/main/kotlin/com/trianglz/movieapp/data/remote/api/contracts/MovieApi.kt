@@ -5,7 +5,7 @@ import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
 
-internal interface TmdbApi {
+internal interface MovieApi {
     suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>>
 
     suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>>

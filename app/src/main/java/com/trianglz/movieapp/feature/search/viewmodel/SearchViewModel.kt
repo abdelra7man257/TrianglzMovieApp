@@ -106,7 +106,7 @@ class SearchViewModel(
         combine(observeOfflineSearch(), observeTotalResults(), observeRecentSearches()) { offline, total, recent ->
             Triple(offline, total, recent)
         }.onEach { (offline, total, recent) ->
-            _uiState.update { it.copy(isOfflineResults = offline, totalResults = total, recent = recent) }
+            _uiState.update { it.copy(isOfflineResults = offline, totalResults = total, recentSearches = recent) }
         }.launchIn(viewModelScope)
     }
 }

@@ -89,7 +89,7 @@ fun SearchScreen(
                     .fillMaxSize(),
         ) {
             if (state.query.isBlank()) {
-                SearchIdleContent(state.recent, onAction)
+                SearchIdleContent(state.recentSearches, onAction)
             } else {
                 SearchResultsContent(state, movies, onAction)
             }

@@ -1,7 +1,7 @@
 package com.trianglz.movieapp.data.remote.api.impl
 
 import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
-import com.trianglz.movieapp.data.remote.api.contracts.TmdbApi
+import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
 import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
 import com.trianglz.movieapp.data.remote.client.MAX_CERTIFICATION
 import com.trianglz.movieapp.data.remote.client.safeCall
@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 internal class KtorTmdbApi(
     private val client: HttpClient,
     private val dispatchers: DispatcherProvider,
-) : TmdbApi {
+) : MovieApi {
     override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> = discover(page)
 
     override suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>> =
