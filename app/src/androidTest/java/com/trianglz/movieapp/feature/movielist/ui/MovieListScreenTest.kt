@@ -15,7 +15,6 @@ import com.trianglz.movieapp.designsystem.component.feedback.PAGING_RETRY_TAG
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
 import com.trianglz.movieapp.domain.error.AppException
 import com.trianglz.movieapp.feature.movielist.contract.MovieListUiAction
-import com.trianglz.movieapp.feature.movielist.contract.MovieListUiState
 import com.trianglz.movieapp.testing.movie
 import com.trianglz.movieapp.testing.rememberPagingItems
 import org.junit.Assert.assertEquals
@@ -44,7 +43,8 @@ class MovieListScreenTest {
                         rememberPagingItems(movies, append = append)
                     }
                 MovieListScreen(
-                    state = MovieListUiState(isTrendingLoading = false),
+                    trending = emptyList(),
+                    isTrendingLoading = false,
                     movies = items,
                     onAction = { actions += it },
                 )

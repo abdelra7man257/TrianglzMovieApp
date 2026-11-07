@@ -22,15 +22,13 @@ import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.theme.MoviePreview
 import com.trianglz.movieapp.designsystem.theme.MoviePreviews
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
-import com.trianglz.movieapp.domain.model.AppLanguage
 import com.trianglz.movieapp.domain.model.ThemeMode
-import com.trianglz.movieapp.root.contract.AppUiAction
-import com.trianglz.movieapp.root.contract.AppUiState
 
 @Composable
 fun AppControls(
-    state: AppUiState,
-    onAction: (AppUiAction) -> Unit,
+    themeMode: ThemeMode,
+    onLanguageToggleClick: () -> Unit,
+    onThemeToggleClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spacing = MovieTheme.spacing
@@ -45,12 +43,12 @@ fun AppControls(
         HeaderIconButton(
             icon = Icons.Rounded.Translate,
             contentDescription = stringResource(R.string.cd_change_language),
-            onClick = { onAction(AppUiAction.ToggleLanguage) },
+            onClick = onLanguageToggleClick,
         )
         HeaderIconButton(
-            icon = state.themeMode.icon(),
+            icon = themeMode.icon(),
             contentDescription = stringResource(R.string.cd_change_theme),
-            onClick = { onAction(AppUiAction.ToggleTheme) },
+            onClick = onThemeToggleClick,
         )
     }
 }
@@ -66,5 +64,5 @@ private fun ThemeMode.icon(): ImageVector =
 @Composable
 private fun AppControlsPreview() =
     MoviePreview {
-        AppControls(AppUiState(ThemeMode.SYSTEM, AppLanguage.ENGLISH), onAction = {})
+        AppControls(themeMode = ThemeMode.SYSTEM, onLanguageToggleClick = {}, onThemeToggleClick = {})
     }

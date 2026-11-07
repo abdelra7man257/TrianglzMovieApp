@@ -1,5 +1,6 @@
 package com.trianglz.movieapp.feature.moviedetail.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,18 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -37,19 +32,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.trianglz.movieapp.R
 import com.trianglz.movieapp.designsystem.component.common.BackIconButton
-import com.trianglz.movieapp.designsystem.component.common.HeaderIconButton
 import com.trianglz.movieapp.designsystem.component.detail.DetailHeader
 import com.trianglz.movieapp.designsystem.component.detail.GenreChips
 import com.trianglz.movieapp.designsystem.component.detail.InfoGrid
 import com.trianglz.movieapp.designsystem.component.detail.RatingCard
 import com.trianglz.movieapp.designsystem.component.feedback.FullScreenError
-import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbar
-import com.trianglz.movieapp.designsystem.component.feedback.MovieSnackbarHost
 import com.trianglz.movieapp.designsystem.component.feedback.ShimmerDetail
 import com.trianglz.movieapp.designsystem.theme.MovieSize
 import com.trianglz.movieapp.designsystem.theme.MovieTheme
+import com.trianglz.movieapp.domain.model.MovieDetail
 import com.trianglz.movieapp.feature.moviedetail.contract.MovieDetailUiAction
-import com.trianglz.movieapp.feature.moviedetail.contract.MovieDetailUiState
 
 private const val OVERVIEW_LINE_HEIGHT = 1.6f
 private val TOP_BAR_FADE_LEAD = 110.dp
@@ -58,8 +50,9 @@ private val TOP_BAR_CONTROLS_INSET = 112.dp
 
 @Composable
 fun MovieDetailScreen(
-    state: MovieDetailUiState,
-    snackbarHostState: SnackbarHostState,
+    detail: MovieDetail?,
+    isRefreshing: Boolean,
+    @StringRes errorMessageRes: Int?,
     onAction: (MovieDetailUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,24 +60,28 @@ fun MovieDetailScreen(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        snackbarHost = { MovieSnackbarHost(snackbarHostState) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            when (state) {
-                MovieDetailUiState.Loading -> {
+            when {
+                detail != null -> {
+                    DetailContent(
+                        detail = detail,
+                        isRefreshing = isRefreshing,
+                        onBackClick = { onAction(MovieDetailUiAction.BackClicked) },
+                    )
+                }
+
+                errorMessageRes != null -> {
+                    FullScreenError(
+                        message = stringResource(errorMessageRes),
+                        onRetry = { onAction(MovieDetailUiAction.Retry) },
+                    )
+                    BackButton(onBackClick = { onAction(MovieDetailUiAction.BackClicked) })
+                }
+
+                else -> {
                     ShimmerDetail()
-                    BackButton(onBack = { onAction(MovieDetailUiAction.BackClicked) })
-                }
-
-                is MovieDetailUiState.Error -> {
-                    FullScreenError(message = stringResource(state.messageRes), onRetry = {
-                        onAction(MovieDetailUiAction.Retry)
-                    })
-                    BackButton(onBack = { onAction(MovieDetailUiAction.BackClicked) })
-                }
-
-                is MovieDetailUiState.Content -> {
-                    DetailContent(state, onBack = { onAction(MovieDetailUiAction.BackClicked) })
+                    BackButton(onBackClick = { onAction(MovieDetailUiAction.BackClicked) })
                 }
             }
         }
@@ -92,9 +89,9 @@ fun MovieDetailScreen(
 }
 
 @Composable
-private fun BackButton(onBack: () -> Unit) {
+private fun BackButton(onBackClick: () -> Unit) {
     BackIconButton(
-        onClick = onBack,
+        onClick = onBackClick,
         modifier =
             Modifier
                 .statusBarsPadding()
@@ -104,10 +101,11 @@ private fun BackButton(onBack: () -> Unit) {
 
 @Composable
 private fun DetailContent(
-    state: MovieDetailUiState.Content,
-    onBack: () -> Unit,
+    detail: MovieDetail,
+    isRefreshing: Boolean,
+    onBackClick: () -> Unit,
 ) {
-    val display = rememberMovieDetailDisplay(state.detail)
+    val display = rememberMovieDetailDisplay(detail)
     val listState = rememberLazyListState()
     val spacing = MovieTheme.spacing
     val density = LocalDensity.current
@@ -121,12 +119,12 @@ private fun DetailContent(
         ) {
             item(key = "header") {
                 DetailHeader(
-                    movieId = state.detail.id,
+                    movieId = detail.id,
                     title = display.title,
                     posterUrl = display.posterUrl,
                     backdropUrl = display.backdropUrl,
                     metaText = display.metaText,
-                    onBack = onBack,
+                    onBack = onBackClick,
                     certification = display.certification,
                     scrollOffsetPx = { listState.headerScrollOffset() },
                 )
@@ -175,11 +173,11 @@ private fun DetailContent(
         if (topBarAlpha > 0f) {
             DetailTopBar(
                 title = display.title,
-                onBack = onBack,
+                onBackClick = onBackClick,
                 modifier = Modifier.graphicsLayer { alpha = topBarAlpha },
             )
         }
-        if (state.isRefreshing) {
+        if (isRefreshing) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth().statusBarsPadding(),
                 color = MovieTheme.extended.accentText,
@@ -192,7 +190,7 @@ private fun DetailContent(
 @Composable
 private fun DetailTopBar(
     title: String,
-    onBack: () -> Unit,
+    onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -204,7 +202,7 @@ private fun DetailTopBar(
                 .statusBarsPadding()
                 .padding(MovieTheme.spacing.s12),
     ) {
-        BackIconButton(onClick = onBack)
+        BackIconButton(onClick = onBackClick)
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,

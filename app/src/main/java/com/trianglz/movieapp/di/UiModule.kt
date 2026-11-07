@@ -1,5 +1,6 @@
 package com.trianglz.movieapp.di
 
+import com.trianglz.movieapp.common.snackbar.SnackbarController
 import com.trianglz.movieapp.feature.moviedetail.viewmodel.MovieDetailViewModel
 import com.trianglz.movieapp.feature.movielist.viewmodel.MovieListViewModel
 import com.trianglz.movieapp.feature.search.viewmodel.SearchViewModel
@@ -16,4 +17,5 @@ val uiModule =
         viewModelOf(::SearchViewModel)
         viewModelOf(::MovieDetailViewModel)
         single { MovieUpdateNotifier(androidContext()) }
+        single { SnackbarController() }
     }
