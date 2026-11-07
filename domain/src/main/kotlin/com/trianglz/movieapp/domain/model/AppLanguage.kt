@@ -3,13 +3,13 @@ package com.trianglz.movieapp.domain.model
 enum class AppLanguage(
     val tag: String,
 ) {
-    English("en"),
-    Arabic("ar"),
+    ENGLISH("en"),
+    ARABIC("ar"),
     ;
 
-    fun other(): AppLanguage = if (this == English) Arabic else English
+    fun other(): AppLanguage = if (this == ENGLISH) ARABIC else ENGLISH
 
     companion object {
-        fun fromTag(tag: String?): AppLanguage = entries.firstOrNull { it.tag == tag } ?: English
+        fun fromTag(tag: String?): AppLanguage = entries.firstOrNull { it.tag == tag } ?: ENGLISH
     }
 }

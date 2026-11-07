@@ -20,7 +20,7 @@ class SettingsUseCasesTest {
 
     @Test
     fun `ObserveSettings exposes the repository settings`() {
-        val settings = MutableStateFlow(AppSettings(ThemeMode.System, AppLanguage.English))
+        val settings = MutableStateFlow(AppSettings(ThemeMode.SYSTEM, AppLanguage.ENGLISH))
         every { repository.settings } returns settings
 
         assertSame(settings, ObserveSettingsUseCase(repository)())
@@ -29,16 +29,16 @@ class SettingsUseCasesTest {
     @Test
     fun `SetThemeMode forwards the mode`() =
         runTest {
-            SetThemeModeUseCase(repository)(ThemeMode.Dark)
+            SetThemeModeUseCase(repository)(ThemeMode.DARK)
 
-            coVerify(exactly = 1) { repository.setThemeMode(ThemeMode.Dark) }
+            coVerify(exactly = 1) { repository.setThemeMode(ThemeMode.DARK) }
         }
 
     @Test
     fun `SetLanguage forwards the language`() =
         runTest {
-            SetLanguageUseCase(repository)(AppLanguage.Arabic)
+            SetLanguageUseCase(repository)(AppLanguage.ARABIC)
 
-            coVerify(exactly = 1) { repository.setLanguage(AppLanguage.Arabic) }
+            coVerify(exactly = 1) { repository.setLanguage(AppLanguage.ARABIC) }
         }
 }

@@ -57,14 +57,14 @@ fun AppControls(
 
 private fun ThemeMode.icon(): ImageVector =
     when (this) {
-        ThemeMode.System -> Icons.Rounded.BrightnessAuto
-        ThemeMode.Light -> Icons.Rounded.LightMode
-        ThemeMode.Dark -> Icons.Rounded.DarkMode
+        ThemeMode.SYSTEM -> Icons.Rounded.BrightnessAuto
+        ThemeMode.LIGHT -> Icons.Rounded.LightMode
+        ThemeMode.DARK -> Icons.Rounded.DarkMode
     }
 
 @MoviePreviews
 @Composable
 private fun AppControlsPreview() =
     MoviePreview {
-        AppControls(AppUiState(ThemeMode.System, AppLanguage.English), onAction = {})
+        AppControls(AppUiState(ThemeMode.SYSTEM, AppLanguage.ENGLISH), onAction = {})
     }

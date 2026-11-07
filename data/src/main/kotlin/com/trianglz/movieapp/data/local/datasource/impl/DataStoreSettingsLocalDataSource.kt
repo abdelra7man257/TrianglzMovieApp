@@ -35,7 +35,7 @@ internal class DataStoreSettingsLocalDataSource(
         AppSettings(
             themeMode =
                 this[THEME_MODE_KEY]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } }
-                    ?: ThemeMode.System,
+                    ?: ThemeMode.SYSTEM,
             language = AppLanguage.fromTag(this[LANGUAGE_KEY] ?: Locale.getDefault().language),
         )
 }

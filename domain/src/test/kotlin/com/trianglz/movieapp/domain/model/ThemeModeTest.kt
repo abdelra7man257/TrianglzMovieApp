@@ -6,8 +6,8 @@ import org.junit.Test
 class ThemeModeTest {
     @Test
     fun `next cycles System to Light to Dark and back to System`() {
-        assertEquals(ThemeMode.Light, ThemeMode.System.next())
-        assertEquals(ThemeMode.Dark, ThemeMode.Light.next())
-        assertEquals(ThemeMode.System, ThemeMode.Dark.next())
+        assertEquals(ThemeMode.LIGHT, ThemeMode.SYSTEM.next())
+        assertEquals(ThemeMode.DARK, ThemeMode.LIGHT.next())
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.DARK.next())
     }
 }

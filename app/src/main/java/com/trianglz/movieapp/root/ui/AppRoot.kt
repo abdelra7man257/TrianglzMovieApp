@@ -45,9 +45,9 @@ fun AppRoot(
     val isSearchScreen = backStackEntry?.destination?.hasRoute<SearchRoute>() == true
     val darkTheme =
         when (state.themeMode) {
-            ThemeMode.System -> isSystemInDarkTheme()
-            ThemeMode.Light -> false
-            ThemeMode.Dark -> true
+            ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK -> true
         }
     SystemBarsEffect(darkTheme)
     DeepLinkEffect(navController)
