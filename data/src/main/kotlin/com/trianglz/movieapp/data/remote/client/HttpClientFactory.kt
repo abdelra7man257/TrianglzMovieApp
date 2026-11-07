@@ -16,8 +16,6 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 private const val LOG_TAG = "TmdbHttp"
-private const val CONNECT_TIMEOUT_MS = 15_000L
-private const val REQUEST_TIMEOUT_MS = 30_000L
 
 fun createHttpClient(config: ApiConfig): HttpClient {
     val usesToken = config.source == ApiSource.TMDB
@@ -37,9 +35,9 @@ fun createHttpClient(config: ApiConfig): HttpClient {
         }
 
         install(HttpTimeout) {
-            connectTimeoutMillis = CONNECT_TIMEOUT_MS
-            socketTimeoutMillis = REQUEST_TIMEOUT_MS
-            requestTimeoutMillis = REQUEST_TIMEOUT_MS
+            connectTimeoutMillis = HttpTimeoutMillis.CONNECT
+            socketTimeoutMillis = HttpTimeoutMillis.SOCKET
+            requestTimeoutMillis = HttpTimeoutMillis.REQUEST
         }
 
         if (config.isDebug) {

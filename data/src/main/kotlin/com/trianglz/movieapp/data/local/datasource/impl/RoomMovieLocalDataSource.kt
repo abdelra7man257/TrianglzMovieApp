@@ -3,9 +3,11 @@ package com.trianglz.movieapp.data.local.datasource.impl
 import com.trianglz.movieapp.data.local.dao.MovieDao
 import com.trianglz.movieapp.data.local.dao.MoviePageDao
 import com.trianglz.movieapp.data.local.dao.RemoteKeysDao
+import com.trianglz.movieapp.data.local.dao.updateFrom
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity
-import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
+import com.trianglz.movieapp.data.local.toLikeContainsPattern
+import com.trianglz.movieapp.data.mapper.toRemoteKeys
 import com.trianglz.movieapp.domain.model.Movie
 
 internal class RoomMovieLocalDataSource(
@@ -20,17 +22,9 @@ internal class RoomMovieLocalDataSource(
     override suspend fun searchByTitle(
         query: String,
         limit: Int,
-    ) = movieDao.searchByTitle(pattern = "%${query.escapeLike()}%", limit = limit)
+    ) = movieDao.searchByTitle(pattern = query.toLikeContainsPattern(), limit = limit)
 
-    override suspend fun update(movie: Movie) =
-        movieDao.updateFields(
-            id = movie.id,
-            title = movie.title,
-            overview = movie.overview,
-            posterPath = movie.posterPath,
-            releaseYear = movie.releaseYear,
-            rating = movie.rating,
-        ) > 0
+    override suspend fun update(movie: Movie) = movieDao.updateFrom(movie) > 0
 
     override suspend fun getRemoteKeys(movieId: Int) = remoteKeysDao.getByMovieId(movieId)
 
@@ -39,9 +33,11 @@ internal class RoomMovieLocalDataSource(
         nextPage: Int?,
         clearExisting: Boolean,
     ) {
-        val keys = movies.map { RemoteKeysEntity(movieId = it.id, nextPage = nextPage) }
-        moviePageDao.replacePage(movies, keys, clearExisting)
+        val keys = movies.toRemoteKeys(nextPage)
+        if (clearExisting) {
+            moviePageDao.clearAndReplacePage(movies, keys)
+        } else {
+            moviePageDao.appendPage(movies, keys)
+        }
     }
-
-    private fun String.escapeLike(): String = replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 }

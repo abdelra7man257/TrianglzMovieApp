@@ -2,7 +2,7 @@ package com.trianglz.movieapp.data.mapper
 
 import com.trianglz.movieapp.data.local.entity.MovieDetailEntity
 import com.trianglz.movieapp.data.local.entity.MovieEntity
-import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
+import com.trianglz.movieapp.data.remote.api.TmdbQueryValue
 import com.trianglz.movieapp.data.remote.dto.GenreDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
 import com.trianglz.movieapp.domain.model.Genre
@@ -57,7 +57,7 @@ internal fun MovieDetailEntity.toDomain(): MovieDetail =
 private fun MovieDetailDto.usCertification(): String? =
     releaseDates
         ?.results
-        ?.firstOrNull { it.country == CERTIFICATION_COUNTRY }
+        ?.firstOrNull { it.country == TmdbQueryValue.CERTIFICATION_COUNTRY }
         ?.releaseDates
         ?.map { it.certification.trim() }
         ?.firstOrNull { it.isNotEmpty() }

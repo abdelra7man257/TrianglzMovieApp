@@ -12,17 +12,22 @@ import com.trianglz.movieapp.data.local.entity.RemoteKeysEntity
 @Dao
 abstract class MoviePageDao {
     @Transaction
-    open suspend fun replacePage(
+    open suspend fun appendPage(
         movies: List<MovieEntity>,
         keys: List<RemoteKeysEntity>,
-        clearExisting: Boolean,
     ) {
-        if (clearExisting) {
-            clearKeys()
-            clearMovies()
-        }
         insertMovies(movies)
         upsertKeys(keys)
+    }
+
+    @Transaction
+    open suspend fun clearAndReplacePage(
+        movies: List<MovieEntity>,
+        keys: List<RemoteKeysEntity>,
+    ) {
+        clearKeys()
+        clearMovies()
+        appendPage(movies, keys)
     }
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

@@ -6,7 +6,7 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import com.trianglz.movieapp.data.local.datasource.contracts.MovieLocalDataSource
 import com.trianglz.movieapp.data.local.entity.MovieEntity
-import com.trianglz.movieapp.data.mapper.toEntity
+import com.trianglz.movieapp.data.mapper.toEntities
 import com.trianglz.movieapp.data.remote.datasource.contracts.MovieRemoteDataSource
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.data.remote.dto.PagedResponseDto
@@ -43,7 +43,7 @@ internal class MovieRemoteMediator(
         remote.getPopularMovies(page).fold(
             onSuccess = { response ->
                 store(page, response, clearExisting)
-                MediatorResult.Success(endOfPaginationReached = page >= response.totalPages)
+                MediatorResult.Success(endOfPaginationReached = response.nextPageAfter(page) == null)
             },
             onFailure = { MediatorResult.Error(it) },
         )
@@ -53,9 +53,6 @@ internal class MovieRemoteMediator(
         response: PagedResponseDto<MovieDto>,
         clearExisting: Boolean,
     ) {
-        val nextPage = if (page < response.totalPages) page + 1 else null
-        val firstPosition = (page - FIRST_PAGE) * PAGE_SIZE
-        val movies = response.results.mapIndexed { index, dto -> dto.toEntity(firstPosition + index) }
-        local.storePage(movies, nextPage, clearExisting)
+        local.storePage(response.toEntities(page), response.nextPageAfter(page), clearExisting)
     }
 }

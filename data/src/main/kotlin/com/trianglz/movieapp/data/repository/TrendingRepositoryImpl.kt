@@ -1,7 +1,9 @@
 package com.trianglz.movieapp.data.repository
 
 import com.trianglz.movieapp.data.local.datasource.contracts.TrendingLocalDataSource
+import com.trianglz.movieapp.data.mapper.primaryGenreName
 import com.trianglz.movieapp.data.mapper.toDomain
+import com.trianglz.movieapp.data.mapper.toNameById
 import com.trianglz.movieapp.data.mapper.toTrendingEntity
 import com.trianglz.movieapp.data.remote.datasource.contracts.TrendingRemoteDataSource
 import com.trianglz.movieapp.domain.model.TrendingMovie
@@ -21,24 +23,19 @@ internal class TrendingRepositoryImpl(
         local.observeTrending().map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun refreshTrending(): Result<Unit> {
-        val since = LocalDate.now().minusDays(TRENDING_WINDOW_DAYS).toString()
-        val page = remote.getTrendingMovies(since).getOrElse { return Result.failure(it) }
-        val genres =
+        val releasedSince = LocalDate.now().minusDays(TRENDING_WINDOW_DAYS).toString()
+        val trendingPage = remote.getTrendingMovies(releasedSince).getOrElse { return Result.failure(it) }
+        val genreNameById =
             remote
                 .getGenres()
                 .getOrNull()
-                ?.genres
+                ?.toNameById()
                 .orEmpty()
-                .associate { it.id to it.name }
-        val rows =
-            page.results.take(TRENDING_COUNT).mapIndexed { index, dto ->
-                dto.toTrendingEntity(
-                    rank = index + 1,
-                    genreName =
-                        dto.genreIds.firstNotNullOfOrNull { genres[it] } ?: dto.genreNames.firstOrNull(),
-                )
+        val trendingRows =
+            trendingPage.results.take(TRENDING_COUNT).mapIndexed { index, movieDto ->
+                movieDto.toTrendingEntity(rank = index + 1, genreName = movieDto.primaryGenreName(genreNameById))
             }
-        local.replaceAll(rows)
+        local.replaceAll(trendingRows)
         return Result.success(Unit)
     }
 }
