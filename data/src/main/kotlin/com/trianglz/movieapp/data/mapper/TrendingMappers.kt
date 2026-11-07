@@ -1,6 +1,7 @@
 package com.trianglz.movieapp.data.mapper
 
 import com.trianglz.movieapp.data.local.entity.TrendingEntity
+import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDto
 import com.trianglz.movieapp.domain.model.TrendingMovie
 
@@ -18,6 +19,11 @@ internal fun MovieDto.toTrendingEntity(
         rating = voteAverage,
         genreName = genreName,
     )
+
+internal fun GenreListDto.toNameById(): Map<Int, String> = genres.associate { genre -> genre.id to genre.name }
+
+internal fun MovieDto.primaryGenreName(genreNameById: Map<Int, String>): String? =
+    genreIds.firstNotNullOfOrNull { genreId -> genreNameById[genreId] } ?: genreNames.firstOrNull()
 
 internal fun TrendingEntity.toDomain(): TrendingMovie =
     TrendingMovie(

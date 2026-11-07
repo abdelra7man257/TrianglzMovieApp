@@ -1,9 +1,11 @@
 package com.trianglz.movieapp.data.remote.api.impl
 
 import com.trianglz.movieapp.data.dispatcher.DispatcherProvider
+import com.trianglz.movieapp.data.paging.FIRST_PAGE
+import com.trianglz.movieapp.data.remote.api.TmdbEndpoint
+import com.trianglz.movieapp.data.remote.api.TmdbQueryParameter
+import com.trianglz.movieapp.data.remote.api.TmdbQueryValue
 import com.trianglz.movieapp.data.remote.api.contracts.MovieApi
-import com.trianglz.movieapp.data.remote.client.CERTIFICATION_COUNTRY
-import com.trianglz.movieapp.data.remote.client.MAX_CERTIFICATION
 import com.trianglz.movieapp.data.remote.client.safeCall
 import com.trianglz.movieapp.data.remote.dto.GenreListDto
 import com.trianglz.movieapp.data.remote.dto.MovieDetailDto
@@ -23,9 +25,9 @@ internal class KtorTmdbApi(
     override suspend fun discoverMovies(page: Int): Result<PagedResponseDto<MovieDto>> = discover(page)
 
     override suspend fun discoverTrending(releasedSince: String): Result<PagedResponseDto<MovieDto>> =
-        discover(page = 1) { parameter("primary_release_date.gte", releasedSince) }
+        discover(page = FIRST_PAGE) { parameter(TmdbQueryParameter.RELEASED_SINCE, releasedSince) }
 
-    override suspend fun getGenres(): Result<GenreListDto> = request { client.get("genre/movie/list").body() }
+    override suspend fun getGenres(): Result<GenreListDto> = request { client.get(TmdbEndpoint.MOVIE_GENRES).body() }
 
     override suspend fun searchMovies(
         query: String,
@@ -33,18 +35,18 @@ internal class KtorTmdbApi(
     ): Result<PagedResponseDto<MovieDto>> =
         request {
             client
-                .get("search/movie") {
+                .get(TmdbEndpoint.SEARCH_MOVIES) {
                     excludeAdultContent()
-                    parameter("query", query)
-                    parameter("page", page)
+                    parameter(TmdbQueryParameter.SEARCH_QUERY, query)
+                    parameter(TmdbQueryParameter.PAGE, page)
                 }.body()
         }
 
     override suspend fun getMovieDetail(id: Int): Result<MovieDetailDto> =
         request {
             client
-                .get("movie/$id") {
-                    parameter("append_to_response", "release_dates")
+                .get(TmdbEndpoint.movieDetail(id)) {
+                    parameter(TmdbQueryParameter.APPEND_TO_RESPONSE, TmdbQueryValue.APPEND_RELEASE_DATES)
                 }.body()
         }
 
@@ -54,11 +56,11 @@ internal class KtorTmdbApi(
     ): Result<PagedResponseDto<MovieDto>> =
         request {
             client
-                .get("discover/movie") {
+                .get(TmdbEndpoint.DISCOVER_MOVIES) {
                     excludeAdultContent()
                     limitCertification()
-                    parameter("sort_by", "popularity.desc")
-                    parameter("page", page)
+                    parameter(TmdbQueryParameter.SORT_BY, TmdbQueryValue.SORT_BY_POPULARITY_DESCENDING)
+                    parameter(TmdbQueryParameter.PAGE, page)
                     extra()
                 }.body()
         }
@@ -67,11 +69,11 @@ internal class KtorTmdbApi(
         safeCall { withContext(dispatchers.io) { block() } }
 
     private fun HttpRequestBuilder.excludeAdultContent() {
-        parameter("include_adult", false)
+        parameter(TmdbQueryParameter.INCLUDE_ADULT, TmdbQueryValue.INCLUDE_ADULT)
     }
 
     private fun HttpRequestBuilder.limitCertification() {
-        parameter("certification_country", CERTIFICATION_COUNTRY)
-        parameter("certification.lte", MAX_CERTIFICATION)
+        parameter(TmdbQueryParameter.CERTIFICATION_COUNTRY, TmdbQueryValue.CERTIFICATION_COUNTRY)
+        parameter(TmdbQueryParameter.MAX_CERTIFICATION, TmdbQueryValue.MAX_CERTIFICATION)
     }
 }

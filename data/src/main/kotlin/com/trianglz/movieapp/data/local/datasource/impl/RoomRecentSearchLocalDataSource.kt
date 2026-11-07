@@ -2,7 +2,7 @@ package com.trianglz.movieapp.data.local.datasource.impl
 
 import com.trianglz.movieapp.data.local.dao.RecentSearchDao
 import com.trianglz.movieapp.data.local.datasource.contracts.RecentSearchLocalDataSource
-import com.trianglz.movieapp.data.local.entity.RecentSearchEntity
+import com.trianglz.movieapp.data.mapper.toRecentSearchEntity
 import kotlinx.coroutines.flow.Flow
 
 internal class RoomRecentSearchLocalDataSource(
@@ -14,5 +14,5 @@ internal class RoomRecentSearchLocalDataSource(
         term: String,
         searchedAt: Long,
         keep: Int,
-    ) = dao.saveAndTrim(RecentSearchEntity(term = term, searchedAt = searchedAt), keep)
+    ) = dao.saveAndTrim(term.toRecentSearchEntity(searchedAt), keep)
 }

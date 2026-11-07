@@ -27,7 +27,7 @@ internal class SearchPagingSource(
                 LoadResult.Page(
                     data = response.results.map { it.toDomain() },
                     prevKey = null,
-                    nextKey = if (page < response.totalPages) page + 1 else null,
+                    nextKey = response.nextPageAfter(page),
                 )
             },
             onFailure = { error ->
